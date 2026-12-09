@@ -194,12 +194,26 @@ export function themeVars(entry: ThemeEntry): Record<string, string> {
   const info = first('info', 'accent') ?? accent
 
   // accent 作文字色的可读档位：亮主色在浅底上不达标（如 #002 晨光 2.41:1），
-  // 顺延同色相的 hover/deep 加深档；全不达标退回黑/白前景。不改主题源值。
-  const accentText = accentTextOn(card, [
+  // 顺延同色相的 hover/deep 加深档。候选须对 bg / surface / card ≥4.5:1（正文场景），
+  // 对 surface-2 ≥3:1 即可——落在其上的唯一场景是 hero 的 20px 粗体数字，属 WCAG
+  // 「large text」（3:1）。全不达标退回黑/白前景。不改主题源值。
+  const accentSurfacesAA = [bg, surface, card]
+  const accentPassAll = (c: string | null | undefined): boolean => {
+    if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) return false
+    const allAA = accentSurfacesAA.every((s) => {
+      const r = contrast(c, s)
+      return r !== null && r >= 4.5
+    })
+    if (!allAA) return false
+    const rS2 = contrast(c, surface2)
+    return rS2 !== null && rS2 >= 3.0
+  }
+  const accentCandidates = [
     l1Value(entry, 'accent'),
     l1Value(entry, 'accent-hover'),
     l1Value(entry, 'accent-deep'),
-  ])
+  ]
+  const accentText = accentCandidates.find(accentPassAll) ?? fgFor(card)
 
   return {
     '--tv-bg': bg,
