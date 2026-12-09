@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 变更
+- 工作台首访默认主题改为 **#001 夜灯**（`erge/dark`）：`src/App.tsx` 的 `DEFAULT_ENTRY` 从 `opensquilla/ember` 改为 `erge/dark`，无 `localStorage` 时首访进入夜灯；已有主题选择仍按 `tvTheme` 恢复
+- `tools/examples/verify-app.mjs` 新增 `[1a]` 首访默认断言（全新 profile 无 `localStorage` 时必须选中 `#1 Dark · 夜灯`），防止默认入口被静默改回
+
 ## 2026-10-22
 
 ### 变更

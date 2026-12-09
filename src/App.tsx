@@ -20,7 +20,7 @@ const FONT_SCHEMES = [
 ]
 
 const DEFAULT_ENTRY =
-  allThemes.find((t) => t.fam.family === 'opensquilla' && t.theme.id === 'ember') ?? allThemes[0]
+  allThemes.find((t) => t.fam.family === 'erge' && t.theme.id === 'dark') ?? allThemes[0]
 
 function firstQuotedName(stack: string): string | null {
   const m = /"([^"]+)"/.exec(stack)

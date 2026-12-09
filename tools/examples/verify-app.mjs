@@ -60,6 +60,9 @@ const EXPECTED_DEMOS = [
 /** 「示例」菜单下应有的一条扁平列表（不分段）。 */
 const EXPECTED_ALL = EXPECTED_PAGES.concat(EXPECTED_DEMOS);
 
+/** 首访默认主题：无 localStorage 时应选中 #001 夜灯（src/App.tsx 的 DEFAULT_ENTRY）。 */
+const EXPECTED_DEFAULT_THEME = { value: '1', textContains: '夜灯' };
+
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -269,7 +272,9 @@ const FN_GALLERY = 'function(){' +
   'var grid=document.querySelectorAll(".gal-grid").length;' +
   'var hero=document.querySelectorAll(".gal-hero").length;' +
   'var onBtns=Array.prototype.map.call(document.querySelectorAll(".top-modes button.on"),function(b){return (b.textContent||"").trim();});' +
-  'return {gal:!!gal,cards:cards,grid:grid,hero:hero,onBtns:onBtns};}';
+  'var sel=document.querySelector(".top-ctrls select");' +
+  'var theme=sel?{value:sel.value,text:(sel.selectedOptions[0]?sel.selectedOptions[0].textContent:"")}:null;' +
+  'return {gal:!!gal,cards:cards,grid:grid,hero:hero,onBtns:onBtns,theme:theme};}';
 
 /** 点击文本包含 txt 的按钮 */
 const FN_CLICK_TEXT = 'function(txt){' +
@@ -555,6 +560,13 @@ async function main() {
     const galOk = (gal.gal === true || gal.hero > 0 || gal.grid > 0) && gal.cards > 0;
     if (galOk) pass('[1] 默认视图为「调色板海选」', '.gal 存在，主题卡 ' + gal.cards + ' 张，按钮态 ' + JSON.stringify(gal.onBtns));
     else fail('[1] 默认视图为「调色板海选」', JSON.stringify(gal));
+
+    // 断言 1a：全新 profile 无 localStorage 时，默认主题必须是 #001 夜灯
+    const th = gal.theme || {};
+    const thOk = String(th.value) === EXPECTED_DEFAULT_THEME.value &&
+      String(th.text || '').indexOf(EXPECTED_DEFAULT_THEME.textContains) >= 0;
+    if (thOk) pass('[1a] 首访默认主题为 #001 夜灯', 'select=' + JSON.stringify(th));
+    else fail('[1a] 首访默认主题为 #001 夜灯', '期望 ' + JSON.stringify(EXPECTED_DEFAULT_THEME) + ' 实得 ' + JSON.stringify(th));
 
     // 断言 2 前置：切到仿真视图
     const clicked = await evaluate(evalFn(FN_CLICK_TEXT, ['界面仿真']));

@@ -6,6 +6,10 @@ This project has **no release artifacts**. Changes are separated by date, like a
 
 ## [Unreleased]
 
+### Changed
+- The workbench first-visit default theme is now **#001 夜灯** (`erge/dark`): `src/App.tsx`'s `DEFAULT_ENTRY` switches from `opensquilla/ember` to `erge/dark`; visitors without `localStorage` land on Night Lamp, while an existing `tvTheme` choice is still restored
+- `tools/examples/verify-app.mjs` gains assertion `[1a]` for the first-visit default (a fresh profile with no `localStorage` must select `#1 Dark · 夜灯`), guarding against silent regressions
+
 ## 2026-10-20
 
 ### Added
