@@ -17,6 +17,12 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）工作台首访默认主题改为 #001 夜灯并上线**：用户确认后按最小补丁改 `src/App.tsx:22` 的 `DEFAULT_ENTRY`：`opensquilla/ember` → `erge/dark`（无 `localStorage` 时取默认，已有 `tvTheme` 仍恢复用户选择）。`tools/examples/verify-app.mjs` 新增 `[1a]` 断言固化「全新 profile 无 localStorage → 选中 `#1 Dark · 夜灯`」，避免静默回退；CHANGELOG 中英同步。
+  - 本地门禁：`pnpm build` EXIT 0（JS `index-C74-YIRY.js` / CSS `index-L6uJ_M8k.css` 未变）、`python scripts/gen_index.py --check` EXIT 0；`node tools/examples/verify-app.mjs` **46 项 / PASS 46 / WARN 2 / FAIL 0 / 退出码 0**（WARN 仍为既有 Google Fonts 基线豁免）；`node tools/examples/lint-tokens-app.mjs` PASS 3 / WARN 2 / FAIL 0 / 退出码 0。
+  - 已提交并推送：`f7262cf`（源码 + 验收脚本 + CHANGELOG 中英）。触发 `gh workflow run deploy.yml --repo ErgeAIA/ThemeVault --ref main`，run `48345108341` build/deploy 全绿。
+  - 线上验收：`https://ergeaia.github.io/ThemeVault/` 已引用 `assets/index-C74-YIRY.js` + `assets/index-L6uJ_M8k.css`，下载 JS 与本地 dist SHA256 同为 `dbaabb2b…`；临时移除 `tvTheme` 后刷新，下拉选中 `#1 Dark · 夜灯`，计算变量 `--tv-bg #16120E / --tv-surface #201A15 / --tv-text #EDE4D8 / --tv-accent #F2570F / --tv-accent-fg #171614 / --tv-focus #D95C1E`，与本地 palette 一致。检查标签已恢复原 `tvTheme=6` 后关闭。
+  - 待用户验证：实机打开线上页面（无历史选择的新访客或清掉 `tvTheme`）确认首访进入夜灯且观感可接受；视觉观感不由 AI 自行宣称通过。
+
 - **今日（2026-12-10）默认品牌主题线上/线下一致性只读核对**：对象为 GitHub Pages 工作台 `https://ergeaia.github.io/ThemeVault/` 与本地 `main`（工作区无未提交主题改动，仅有未跟踪 `.ai/experience` 文档）。线上最近部署来自 `0b3f855`（run `39771433741` success），本地 HEAD 为 `d814575`；两者相隔只有 `686c691`（scripts 缓存/ROLE_RE）与 `d814575`（opencode `tokens.json` 角色补齐），不触达页面源码与调色数据。
   - 线上 HTML 引用 `assets/index-C4fRDCPf.js` + `assets/index-L6uJ_M8k.css`；从当前源码 `pnpm build` EXIT 0 重建得到同名同哈希（JS `e586ac2a…` / CSS `1bffc55b…`），与下载产物逐字节相同；`python scripts/gen_index.py --check` EXIT 0。
   - 线上包内嵌 `window.__TV` 与本地 `preview/data.js` 深度相等（generatedAt 同为 `2026-10-21T17:25:32+00:00`）。`#001 夜灯`（dark）与 `#002 晨光`（light）的 scheme、palette 全角色、`*-on-dark` color-mix 公式、38 个 `--tv-*` 变量差异均为 0；浏览器运行时计算样式实测逐项吻合（检查标签已恢复原 `tvTheme=6` 后关闭）。
