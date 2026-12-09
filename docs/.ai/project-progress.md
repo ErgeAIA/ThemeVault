@@ -17,6 +17,11 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）`/impeccable init` 捕获产品事实**：context 报告无 `PRODUCT.md` 但已有可运行 Web 界面，未创建 `DESIGN.md`、未做视觉改动。经结构化问答确认：主用户＝为外部项目取色迁移的开发者/设计师；不可替代机制＝可审计色板 + 即时仿真；必须保留＝原文色值与契约门禁 / `#001 夜灯`+`#002 晨光` 品牌口径 / 本仓不修改外部项目 / `INDEX.json`+迁移指南+复制色板可审计；新落地页/展示页构建路径＝`code-first`。
+  - 落盘 `PRODUCT.md`（`impeccable:product-schema 1`，platform=web，含用户/目的/定位/约束/品牌承诺/证据/原则/无障碍）与 `.impeccable/config.json`（`buildPath: code`）。完成门禁确认 `PRODUCT.md` 存在且 schema/platform 正确。
+  - live 首次配置生成 `.impeccable/live/config.json`；引导临时注入 `index.html` 后按技能 cleanup 执行 `impeccable live-server stop`，注入已剥离，`index.html` 与 HEAD 一致。`.gitignore` 补 Impeccable 运行时文件忽略，项目配置仍入库。
+  - 未做 UI 编辑，故未运行 `impeccable detect`。待用户确认 `PRODUCT.md` 措辞是否有误；若需记录既有视觉系统，后续单独跑 `$impeccable document`。
+
 - **今日（2026-12-10）工作台首访默认主题改为 #001 夜灯并上线**：用户确认后按最小补丁改 `src/App.tsx:22` 的 `DEFAULT_ENTRY`：`opensquilla/ember` → `erge/dark`（无 `localStorage` 时取默认，已有 `tvTheme` 仍恢复用户选择）。`tools/examples/verify-app.mjs` 新增 `[1a]` 断言固化「全新 profile 无 localStorage → 选中 `#1 Dark · 夜灯`」，避免静默回退；CHANGELOG 中英同步。
   - 本地门禁：`pnpm build` EXIT 0（JS `index-C74-YIRY.js` / CSS `index-L6uJ_M8k.css` 未变）、`python scripts/gen_index.py --check` EXIT 0；`node tools/examples/verify-app.mjs` **46 项 / PASS 46 / WARN 2 / FAIL 0 / 退出码 0**（WARN 仍为既有 Google Fonts 基线豁免）；`node tools/examples/lint-tokens-app.mjs` PASS 3 / WARN 2 / FAIL 0 / 退出码 0。
   - 已提交并推送：`f7262cf`（源码 + 验收脚本 + CHANGELOG 中英）。触发 `gh workflow run deploy.yml --repo ErgeAIA/ThemeVault --ref main`，run `48345108341` build/deploy 全绿。
