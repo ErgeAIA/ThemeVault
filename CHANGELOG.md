@@ -16,6 +16,7 @@
   - 搜索框 placeholder 显式设 `var(--tv-dim)`（原为浏览器默认灰，仅 3.5:1）
   - 侧栏分组标题改用 `--tv-muted`，把 `--tv-dim` 留给更次要信息
   - 海选 hero 的 h2 由 17px 提到 19px，h1→h2 步进达 1.267:1
+  - 新增 `--tv-accent-text` 可读档：`themeVars()` 按 accent → hover → deep 取候选，须对 bg/surface/card ≥4.5:1、对 surface-2 ≥3:1（大文字线），全不达标退回黑白前景；CSS 29 处 `color: var(--tv-accent)` 已切换。亮主色作小字不可读的问题（如晨光 `#FF6A2B` 仅 2.41:1）就此消除
 - `tools/examples/lint-tokens-app.mjs` 审计范围扩展到工作台外壳（新增顶栏 / 海选 / 侧栏与 `src/index.css`，16 → 18 个文件），并引入设计常量白名单——原硬编码色这类缺陷从此可被自动拦截
 - `DESIGN.md` frontmatter 补全实际阶梯：`typography` 5 → 16 个角色、`rounded` 6 → 13 档；中性柜体描边登记为正式 token
 - 检测器豁免登记：左侧强调竖条（`side-tab`）为既定视觉手法，记入 `.impeccable/config.json`

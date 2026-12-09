@@ -16,6 +16,7 @@ This project has **no release artifacts**. Changes are separated by date, like a
   - The search field placeholder now sets `var(--tv-dim)` explicitly (it fell back to the browser's default grey at 3.5:1)
   - Sidebar group headings move to `--tv-muted`, leaving `--tv-dim` for less important text
   - The gallery hero h2 grows from 17px to 19px, putting the h1→h2 step at 1.267:1
+  - New `--tv-accent-text` readable tier: `themeVars()` picks from accent → hover → deep, requiring ≥4.5:1 on bg/surface/card and ≥3:1 (large text) on surface-2, falling back to black/white; 29 CSS rules switched from `color: var(--tv-accent)`. Bright accents used as small text (e.g. Dawn `#FF6A2B` at 2.41:1) are now readable
 - `tools/examples/lint-tokens-app.mjs` extends its audit scope to the workbench shell (top bar / gallery / sidebar plus `src/index.css`, 16 → 18 files) and adds a design-constant allowlist — hard-coded colors like the old badge colors are now caught automatically
 - `DESIGN.md` frontmatter records the real scale: `typography` grows from 5 to 16 roles and `rounded` from 6 to 13 steps; the neutral cabinet stroke is registered as a proper token
 - Detector exemption registered: the left accent bar (`side-tab`) is an established visual device, recorded in `.impeccable/config.json`

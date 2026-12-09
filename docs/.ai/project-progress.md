@@ -29,7 +29,13 @@ description: >
   - **真实渲染量测（本地构建产物，1440×1000）**：`#001 夜灯` 与 `#002 晨光` 两套品牌主题下均为——381 个徽标**低于 4.5:1 者 0 个**（最差 4.53）、6060 个标签全 11px、复制按钮全 24px、**触控目标低于 24px 者 0 个**（31 个侧栏项亦全达标）、无横向溢出；侧栏分组标题实测取 `--tv-muted`（夜灯 `#C0B7A9` / 晨光 `#55524C`）。
   - **补充修复**：复测发现 `.pg-fontid-name`（字体身份标签）同属「10.5px + opacity 0.72」双重削弱且部分主题下对比度仅 3.6:1 → 提到 11px 并去掉 `opacity`（提交 `af730c0`）。
   - **线上终验**：部署 run `48355371848` success，线上 `assets/index-ZdOXSUpp.js` + `assets/index-C8W_z-mb.css` 与本地构建 SHA256 逐字节相同。390×844 渲染扫描 **6620 → 331 条**：`undersized-ui-text` **归零**、`pg-badge` 相关告警 **0 条**；剩余 331 条全部指向**主题自身源值**（solarized #035/#137、vue #060、falcon #064/#065 的上游原文色），属硬性规则 7「AA 标红项是源主题事实，不擅自改值」的保护范围，**不修**。
-  - 待用户验证：实机观感（标签变大后卡片密度变化、徽标按主题变色后的整体观感）。
+  - **导航权重复测暴露新缺陷（P1 级，既有实现）**：`#002 晨光` 的 accent 橙 `#FF6A2B` 作**文字色**在侧栏底仅 **2.41:1**（AA 需 4.5）——影响侧栏选中项、chip 选中态、下拉当前项、hero 数字、链接按钮、示例页组件等 **29 处**；全仓 58 个 light 主题多数同病（dracula/light 1.3、nord/light 1.81）。属「亮主色当小字」的系统性问题，非本次改动引入。
+  - **修复：新增 `--tv-accent-text` 可读档**（`src/data/tv.ts` 的 `themeVars()`）：候选链 accent → accent-hover → accent-deep（同色相加深），须对 **bg / surface / card 全部 ≥4.5:1**（正文场景）、对 surface-2 ≥3:1（其上唯一场景是 hero 20px 粗体数字，属 WCAG large text）；全不达标退回黑/白前景（fgFor，必有一端 ≥4.5）。CSS 中 `color: var(--tv-accent)` **29 处**全部切换为 `var(--tv-accent-text)`（border-color 保留 accent，按 3:1 大块线）。全仓模拟：152 主题中 87 用原色、32 用 hover、1 用 deep、31 退黑白，**无 FAIL**（transparent/3位 hex 边界由运行时兜底）。
+  - **精度修正过程**：第一版按 card 单底计算，实测晨光 `#B84A14` 对侧栏 surface 仅 4.39 漏判 → 改全表面全 AA；第二版把夜灯 accent 误退黑白（其对 surface-2 4.37 仅差 0.13）→ 区分正文 4.5 与大文字 3:1 两条线后，夜灯保留品牌橙（5.04）。线上终验：夜灯 `selectedContrast` 5.04（原色保留）、晨光 15.99（近黑 `#101014`），全部 AA。
+  - 门禁全绿：build/tsc/lint-tokens-app（39 var 引用完整、43 允许变量名——accent-text 自动纳入）/verify-app 46 项/gen_index --check。
+  - 待用户验证：实机观感——**晨光下选中态文字由橙变近黑是显眼的视觉变化**，需确认可接受；若想要「深一档的橙」而非近黑，需在主题层新增一个达标色（资产决策，须单独确认）。
+
+- **今日（2026-12-10）`/impeccable audit` 技术质量审计（只读，未改任何实现）**：审计 GitHub Pages 工作台（1440×1000 与 390×844 真实渲染 + `impeccable detect` 源码扫描）。**总分 15/20（Good）**：A11y 2 / 性能 3 / 主题化 3 / 响应式 3 / 实现完整性 4。问题 9 条（P0 0 / P1 2 / P2 4 / P3 3），报告存 `.impeccable/audit/2026-12-09T16-41-13Z__project.md`。
 
 - **今日（2026-12-10）`/impeccable audit` 技术质量审计（只读，未改任何实现）**：审计 GitHub Pages 工作台（1440×1000 与 390×844 真实渲染 + `impeccable detect` 源码扫描）。**总分 15/20（Good）**：A11y 2 / 性能 3 / 主题化 3 / 响应式 3 / 实现完整性 4。问题 9 条（P0 0 / P1 2 / P2 4 / P3 3），报告存 `.impeccable/audit/2026-12-09T16-41-13Z__project.md`。
   - **P1-1**：`src/components/PaletteGallery.tsx:224` 与 `:301` 用内联 `#6ee787`/`#ff8a80` 画 AA 通过/失败徽标——工作台唯一违反 Source Is The Palette Rule 处；在浅色卡上仅 1.4:1 / 2.1:1（WCAG SC 1.4.3 不达标）。
