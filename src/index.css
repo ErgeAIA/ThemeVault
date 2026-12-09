@@ -455,8 +455,8 @@ code {
 }
 
 .pg-fontid-name {
-  font-size: 10.5px;
-  opacity: 0.72;
+  /* 与 .pg-sw-label 同口径：字号回到 11px，弱化交给主题色而非半透明叠加 */
+  font-size: 11px;
   margin-bottom: 4px;
   font-family: var(--tv-font-code);
 }
