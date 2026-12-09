@@ -2,7 +2,7 @@
 title: Debug Log
 type: debug-log
 project: ThemeVault
-updated: 2026-10-22
+updated: 2026-12-10
 description: >
   反复调试的 bug 追加记录，优先级与实现事实对齐。只追加，不删除或改写历史。
   AI 在本文件新增或修改任何条目后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -15,6 +15,15 @@ description: >
 > 字段：`- **日期**：` / `- **现象**：` / `- **根因**：` / `- **修复**：` / `- **验证限制**：` / `- **教训**：`
 
 ***
+
+## BUG-003: 工作台 AA 徽标硬编码色，浅色主题卡上对比度仅 1.4:1
+
+- **日期**：2026-12-10
+- **现象**：`/impeccable audit` 渲染扫描 1440×1000 线上页面，6620 条告警去重后归为 8 类；其中 215 条 `low-contrast`、189 条 `gray-on-color` 指向海选卡片的 AA 徽标——通过徽标在浅色卡（`#FAF1E9` 晨光、`#f7f7f8` 等）上仅 **1.4:1**，失败徽标 2.1:1，远低于 WCAG AA 的 4.5:1。
+- **根因**：`src/components/PaletteGallery.tsx:224` 与 `:301` 用**内联 style** 写死 `#6ee787`（通过）/ `#ff8a80`（失败）。这两个色早于 `--tv-*` 主题变量体系写成，后续接入主题变量时未回补，是全站唯一残留的硬编码前景色——违反本仓 DESIGN.md 的 Source Is The Palette Rule。渲染扫描同时暴露第二类根因：`.pg-sw-label` 用 10px + `opacity: 0.85` 双重削弱，渲染出 6060 个低于 11px 下限的功能文字（承载的正是语义角色名）。
+- **修复**：**本次未修**——audit 的职责是记录发现，不改代码。修复方案已写入 `docs/.ai/audit/audit-2026-12-10.md`：徽标改用 `--tv-ok`/`--tv-danger`（深色方案用 `*-on-dark` 变体）并追加 ✓/✗ 字形；`.pg-sw-label` 提到 11px 并去掉 `opacity`，改用 `--tv-dim` 表达弱化。
+- **验证限制**：修复后需在 `#001`（夜灯）与 `#002`（晨光）两套品牌主题下分别复测——浅色卡是本缺陷暴露面最大的一侧，只测深色会漏判。审计本身已在 390×844 与 1440×1000 两个视口、真实线上产物上完成量测。
+- **教训**：**「零裸色值」的门禁只覆盖示例页目录**（`tools/examples/lint-tokens-app.mjs` 的审计范围是 `src/components/examples/**` + `src/styles/examples*.css`），顶栏、海选与侧栏不在门禁内——这解释了为何唯一一处硬编码色能长期存活且无人察觉。门禁的覆盖范围本身需要与「界面零裸色值」的承诺对齐；同类风险还有 placeholder 默认色与 `outline: none` 的焦点样式，两者本次实测均未出问题，但同样在门禁之外。
 
 ## BUG-002: opencode 家族 camelCase 角色被正则静默丢弃
 
