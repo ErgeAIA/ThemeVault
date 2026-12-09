@@ -17,6 +17,14 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）`/impeccable audit` 技术质量审计（只读，未改任何实现）**：审计 GitHub Pages 工作台（1440×1000 与 390×844 真实渲染 + `impeccable detect` 源码扫描）。**总分 15/20（Good）**：A11y 2 / 性能 3 / 主题化 3 / 响应式 3 / 实现完整性 4。问题 9 条（P0 0 / P1 2 / P2 4 / P3 3），报告存 `.impeccable/audit/2026-12-09T16-41-13Z__project.md`。
+  - **P1-1**：`src/components/PaletteGallery.tsx:224` 与 `:301` 用内联 `#6ee787`/`#ff8a80` 画 AA 通过/失败徽标——工作台唯一违反 Source Is The Palette Rule 处；在浅色卡上仅 1.4:1 / 2.1:1（WCAG SC 1.4.3 不达标）。
+  - **P1-2**：`src/index.css:497` `.pg-sw-label` 用 10px + `opacity: 0.85` 双重削弱，渲染出 **6060 个** 低于 11px 下限的功能文字，且承载的正是语义角色名（选色时最该看清的一层）。
+  - **P2**：`.pg-copy` 复制按钮高 20–21px（<24px，SC 2.5.8）；搜索框 placeholder 落到浏览器默认灰仅 3.5:1；侧栏分组标题用 `--tv-dim` 处于及格线边缘；`DESIGN.md` 阶梯比实现窄导致 84 条 advisory（属文档不全，非代码缺陷）。
+  - **P3**：`side-tab` 竖条与中性半透明描边两处检测器噪声，建议登记豁免；h1/h2 相邻步进 1.15:1 偏小。
+  - **已核实为健康项**：全站仅 2 处硬编码色；`lint-tokens-app.mjs` 门禁有效；390px 零横向溢出、单列正常；`header/main/nav` 地标齐全、h1 唯一；**0 个「无 outline 且无替代焦点样式」的可聚焦元素**；3 处 `prefers-reduced-motion` 已覆盖主要过渡；品牌主题 `#001`/`#002` 的 text/muted/dim 对比度 14.81/9.39/6.92 与 16.21/6.98/4.57 全达标。
+  - 未改任何源码与生成物；仅新增审计报告与本进度记录。
+
 - **今日（2026-12-10）`/impeccable document` 记录既有视觉系统**：扫描模式（非 seed 模式）——项目已有完整 CSS/组件代码，走「自动提取 → 确认定性语言 → 写文件」。提取事实：圆角 2/3/5/6/7/8/9/10/12/14px 与 999px 胶囊；字号 10–17px 为主、示例页 28–34px；字重 600/700 为主；阴影仅 4 处（浮层 0 8px 24px、对话框 0 20px 60px、侧栏 4px 0 24px、选中环 0 0 0 2px）；过渡 0.12/0.15/0.2s；断点 1120/960/900/620/520px；界面零裸色值、全部走 `--tv-*`。
   - 经结构化问答确认：Creative North Star＝「展柜」；配色性格＝「墨夜灯与晨曦」（`#16120E`/`#F2570F` 与 `#FAF1E9`/`#FF6A2B`）；层次口径＝**平面优先、只靠面色阶分层**。
   - 落盘 `DESIGN.md`（官方 DESIGN.md 规范：YAML frontmatter 33 个颜色 token + 5 个排版角色 + rounded/spacing + 8 个组件变体，正文严格按 Overview→Colors→Typography→Layout→Elevation & Depth→Shapes→Components→Do's and Don'ts 八节顺序；含 6 条 Named Rules）与 `.impeccable/design.json`（schemaVersion 2：33 条 colorMeta + 色调阶、4 个阴影 token、4 个动效 token、5 个断点、10 个自包含组件 HTML/CSS、narrative 映射）。
