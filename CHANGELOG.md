@@ -9,6 +9,16 @@
 ### 变更
 - 工作台首访默认主题改为 **#001 夜灯**（`erge/dark`）：`src/App.tsx` 的 `DEFAULT_ENTRY` 从 `opensquilla/ember` 改为 `erge/dark`，无 `localStorage` 时首访进入夜灯；已有主题选择仍按 `tvTheme` 恢复
 - `tools/examples/verify-app.mjs` 新增 `[1a]` 首访默认断言（全新 profile 无 `localStorage` 时必须选中 `#1 Dark · 夜灯`），防止默认入口被静默改回
+- **可访问性修复**（依据 `docs/.ai/audit/audit-2026-12-10.md` 的 9 条审计发现）：
+  - AA 徽标不再用硬编码 `#6ee787` / `#ff8a80`：改为按「`*-on-dark` → 原色 → `*-fill`」取主题语义色，并逐张卡片实测对比度，不达 4.5:1 自动顺延。浅色主题卡上原先仅 1.4:1 的不可读问题消除
+  - 色块角色标签由 10px 提到 11px，`opacity` 由 0.85 提到 0.9（弱化层级不再叠在字号上）
+  - 复制色板按钮补 `min-height: 24px`，满足 WCAG 2.5.8 最小目标尺寸
+  - 搜索框 placeholder 显式设 `var(--tv-dim)`（原为浏览器默认灰，仅 3.5:1）
+  - 侧栏分组标题改用 `--tv-muted`，把 `--tv-dim` 留给更次要信息
+  - 海选 hero 的 h2 由 17px 提到 19px，h1→h2 步进达 1.267:1
+- `tools/examples/lint-tokens-app.mjs` 审计范围扩展到工作台外壳（新增顶栏 / 海选 / 侧栏与 `src/index.css`，16 → 18 个文件），并引入设计常量白名单——原硬编码色这类缺陷从此可被自动拦截
+- `DESIGN.md` frontmatter 补全实际阶梯：`typography` 5 → 16 个角色、`rounded` 6 → 13 档；中性柜体描边登记为正式 token
+- 检测器豁免登记：左侧强调竖条（`side-tab`）为既定视觉手法，记入 `.impeccable/config.json`
 
 ## 2026-10-22
 

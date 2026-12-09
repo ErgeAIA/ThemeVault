@@ -9,6 +9,16 @@ This project has **no release artifacts**. Changes are separated by date, like a
 ### Changed
 - The workbench first-visit default theme is now **#001 夜灯** (`erge/dark`): `src/App.tsx`'s `DEFAULT_ENTRY` switches from `opensquilla/ember` to `erge/dark`; visitors without `localStorage` land on Night Lamp, while an existing `tvTheme` choice is still restored
 - `tools/examples/verify-app.mjs` gains assertion `[1a]` for the first-visit default (a fresh profile with no `localStorage` must select `#1 Dark · 夜灯`), guarding against silent regressions
+- **Accessibility fixes** (per the 9 findings in `docs/.ai/audit/audit-2026-12-10.md`):
+  - AA badges no longer hard-code `#6ee787` / `#ff8a80`: they now pick theme semantic colors via "`*-on-dark` → base → `*-fill`" and measure contrast against each card's own background, falling through when a color misses 4.5:1. The 1.4:1 unreadable case on light cards is gone
+  - Swatch role labels move from 10px to 11px, with `opacity` raised from 0.85 to 0.9 (weakening is no longer stacked on top of small type)
+  - The copy-palette button gains `min-height: 24px` to meet the WCAG 2.5.8 target-size minimum
+  - The search field placeholder now sets `var(--tv-dim)` explicitly (it fell back to the browser's default grey at 3.5:1)
+  - Sidebar group headings move to `--tv-muted`, leaving `--tv-dim` for less important text
+  - The gallery hero h2 grows from 17px to 19px, putting the h1→h2 step at 1.267:1
+- `tools/examples/lint-tokens-app.mjs` extends its audit scope to the workbench shell (top bar / gallery / sidebar plus `src/index.css`, 16 → 18 files) and adds a design-constant allowlist — hard-coded colors like the old badge colors are now caught automatically
+- `DESIGN.md` frontmatter records the real scale: `typography` grows from 5 to 16 roles and `rounded` from 6 to 13 steps; the neutral cabinet stroke is registered as a proper token
+- Detector exemption registered: the left accent bar (`side-tab`) is an established visual device, recorded in `.impeccable/config.json`
 
 ## 2026-10-20
 

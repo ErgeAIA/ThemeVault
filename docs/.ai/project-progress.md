@@ -17,6 +17,18 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）按 audit 建议修复工作台 P1/P2/P3（9 条全部处理）**：审计报告 `docs/.ai/audit/audit-2026-12-10.md` 的 9 条发现逐条修复，**未改任何主题源值与生成物**（`themes/`、`INDEX.json`、`preview/data.js` 零改动）。
+  - **P1-1 徽标硬编码色**：`src/components/PaletteGallery.tsx` 新增 `inkOn(bg, candidates)`——按「`*-on-dark` → 原色 → `*-fill`」顺序取候选，逐张卡片实测对当前底色的对比度，**不达 4.5:1 就顺延**，最后退回卡片前景色。徽标色从固定 2 色变为按主题逐卡计算（实测 48 种），彻底消除浅色卡上 1.4:1 的不可读。
+  - **P1-2 色块标签**：`.pg-sw-label` 10px → **11px**，`opacity: 0.85` → `0.9`（弱化不再叠在字号上）。6060 个标签全部 11px。
+  - **P2-1** `.pg-copy` 补 `min-height: 24px`（全站 151 个实例实测统一 24px）。**P2-2** `.gal-search::placeholder` 显式设 `var(--tv-dim)`（原为浏览器默认灰 3.5:1）。**P2-3** `.sim-nav-title` 改用 `--tv-muted`（原 `--tv-dim`）。
+  - **P3-3** `.gal-hero-text h2` 17px → 19px，h1→h2 步进 1.15:1 → **1.267:1**（达 1.25 目标）。**P3-1** `side-tab` 登记为检测器豁免（`.impeccable/config.json` 的 `detector.ignoreRules`，格式须为字符串数组——先用对象数组时 `impeccable doctor` 会报 `detector-ignore-rules-unknown`）。**P3-2** 中性半透明描边登记为正式 token `cabinet-edge*` / `cabinet-rule`（frontmatter + sidecar colorMeta）。
+  - **P2-4 文档补齐**：`DESIGN.md` frontmatter 的 `typography` 由 5 角色扩到 **16 角色**（补 caption/micro/nano/subhead/hero/hero-lg/metric/example-title/example-display/example-hero/base/base-lg/base-xl/tiny）、`rounded` 由 6 档扩到 **13 档**（补 sliver/dot/notch/hairline/micro/xs/sm/control/panel）。检测器 advisory 由 **84 → 0**，源码扫描总数 87 → **0**。
+  - **门禁补强（堵住 BUG-003 根因）**：`tools/examples/lint-tokens-app.mjs` 审计范围从示例页目录扩到**工作台外壳**（新增 `PaletteGallery.tsx` / `AppSim.tsx` / `App.tsx` / `index.css`，16 → 18 个文件），并引入 `DESIGN_CONSTANTS` 白名单（16 个刻意固定的设计常量：WCAG 对比度基准黑白、浮层遮罩黑、柜体中性描边、主题缺值时的中性占位）。白名单逻辑同时接入 `scanLiterals` 与 `analyzeTsx` 的强匹配分支（只改前者会漏掉 TSX 兜底路径）。
+  - **反向验证门禁有效**：把 P1-1 的原始硬编码 `#6ee787`/`#ff8a80` 重新注入 `PaletteGallery.tsx` → 门禁立刻报 4 处 FAIL；还原后 PASS。证明原缺陷从此可被自动拦截。
+  - **验证**：`pnpm build` EXIT 0；`python scripts/gen_index.py --check` EXIT 0；`node tools/examples/verify-app.mjs` 46 项 PASS / 0 FAIL；`node tools/examples/lint-tokens-app.mjs` PASS（18 文件、0 裸色值、38 个 var 引用完整、42 个允许变量名）、`--selftest` 全通过；`impeccable detect --json src/ index.html` **0 条**。
+  - **真实渲染量测（本地构建产物，1440×1000）**：`#001 夜灯` 与 `#002 晨光` 两套品牌主题下均为——381 个徽标**低于 4.5:1 者 0 个**（最差 4.53）、6060 个标签全 11px、复制按钮全 24px、**触控目标低于 24px 者 0 个**（31 个侧栏项亦全达标）、无横向溢出；侧栏分组标题实测取 `--tv-muted`（夜灯 `#C0B7A9` / 晨光 `#55524C`）。
+  - 待用户验证：实机观感（标签变大后卡片密度变化、徽标按主题变色后的整体观感）。
+
 - **今日（2026-12-10）`/impeccable audit` 技术质量审计（只读，未改任何实现）**：审计 GitHub Pages 工作台（1440×1000 与 390×844 真实渲染 + `impeccable detect` 源码扫描）。**总分 15/20（Good）**：A11y 2 / 性能 3 / 主题化 3 / 响应式 3 / 实现完整性 4。问题 9 条（P0 0 / P1 2 / P2 4 / P3 3），报告存 `.impeccable/audit/2026-12-09T16-41-13Z__project.md`。
   - **P1-1**：`src/components/PaletteGallery.tsx:224` 与 `:301` 用内联 `#6ee787`/`#ff8a80` 画 AA 通过/失败徽标——工作台唯一违反 Source Is The Palette Rule 处；在浅色卡上仅 1.4:1 / 2.1:1（WCAG SC 1.4.3 不达标）。
   - **P1-2**：`src/index.css:497` `.pg-sw-label` 用 10px + `opacity: 0.85` 双重削弱，渲染出 **6060 个** 低于 11px 下限的功能文字，且承载的正是语义角色名（选色时最该看清的一层）。

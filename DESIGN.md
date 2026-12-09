@@ -35,6 +35,10 @@ colors:
   danger: "#C2382E"
   info: "#4353B8"
   queued: "#8D73E3"
+  cabinet-edge: "rgba(128, 128, 140, 0.28)"
+  cabinet-edge-hover: "rgba(128, 128, 140, 0.6)"
+  cabinet-edge-strong: "rgba(128, 128, 140, 0.4)"
+  cabinet-rule: "rgba(128, 128, 140, 0.18)"
 typography:
   display:
     fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
@@ -61,12 +65,89 @@ typography:
     fontSize: "11.5px"
     fontWeight: 600
     letterSpacing: "0.04em"
+  caption:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.2
+  micro:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "10.5px"
+    fontWeight: 400
+    lineHeight: 1.35
+  nano:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "10px"
+    fontWeight: 400
+    lineHeight: 1.2
+  subhead:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1.4
+  hero:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.35
+  hero-lg:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "21px"
+    fontWeight: 600
+    lineHeight: 1.35
+  metric:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.3
+  example-title:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.3
+  example-display:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "30px"
+    fontWeight: 600
+    lineHeight: 1.25
+  example-hero:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.25
+  base:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.5
+  base-lg:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+  base-xl:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.5
+  tiny:
+    fontFamily: "Inter, system-ui, sans-serif, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\""
+    fontSize: "9px"
+    fontWeight: 400
+    lineHeight: 1.2
 rounded:
-  xs: "2px"
-  sm: "6px"
+  sliver: "1px"
+  dot: "2px"
+  notch: "3px"
+  hairline: "4px"
+  micro: "5px"
+  xs: "6px"
+  sm: "7px"
   md: "8px"
   lg: "9px"
+  control: "10px"
   surface: "12px"
+  panel: "14px"
   pill: "999px"
 spacing:
   xs: "4px"
