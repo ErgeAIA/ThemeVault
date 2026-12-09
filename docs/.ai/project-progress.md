@@ -2,7 +2,7 @@
 title: Project Progress
 type: project-progress
 project: ThemeVault
-updated: 2026-10-22
+updated: 2026-12-10
 description: >
   项目开发进度实时记录：阶段、分支、代码状态、最近进展。每次会话更新。
   AI 在本文件新增进展或修改当前状态后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -17,6 +17,11 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）默认品牌主题线上/线下一致性只读核对**：对象为 GitHub Pages 工作台 `https://ergeaia.github.io/ThemeVault/` 与本地 `main`（工作区无未提交主题改动，仅有未跟踪 `.ai/experience` 文档）。线上最近部署来自 `0b3f855`（run `39771433741` success），本地 HEAD 为 `d814575`；两者相隔只有 `686c691`（scripts 缓存/ROLE_RE）与 `d814575`（opencode `tokens.json` 角色补齐），不触达页面源码与调色数据。
+  - 线上 HTML 引用 `assets/index-C4fRDCPf.js` + `assets/index-L6uJ_M8k.css`；从当前源码 `pnpm build` EXIT 0 重建得到同名同哈希（JS `e586ac2a…` / CSS `1bffc55b…`），与下载产物逐字节相同；`python scripts/gen_index.py --check` EXIT 0。
+  - 线上包内嵌 `window.__TV` 与本地 `preview/data.js` 深度相等（generatedAt 同为 `2026-10-21T17:25:32+00:00`）。`#001 夜灯`（dark）与 `#002 晨光`（light）的 scheme、palette 全角色、`*-on-dark` color-mix 公式、38 个 `--tv-*` 变量差异均为 0；浏览器运行时计算样式实测逐项吻合（检查标签已恢复原 `tvTheme=6` 后关闭）。
+  - 结论：品牌主题调色改动已全部同步线上，暂无页面侧待同步项；本地领先线上的是两项非页面改动（脚本层与 `tokens.json`，`tokens.json` 不被前端消费），以及未跟踪的 `.ai/experience` 文档。
+  - 口径提醒：工作台首访默认主题仍是 `opensquilla/ember`（本地数据 `#006`，`src/App.tsx` 的 `DEFAULT_ENTRY`），线上同口径；若期望首访默认 `#001/#002`，那是本地代码尚未按该目标改动，不是同步缺失，须先改 `DEFAULT_ENTRY` 再部署。
 - **今日（2026-10-22）scripts/ 性能审查与优化 + tokens.json 角色补齐（DEC-022 / BUG-002）**：按 python-performance-optimization 方法先 profile 后改——新建只读缓存层 `scripts/_tvcommon.py`（`ROLE_RE` / `read_text` / `parse_palette` / `load_contract` 均 `@lru_cache`），gen_index / gen_tokens / lint_intake / gen_family_mapping / gen_docs_views 五个脚本改为共用，重复解析与重复 I/O 大幅收敛。
   - 顺手修掉两处真实缺陷：① `scripts/gen_tokens.py` 的 `ROLE_RE` 原为 `[a-z0-9-]`，opencode 家族的 camelCase 角色（`--backgroundElement` / `--textMuted` / `--syntaxComment` 等）被静默丢弃 → 72 套 opencode `tokens.json` 角色补齐（+27203 行，全为新增角色，其余 79 个主题无变化）；② `scripts/extract_css_vars.py:131` 读 `doc['entries']` 崩溃 → 改为 value-ledger 的实际键 `doc['values']`。
   - 实测：`gen_index --check` 249.4ms → ~185ms；单次运行的 `read_text` 调用 1435 → 582 次、contract.json 读取 120 → 24 次（收敛为每家族恰好一次）；`tokens_equal` 去掉每主题两次 `json.dumps` 往返。
