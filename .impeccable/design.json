@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: ThemeVault Workbench",
+  "extensions": {
+    "colorMeta": {
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "墨夜",
+        "canonical": "#16120E",
+        "tonalRamp": [
+          "#0B0908",
+          "#16120E",
+          "#241F1B",
+          "#3A342D",
+          "#5F6B7A",
+          "#A39D93",
+          "#C0B7A9",
+          "#EDE4D8"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "夜面",
+        "canonical": "#201A15",
+        "tonalRamp": [
+          "#0D0A09",
+          "#16120E",
+          "#201A15",
+          "#2C2620",
+          "#3A342D",
+          "#6E6558",
+          "#A39D93",
+          "#C0B7A9"
+        ]
+      },
+      "night-surface-2": {
+        "role": "neutral",
+        "displayName": "次夜面",
+        "canonical": "#2C2620",
+        "tonalRamp": [
+          "#12100D",
+          "#201A15",
+          "#2C2620",
+          "#3A342D",
+          "#4A4339",
+          "#7A7062",
+          "#A39D93",
+          "#C0B7A9"
+        ]
+      },
+      "night-elevated": {
+        "role": "neutral",
+        "displayName": "浮夜",
+        "canonical": "#2E2823",
+        "tonalRamp": [
+          "#141110",
+          "#241F1B",
+          "#2E2823",
+          "#3A342D",
+          "#4A4339",
+          "#827869",
+          "#A39D93",
+          "#C0B7A9"
+        ]
+      },
+      "night-hover": {
+        "role": "neutral",
+        "displayName": "拂夜",
+        "canonical": "#322A24",
+        "tonalRamp": [
+          "#16130F",
+          "#2C2620",
+          "#322A24",
+          "#453D34",
+          "#564C41",
+          "#8A7E70",
+          "#A39D93",
+          "#C0B7A9"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "夜卡",
+        "canonical": "#241F1B",
+        "tonalRamp": [
+          "#100E0C",
+          "#1A1613",
+          "#241F1B",
+          "#322A24",
+          "#3A342D",
+          "#6E6558",
+          "#A39D93",
+          "#C0B7A9"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "暖白墨",
+        "canonical": "#EDE4D8",
+        "tonalRamp": [
+          "#16120E",
+          "#3A342D",
+          "#6E6558",
+          "#A39D93",
+          "#C0B7A9",
+          "#DCD2C4",
+          "#E8E0D3",
+          "#F5EFE6"
+        ]
+      },
+      "night-text-muted": {
+        "role": "neutral",
+        "displayName": "灰墨",
+        "canonical": "#C0B7A9",
+        "tonalRamp": [
+          "#16120E",
+          "#3A342D",
+          "#5F6B7A",
+          "#8A8074",
+          "#A39D93",
+          "#B3AA9D",
+          "#C0B7A9",
+          "#DCD2C4"
+        ]
+      },
+      "night-text-dim": {
+        "role": "neutral",
+        "displayName": "淡墨",
+        "canonical": "#A39D93",
+        "tonalRamp": [
+          "#16120E",
+          "#3A342D",
+          "#5F6B7A",
+          "#7A7062",
+          "#8A8074",
+          "#A39D93",
+          "#B3AA9D",
+          "#C0B7A9"
+        ]
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "夜灰",
+        "canonical": "#3A342D",
+        "tonalRamp": [
+          "#0E0C0A",
+          "#1A1613",
+          "#2C2620",
+          "#3A342D",
+          "#4A4339",
+          "#6E6558",
+          "#8A8074",
+          "#A39D93"
+        ]
+      },
+      "night-border-strong": {
+        "role": "neutral",
+        "displayName": "夜灰强",
+        "canonical": "#4A4339",
+        "tonalRamp": [
+          "#100E0C",
+          "#201A15",
+          "#3A342D",
+          "#4A4339",
+          "#5C5449",
+          "#7A7062",
+          "#9A9083",
+          "#B3AA9D"
+        ]
+      },
+      "night-accent": {
+        "role": "primary",
+        "displayName": "灯焰橙",
+        "canonical": "#F2570F",
+        "tonalRamp": [
+          "#2A0C02",
+          "#5A1B04",
+          "#8A2C07",
+          "#B8420B",
+          "#D9500E",
+          "#F2570F",
+          "#FF8A45",
+          "#FFC09A"
+        ]
+      },
+      "night-accent-hover": {
+        "role": "primary",
+        "displayName": "暮橙",
+        "canonical": "#C2460B",
+        "tonalRamp": [
+          "#230A02",
+          "#481703",
+          "#6F2607",
+          "#94340A",
+          "#B8400B",
+          "#C2460B",
+          "#D97038",
+          "#EDA078"
+        ]
+      },
+      "night-accent-fg": {
+        "role": "neutral",
+        "displayName": "近黑墨",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "#050504",
+          "#0B0A09",
+          "#111010",
+          "#171614",
+          "#2A2724",
+          "#4A463F",
+          "#7A756C",
+          "#A39D93"
+        ]
+      },
+      "dawn-paper": {
+        "role": "neutral",
+        "displayName": "晨纸",
+        "canonical": "#FAF1E9",
+        "tonalRamp": [
+          "#3A2E23",
+          "#5F4C3C",
+          "#8A7160",
+          "#B49885",
+          "#D9BFAE",
+          "#F0DDCE",
+          "#F8E9DC",
+          "#FDF7F1"
+        ]
+      },
+      "dawn-surface": {
+        "role": "neutral",
+        "displayName": "晨面",
+        "canonical": "#FBE8DD",
+        "tonalRamp": [
+          "#4A382B",
+          "#6E5646",
+          "#96745E",
+          "#BC9378",
+          "#DDB69D",
+          "#F0D4C1",
+          "#FAE7DC",
+          "#FFF6F0"
+        ]
+      },
+      "dawn-surface-2": {
+        "role": "neutral",
+        "displayName": "次晨面",
+        "canonical": "#EDE8DE",
+        "tonalRamp": [
+          "#4C483E",
+          "#6E695C",
+          "#948D7C",
+          "#B8B1A0",
+          "#D5CEC0",
+          "#E6E0D4",
+          "#EDE8DE",
+          "#F7F3EB"
+        ]
+      },
+      "dawn-elevated": {
+        "role": "neutral",
+        "displayName": "浮晨",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#5A5A5A",
+          "#828282",
+          "#AAAAAA",
+          "#D0D0D0",
+          "#E6E6E6",
+          "#F2F2F2",
+          "#F9F9F9",
+          "#FFFFFF"
+        ]
+      },
+      "dawn-hover": {
+        "role": "neutral",
+        "displayName": "拂晨",
+        "canonical": "#F3E5DB",
+        "tonalRamp": [
+          "#483527",
+          "#6B5240",
+          "#94735C",
+          "#BC9479",
+          "#DDB9A1",
+          "#EED8C8",
+          "#F3E5DB",
+          "#FBF4EE"
+        ]
+      },
+      "dawn-text": {
+        "role": "neutral",
+        "displayName": "晨墨",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "#171614",
+          "#3A352F",
+          "#5F5951",
+          "#847E75",
+          "#AAA49B",
+          "#C8C3BB",
+          "#DEDAD3",
+          "#EDE4D8"
+        ]
+      },
+      "dawn-text-muted": {
+        "role": "neutral",
+        "displayName": "晨灰墨",
+        "canonical": "#55524C",
+        "tonalRamp": [
+          "#171614",
+          "#33312C",
+          "#55524C",
+          "#78746D",
+          "#9A968F",
+          "#B8B4AD",
+          "#CFCBC5",
+          "#E2DFDA"
+        ]
+      },
+      "dawn-text-dim": {
+        "role": "neutral",
+        "displayName": "晨淡墨",
+        "canonical": "#706E69",
+        "tonalRamp": [
+          "#2B2A27",
+          "#43423E",
+          "#5C5A56",
+          "#706E69",
+          "#8B8984",
+          "#A6A49F",
+          "#BCBAB5",
+          "#D2D0CB"
+        ]
+      },
+      "dawn-border": {
+        "role": "neutral",
+        "displayName": "晨灰",
+        "canonical": "#E2DDD3",
+        "tonalRamp": [
+          "#5A554C",
+          "#7C766B",
+          "#A09889",
+          "#C0B8A9",
+          "#D6CFC2",
+          "#E2DDD3",
+          "#EEEAE2",
+          "#F7F4EF"
+        ]
+      },
+      "dawn-border-strong": {
+        "role": "neutral",
+        "displayName": "晨灰强",
+        "canonical": "#D2CCBE",
+        "tonalRamp": [
+          "#4A463D",
+          "#6B6559",
+          "#918A7C",
+          "#B4AC9C",
+          "#CBC4B5",
+          "#D2CCBE",
+          "#E2DDD3",
+          "#F0EDE7"
+        ]
+      },
+      "dawn-accent": {
+        "role": "primary",
+        "displayName": "朝阳橙",
+        "canonical": "#FF6A2B",
+        "tonalRamp": [
+          "#5C1D02",
+          "#8E3008",
+          "#B7440E",
+          "#DA5415",
+          "#F05E20",
+          "#FF6A2B",
+          "#FF9560",
+          "#FFC4A1"
+        ]
+      },
+      "dawn-accent-hover": {
+        "role": "primary",
+        "displayName": "暮橙",
+        "canonical": "#D15723",
+        "tonalRamp": [
+          "#4A1602",
+          "#742206",
+          "#9A300B",
+          "#B84310",
+          "#D15723",
+          "#DE7648",
+          "#EA9A76",
+          "#F3BEA5"
+        ]
+      },
+      "dawn-accent-fg": {
+        "role": "neutral",
+        "displayName": "近黑墨",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "#050504",
+          "#0B0A09",
+          "#111010",
+          "#171614",
+          "#2A2724",
+          "#4A463F",
+          "#7A756C",
+          "#A39D93"
+        ]
+      },
+      "focus-line": {
+        "role": "primary",
+        "displayName": "焦点线",
+        "canonical": "#D95C1E",
+        "tonalRamp": [
+          "#3A1003",
+          "#5E1C06",
+          "#82290A",
+          "#A6370F",
+          "#C2460B",
+          "#D95C1E",
+          "#E9834F",
+          "#F2AE87"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "成功绿",
+        "canonical": "#257552",
+        "tonalRamp": [
+          "#062016",
+          "#0C3B28",
+          "#13553A",
+          "#1B6C4B",
+          "#257552",
+          "#3F9470",
+          "#6CB694",
+          "#A6D8C1"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "警告琥珀",
+        "canonical": "#8A6410",
+        "tonalRamp": [
+          "#241800",
+          "#3D2C03",
+          "#564006",
+          "#6E500A",
+          "#8A6410",
+          "#A88233",
+          "#C4A05C",
+          "#E3C793"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "危险赤",
+        "canonical": "#C2382E",
+        "tonalRamp": [
+          "#3A0C08",
+          "#611510",
+          "#88201A",
+          "#A52C22",
+          "#C2382E",
+          "#D1574E",
+          "#E08176",
+          "#EFB2AA"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "信息蓝",
+        "canonical": "#4353B8",
+        "tonalRamp": [
+          "#0E1340",
+          "#1B2469",
+          "#283492",
+          "#3544A4",
+          "#4353B8",
+          "#6070CB",
+          "#8894DD",
+          "#BCC3EE"
+        ]
+      },
+      "queued": {
+        "role": "tertiary",
+        "displayName": "排队紫",
+        "canonical": "#8D73E3",
+        "tonalRamp": [
+          "#241749",
+          "#3A256B",
+          "#51338D",
+          "#6B4BB2",
+          "#8D73E3",
+          "#A48DEB",
+          "#BCAAF2",
+          "#DDD3F9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "示例页内部的顶级标题，属于被陈列内容，不是工作台本身的层级。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "海选页 hero 区的统计数字，用主色着色。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "卡片标题、主题名、顶栏产品名、示例页小节标题。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "导航项、按钮文字、输入框、说明文本。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "元信息、徽章、色块数值、导航分组标题；等宽 + tabular-nums。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay-panel",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.22)",
+        "purpose": "主题下拉列表与浮层面板，唯一承担悬浮语义的一档。"
+      },
+      {
+        "name": "overlay-dialog",
+        "value": "0 20px 60px rgba(0, 0, 0, 0.4)",
+        "purpose": "覆盖式对话框。"
+      },
+      {
+        "name": "sidebar-edge",
+        "value": "4px 0 24px rgba(0, 0, 0, 0.3)",
+        "purpose": "折叠态侧栏的边缘。"
+      },
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 2px rgba(255, 255, 255, 0.85)",
+        "purpose": "海选卡片选中态的白色外环，是状态标记而非阴影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "默认状态过渡缓动（对应实现中的 0.12s ease 系列）。"
+      },
+      {
+        "name": "duration-micro",
+        "value": "0.12s",
+        "purpose": "颜色、背景、透明度等微交互反馈。"
+      },
+      {
+        "name": "duration-quick",
+        "value": "0.15s",
+        "purpose": "卡片 hover 上浮与边框变化。"
+      },
+      {
+        "name": "duration-panel",
+        "value": "0.2s",
+        "purpose": "侧栏折叠展开等结构性变化。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xl",
+        "value": "1120px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "sm",
+        "value": "620px"
+      },
+      {
+        "name": "xs",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "唯一的主行动按钮，背景取主题 accent，文字取主题 accent-foreground（品牌主题为近黑）。",
+      "html": "<button class=\"ds-btn-primary\">保存主题</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 8px; padding: 7px 14px; font: 600 13px/1.4 Inter, system-ui, sans-serif; cursor: pointer; background: #F2570F; color: #171614; transition: filter 0.12s, background 0.12s; } .ds-btn-primary:hover { background: #C2460B; } .ds-btn-primary:active { filter: brightness(0.92); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "次级动作，透明底 + 强描边，hover 转 hover 面。",
+      "html": "<button class=\"ds-btn-ghost\">重置筛选</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 7px 14px; font: 600 13px/1.4 Inter, system-ui, sans-serif; cursor: pointer; background: transparent; border: 1px solid #4A4339; color: #EDE4D8; transition: filter 0.12s, background 0.12s; } .ds-btn-ghost:hover { background: #322A24; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "破坏性动作，危险色混底 + 混边 + 危险色文字。",
+      "html": "<button class=\"ds-btn-danger\">删除主题</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 7px 14px; font: 600 13px/1.4 Inter, system-ui, sans-serif; cursor: pointer; background: color-mix(in srgb, #C2382E 13%, transparent); border: 1px solid color-mix(in srgb, #C2382E 35%, transparent); color: #C2382E; transition: filter 0.12s, background 0.12s; } .ds-btn-danger:hover { background: color-mix(in srgb, #C2382E 20%, transparent); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "方案筛选与排序切换的胶囊标签，选中态为主色描边 + 主色文字。",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">Dark</span><span class=\"ds-chip ds-chip-on\">Light</span></div>",
+      "css": ".ds-chips { display: inline-flex; gap: 6px; } .ds-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #3A342D; background: #241F1B; color: #C0B7A9; font: 400 12.5px/1.4 Inter, system-ui, sans-serif; } .ds-chip-on { border-color: #F2570F; color: #F2570F; background: color-mix(in srgb, #F2570F 12%, transparent); font-weight: 600; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "海选页搜索框，focus 时描边换成焦点线，不发光不加粗。",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"搜索主题名或编号…\" />",
+      "css": ".ds-input { flex: 0 1 300px; padding: 7px 12px; border-radius: 8px; border: 1px solid #3A342D; background: #241F1B; color: #EDE4D8; font: 400 13px/1.4 Inter, system-ui, sans-serif; outline: none; } .ds-input:focus { border-color: #D95C1E; } .ds-input::placeholder { color: #A39D93; }"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "侧栏导航条目，选中态为主色 14% 混底 + 主色文字，不实心反白。",
+      "html": "<a class=\"ds-nav-item\" href=\"#\">调色板海选</a>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border: none; border-radius: 8px; background: transparent; color: #C0B7A9; font: 400 13px/1.4 Inter, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; } .ds-nav-item:hover { background: #322A24; color: #EDE4D8; } .ds-nav-item-on { background: color-mix(in srgb, #F2570F 14%, transparent); color: #F2570F; font-weight: 600; }"
+    },
+    {
+      "name": "Palette Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "海选页主题样本卡，静止无阴影，hover 上浮 1px，选中态为白色 2px 外环。",
+      "html": "<div class=\"ds-pg-card\"><div class=\"ds-pg-head\"><b>Dark | 夜灯</b><span class=\"ds-pg-meta\">#001 · dark</span></div></div>",
+      "css": ".ds-pg-card { position: relative; border-radius: 12px; border: 1px solid rgba(128, 128, 140, 0.28); overflow: hidden; cursor: pointer; padding: 12px 14px; background: #241F1B; color: #EDE4D8; font: 400 13px/1.5 Inter, system-ui, sans-serif; transition: border-color 0.15s, transform 0.15s; } .ds-pg-card:hover { border-color: rgba(128, 128, 140, 0.6); transform: translateY(-1px); } .ds-pg-card.selected { border-color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); } .ds-pg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .ds-pg-head b { font-size: 15px; font-weight: 600; } .ds-pg-meta { font-size: 11px; opacity: 0.85; text-align: right; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Swatch",
+      "kind": "custom",
+      "description": "色板网格中的单枚色块，上方色面 + 下方角色标签，等宽对齐。",
+      "html": "<div class=\"ds-pg-sw\"><div class=\"ds-pg-sw-color\">#16120E</div><div class=\"ds-pg-sw-label\">bg</div></div>",
+      "css": ".ds-pg-sw { border-radius: 6px; overflow: hidden; } .ds-pg-sw-color { height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: #16120E; color: #EDE4D8; font: 400 11px/1.2 ui-monospace, monospace; font-variant-numeric: tabular-nums; } .ds-pg-sw-label { font-size: 10px; text-align: center; padding: 2px 1px 4px; white-space: normal; word-break: break-word; line-height: 1.2; opacity: 0.85; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "description": "语法高亮演示块，六个语法色档全部来自主题。",
+      "html": "<pre class=\"ds-code\"><span class=\"ds-tk-k\">const</span> <span class=\"ds-tk-t\">theme</span> = <span class=\"ds-tk-s\">'night-lamp'</span>;</pre>",
+      "css": ".ds-code { margin: 0; padding: 13px 14px; border-radius: 9px; background: #2C2620; border: 1px solid #3A342D; color: #EDE4D8; font: 400 12px/1.65 ui-monospace, monospace; overflow-x: auto; white-space: pre; } .ds-tk-c { color: #5F6B7A; } .ds-tk-k { color: #8E24AA; } .ds-tk-s { color: #2E7D32; } .ds-tk-l { color: #8A5700; } .ds-tk-t { color: #1E55C7; } .ds-tk-a { color: #0E7490; }"
+    },
+    {
+      "name": "Theme Select",
+      "kind": "custom",
+      "description": "展柜核心控件：主题下拉，展开列表带当前项主色混底与 ✓ 标记。",
+      "html": "<div class=\"ds-sim-select\"><button class=\"ds-sim-select-btn\">#1 Dark · 夜灯 <span>▾</span></button></div>",
+      "css": ".ds-sim-select { position: relative; display: inline-block; } .ds-sim-select-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 240px; padding: 5px 22px 5px 8px; border-radius: 7px; border: 1px solid #3A342D; background: #2C2620; color: #EDE4D8; font: 400 12.5px/1.4 Inter, system-ui, sans-serif; cursor: pointer; } .ds-sim-select-btn:focus { border-color: #D95C1E; } .ds-sim-select-btn::after { content: '▾'; font-size: 10px; color: #A39D93; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "展柜",
+    "overview": "界面是一间陈列主题样本的展柜：每套主题是一枚可取用的样本卡，编号、中文名与色值像展签一样被陈列出来；访客沿着编号或家族顺序扫读、比较、选中，然后把选中的样本从展柜取下来，摊开在自己的工作台上看。界面不与样本争夺注意力——它更像展柜的柜体与照明，负责让样本被公平地看见。\n\n这种「展柜」身份带来一条贯穿全局的克制：工作台自身几乎不表达个性，它的颜色全部来自当前主题，通过 `--tv-*` 变量注入 `.app` 根节点。换句话说，柜体本身也是被陈列物染色的。主题不是贴在界面上的皮肤，而是界面的唯一色彩来源。\n\n密度是工具性的，不是装饰性的。字阶偏小（正文 13px、标签 11–11.5px、元信息 10–11px），但通过 `tabular-nums`、明确的色块网格与行高 1.5–1.7 的代码块保持可读；这是长时间盯参数表的工作台，不是海报。层次几乎不靠阴影，而靠面色阶——bg → bg-surface → bg-surface-2 → bg-elevated → bg-hover 在深色下逐级抬升，在浅色下逐级加深，构成可读的台阶。",
+    "keyCharacteristics": [
+      "颜色零硬编码：所有前景与背景来自 `--tv-*`，切换主题即全站换肤。",
+      "平面优先：层级由色调承担，阴影只服务于真正浮起的浮层。",
+      "展签式信息：编号、方案徽章、中文名、对比度健康度以小字号等宽呈现，像样本卡的标签。",
+      "表格化数字：所有数字（色值、对比度、计数）用等宽 + `tabular-nums` 对齐。",
+      "双主题同构：同一套 DOM 在 light/dark 下都成立，深浅由主题决定而非由界面分支。",
+      "同一数据源：海选卡片与仿真示例页读同一份 `preview/data.js`，因此展柜里看到的和摊开后看到的必然一致。"
+    ],
+    "rules": [
+      {
+        "name": "Single Voice Rule",
+        "body": "一屏之内，主色只承担「当前选中 / 可点击 / 关键数字」三类语义；大面积背景、边框、次要文本一律走中性阶。展柜不做霓虹灯。",
+        "section": "Colors"
+      },
+      {
+        "name": "Source Is The Palette Rule",
+        "body": "界面里出现的每一个颜色都必须能追溯到某套主题的 `palette.md`。不存在「界面自己的品牌色」。",
+        "section": "Colors"
+      },
+      {
+        "name": "Tabular Number Rule",
+        "body": "任何可能多行对齐的数字——色值、对比度、主题计数、序号——必须用等宽字体并加 `tabular-nums`，禁止用比例字体的数字。展签必须能竖着对齐。",
+        "section": "Typography"
+      },
+      {
+        "name": "Four-Pixel Floor Rule",
+        "body": "界面最小字号 10px（仅用于极次要元信息），正文与可操作文本不低于 11px。工具可以紧凑，但不能让人读不清自己在读什么。",
+        "section": "Typography"
+      },
+      {
+        "name": "Flat-By-Default Rule",
+        "body": "面板、卡片、按钮、导航在静止状态下没有阴影。阴影只在浮层与遮罩类元素上出现，且必须用 `color-mix` 或底色混合，不能用纯黑压暗（纯黑会破坏暖底色相）。",
+        "section": "Elevation & Depth"
+      },
+      {
+        "name": "Ring-Not-Shadow Rule",
+        "body": "选中态用边框色 + 外环表达，不用投影抬升。海选卡片的选中态是白色 2px 外环，这是识别「已选中」的唯一方式。",
+        "section": "Elevation & Depth"
+      }
+    ],
+    "dos": [
+      "让所有颜色来自 `var(--tv-*)`，组件内不写裸色值（可用 `color-mix()` 派生透明度）。",
+      "在写新界面时先跑 `node tools/examples/lint-tokens-app.mjs`，它会拦截裸色值、自造变量名与对比度不足的组合。",
+      "用 `tabular-nums` 对齐所有数字，用等宽字体承载色值与对比度。",
+      "让层级通过面色阶表达，而不是加阴影。",
+      "选中态用主色 14% 混底 + 主色文字，主按钮才用实心主色 + `accent-fg`。",
+      "保持最小字号不低于 10px，正文不低于 13px。"
+    ],
+    "donts": [
+      "在组件里写死任何颜色值，包括看似中性的灰——那会破坏主题换肤，也会让主题的原始色值失去权威性。",
+      "在静止状态的卡片、按钮、面板上加阴影；只有浮层与遮罩可以用，且必须用底色混合而非纯黑。",
+      "用主色做大面积背景填充整块区域；主色的面积越大，它就不再是信号。",
+      "用纯白或纯黑作为主色上的文字色——取主题的 `accent-foreground`（品牌主题为近黑 `#171614`）。",
+      "给所有色块加 `tabindex`；色块区会产生数千个键盘停靠点，反而破坏导航。",
+      "重新发明主题色值。界面消费 `palette.md`，不生产颜色。"
+    ]
+  }
+}

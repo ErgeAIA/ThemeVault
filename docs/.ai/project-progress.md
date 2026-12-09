@@ -17,6 +17,12 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）`/impeccable document` 记录既有视觉系统**：扫描模式（非 seed 模式）——项目已有完整 CSS/组件代码，走「自动提取 → 确认定性语言 → 写文件」。提取事实：圆角 2/3/5/6/7/8/9/10/12/14px 与 999px 胶囊；字号 10–17px 为主、示例页 28–34px；字重 600/700 为主；阴影仅 4 处（浮层 0 8px 24px、对话框 0 20px 60px、侧栏 4px 0 24px、选中环 0 0 0 2px）；过渡 0.12/0.15/0.2s；断点 1120/960/900/620/520px；界面零裸色值、全部走 `--tv-*`。
+  - 经结构化问答确认：Creative North Star＝「展柜」；配色性格＝「墨夜灯与晨曦」（`#16120E`/`#F2570F` 与 `#FAF1E9`/`#FF6A2B`）；层次口径＝**平面优先、只靠面色阶分层**。
+  - 落盘 `DESIGN.md`（官方 DESIGN.md 规范：YAML frontmatter 33 个颜色 token + 5 个排版角色 + rounded/spacing + 8 个组件变体，正文严格按 Overview→Colors→Typography→Layout→Elevation & Depth→Shapes→Components→Do's and Don'ts 八节顺序；含 6 条 Named Rules）与 `.impeccable/design.json`（schemaVersion 2：33 条 colorMeta + 色调阶、4 个阴影 token、4 个动效 token、5 个断点、10 个自包含组件 HTML/CSS、narrative 映射）。
+  - 自检：章节顺序与八节规范一致；northStar / keyCharacteristics / dos / donts / rules 与 sidecar 逐字对应；frontmatter 的 `{colors.*}` `{rounded.*}` 引用零缺失；sidecar colorMeta 与 frontmatter 颜色键双向一致；10 个组件片段静态检查全 PASS（类名 `ds-` 前缀、CSS 全覆盖、标签配平），并用 headless Chrome 实渲染验证 **10 项 / PASS 10 / FAIL 0**（底色、圆角、尺寸逐项符合规范）。
+  - 未改任何 UI 源码（`src/`、`index.html` 与 HEAD 一致）；`previews/` 与 `preview/data.js` 未动。视觉观感仍需用户实机确认。
+
 - **今日（2026-12-10）`/impeccable init` 捕获产品事实**：context 报告无 `PRODUCT.md` 但已有可运行 Web 界面，未创建 `DESIGN.md`、未做视觉改动。经结构化问答确认：主用户＝为外部项目取色迁移的开发者/设计师；不可替代机制＝可审计色板 + 即时仿真；必须保留＝原文色值与契约门禁 / `#001 夜灯`+`#002 晨光` 品牌口径 / 本仓不修改外部项目 / `INDEX.json`+迁移指南+复制色板可审计；新落地页/展示页构建路径＝`code-first`。
   - 落盘 `PRODUCT.md`（`impeccable:product-schema 1`，platform=web，含用户/目的/定位/约束/品牌承诺/证据/原则/无障碍）与 `.impeccable/config.json`（`buildPath: code`）。完成门禁确认 `PRODUCT.md` 存在且 schema/platform 正确。
   - live 首次配置生成 `.impeccable/live/config.json`；引导临时注入 `index.html` 后按技能 cleanup 执行 `impeccable live-server stop`，注入已剥离，`index.html` 与 HEAD 一致。`.gitignore` 补 Impeccable 运行时文件忽略，项目配置仍入库。
