@@ -35,6 +35,33 @@ const DEFAULT_ROOT = resolve(HERE, '..', '..')
 
 const SCAN_TSX_DIR = 'src/components/examples'
 const SCAN_CSS_GLOB = /^examples.*\.css$/i
+/**
+ * 工作台外壳（顶栏 / 海选 / 侧栏）纳入审计。
+ * 2026-12-10 起：审计发现 AA 徽标在 PaletteGallery.tsx 里用硬编码 #6ee787 / #ff8a80，
+ * 而当时的门禁只覆盖示例页目录（src/components/examples + src/styles/examples*.css），
+ * 顶栏 / 海选 / 侧栏全在门禁之外——这正是该硬编码能长期存活的原因。
+ * 见 docs/.ai/debug-log.md BUG-003 与 docs/.ai/audit/audit-2026-12-10.md P1-1。
+ */
+const SCAN_SHELL_TSX = ['src/components/PaletteGallery.tsx', 'src/components/AppSim.tsx', 'src/App.tsx']
+const SCAN_SHELL_CSS = ['src/index.css']
+/**
+ * 设计常量白名单：这些颜色是**刻意固定**的，不属于「该走主题却没走」的一类。
+ *   - #101014 / #f5f5f7：WCAG 对比度计算的两端基准（纯黑/纯白参照），改掉会让所有对比度数字失真。
+ *   - rgba(0, 0, 0, a)：浮层遮罩与投影的遮罩色，是覆盖在任意主题之上的暗幕，不属于主题语义色。
+ *   - rgba(128, 128, 140, a)：柜体中性描边（「展柜柜体」的恒定部分，见 DESIGN.md P3-2 登记）。
+ *   - #ffffff：选中态外环与 fallback 值。
+ *   - #e5e5e5 / #888888：主题缺该角色时的中性占位兜底（与 src/data/tv.ts 的 fallback 同源）。
+ * 其余任何裸色值仍判 FAIL。
+ */
+const DESIGN_CONSTANTS = new Set([
+  '#101014', '#f5f5f7', '#ffffff', '#e5e5e5',
+  '#888888',
+  'rgba(0, 0, 0, 0.22)', 'rgba(0, 0, 0, 0.12)', 'rgba(0, 0, 0, 0.3)',
+  'rgba(0, 0, 0, 0.4)', 'rgba(0, 0, 0, 0.42)', 'rgba(0, 0, 0, 0.5)',
+  'rgba(255, 255, 255, 0.85)',
+  'rgba(128, 128, 140, 0.18)', 'rgba(128, 128, 140, 0.28)',
+  'rgba(128, 128, 140, 0.4)', 'rgba(128, 128, 140, 0.6)',
+])
 const INDEX_JSON = 'INDEX.json'
 const DARK_THEME_NUMBER = 1
 const LIGHT_THEME_NUMBER = 2
@@ -220,6 +247,7 @@ function scanLiterals(text, lineOf, offsetBase, opts) {
     if (stringsOnly && !inRanges(m.index, ranges)) continue
     const before = m.index > 0 ? text[m.index - 1] : ''
     if (/[A-Za-z0-9_$]/.test(before)) continue
+    if (DESIGN_CONSTANTS.has('#' + digits.toLowerCase())) continue
     hits.push({ line: lineOf(base + m.index), kind: '裸十六进制色值', snippet: '#' + digits })
   }
 
@@ -227,6 +255,8 @@ function scanLiterals(text, lineOf, offsetBase, opts) {
   COLOR_FN_RE.lastIndex = 0
   while ((m = COLOR_FN_RE.exec(text)) !== null) {
     if (stringsOnly && !inRanges(m.index, ranges)) continue
+    const raw = text.slice(m.index, text.indexOf(')', m.index) + 1)
+    if (DESIGN_CONSTANTS.has(raw.toLowerCase())) continue
     hits.push({ line: lineOf(base + m.index), kind: '裸颜色函数', snippet: m[0] + '…' })
   }
 
@@ -439,11 +469,14 @@ function analyzeTsx(text, lineOf) {
     if (sm[1] === '#') {
       const before = sm.index > 0 ? src[sm.index - 1] : ''
       if (/[A-Za-z0-9_$]/.test(before)) continue
+      if (DESIGN_CONSTANTS.has('#' + sm[2].toLowerCase())) continue
       result.literals.push({
         line: lineOf(sm.index), kind: '裸十六进制色值', snippet: '#' + sm[2],
         context: src.slice(Math.max(0, sm.index - 40), sm.index + 20).replace(/\s+/g, ' ').trim(),
       })
     } else {
+      const raw = src.slice(sm.index, src.indexOf(')', sm.index) + 1)
+      if (DESIGN_CONSTANTS.has(raw.toLowerCase())) continue
       result.literals.push({
         line: lineOf(sm.index), kind: '裸颜色函数', snippet: sm[3].trim(),
         context: src.slice(Math.max(0, sm.index - 40), sm.index + 40).replace(/\s+/g, ' ').trim(),
@@ -608,6 +641,15 @@ function runMain(opts) {
   const targets = []
   for (const abs of walkFiles(tsxDir, (p, n) => /\.tsx$/.test(n), [])) targets.push(abs)
   for (const abs of walkFiles(stylesDir, (p, n) => SCAN_CSS_GLOB.test(n), [])) targets.push(abs)
+  // 工作台外壳（顶栏 / 海选 / 侧栏）一并纳入，见 SCAN_SHELL_TSX 注释
+  for (const rel of SCAN_SHELL_TSX) {
+    const abs = join(root, rel)
+    if (existsSync(abs)) targets.push(abs)
+  }
+  for (const rel of SCAN_SHELL_CSS) {
+    const abs = join(root, rel)
+    if (existsSync(abs)) targets.push(abs)
+  }
   targets.sort()
 
   // registry.tsx 里 import 了但文件不存在 → 标注跳过
@@ -624,10 +666,12 @@ function runMain(opts) {
     }
   }
 
-  push('ThemeVault 示例页 token 审计（lint-tokens-app.mjs）')
+  push('ThemeVault token 审计（lint-tokens-app.mjs）')
   push('根目录：' + root)
-  push('范围：' + SCAN_TSX_DIR + '/**/*.tsx + src/styles/examples*.css（' + targets.length + ' 个文件）')
-  push('例外：src/index.css 不参与门禁，仅作为变量定义来源')
+  push('范围：' + SCAN_TSX_DIR + '/**/*.tsx + src/styles/examples*.css（示例页）')
+  push('      + ' + SCAN_SHELL_TSX.join('、') + ' + ' + SCAN_SHELL_CSS.join('、') + '（工作台外壳）')
+  push('例外：src/styles/ 下非 examples*.css 不参与门禁，仅作为变量定义来源')
+  push('设计常量白名单（刻意固定，不判 FAIL）：' + DESIGN_CONSTANTS.size + ' 个')
   push('')
 
   if (!targets.length) {

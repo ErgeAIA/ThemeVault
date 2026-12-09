@@ -23,6 +23,21 @@ function readableOn(bg: string): string {
   return cDark >= cLight ? '#101014' : '#f5f5f7'
 }
 
+/**
+ * 在候选色里挑一个对当前卡片底色达 WCAG AA（4.5:1）的颜色。
+ * 用于主题语义色（ok / danger）与弱化色（text-dim）：主题自身的色值不保证在
+ * 每张卡片底上都达标（同一角色在不同主题间差异很大），因此逐张卡片实测后再用，
+ * 不达标就顺延到主题正文色，最后才退回卡片前景色。
+ */
+function inkOn(bg: string, candidates: (string | null | undefined)[]): string {
+  for (const c of candidates) {
+    if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) continue
+    const ratio = contrast(c, bg)
+    if (ratio !== null && ratio >= 4.5) return c
+  }
+  return readableOn(bg)
+}
+
 function minRatio(e: ThemeEntry): number {
   const vs = badgeInfos(e).map((b) => b.ratio).filter((r): r is number => r !== null)
   return vs.length ? Math.min(...vs) : Infinity
@@ -173,6 +188,17 @@ export default function PaletteGallery({
           const bg = cardBg(entry)
           const text = l1Value(entry, 'text') || '#e5e5e5'
           const ink = readableOn(bg)
+          // 主题语义色在当前卡片底上的可达 AA 版本（不达标自动顺延，不改主题源值）
+          const okInk = inkOn(bg, [
+            theme.tokens?.['ok-on-dark'],
+            theme.tokens?.['ok'],
+            theme.tokens?.['ok-fill'],
+          ])
+          const badInk = inkOn(bg, [
+            theme.tokens?.['danger-on-dark'],
+            theme.tokens?.['danger'],
+            theme.tokens?.['danger-fill'],
+          ])
           const isSel = theme.number === selectedNumber
           const numStr = String(theme.number).padStart(3, '0')
           const h = health(entry)
@@ -221,7 +247,7 @@ export default function PaletteGallery({
                   <span
                     key={b.role}
                     className={b.ok === false ? 'pg-badge fail' : 'pg-badge'}
-                    style={{ color: b.ratio === null ? ink : b.ok ? '#6ee787' : '#ff8a80' }}
+                    style={{ color: b.ratio === null ? ink : b.ok ? okInk : badInk }}
                   >
                     {b.text}
                   </span>
@@ -298,8 +324,8 @@ export default function PaletteGallery({
                   <span
                     className="pg-tag health"
                     style={{
-                      color: h.fail ? '#ff8a80' : '#6ee787',
-                      borderColor: h.fail ? '#ff8a80' : '#6ee787',
+                      color: h.fail ? badInk : okInk,
+                      borderColor: h.fail ? badInk : okInk,
                     }}
                   >
                     AA {h.tested - h.fail}/{h.tested}

@@ -318,6 +318,12 @@ code {
   border-color: var(--tv-focus);
 }
 
+/* placeholder 未显式设色会落到浏览器默认灰（#757575），在浅色卡上仅 3.5:1 */
+.gal-search::placeholder {
+  color: var(--tv-dim);
+  opacity: 1;
+}
+
 .chip {
   padding: 6px 12px;
   border-radius: 999px;
@@ -495,13 +501,14 @@ code {
 }
 
 .pg-sw-label {
-  font-size: 10px;
+  font-size: 11px;
   text-align: center;
   padding: 2px 1px 4px;
   white-space: normal;
   word-break: break-word;
   line-height: 1.2;
-  opacity: 0.85;
+  /* 弱化层级交给 opacity 不再叠在字号上：10px + 半透明会让角色名既小又淡 */
+  opacity: 0.9;
 }
 
 .pg-tags {
@@ -545,6 +552,7 @@ code {
 .pg-copy {
   font-size: 11px;
   padding: 2px 9px;
+  min-height: 24px;
   border-radius: 999px;
   background: transparent;
   border: 1px solid currentColor;
@@ -583,7 +591,8 @@ code {
 }
 
 .gal-hero-text h2 {
-  font-size: 17px;
+  /* 15px(h1) → 19px(h2) → 13px(body)：相邻步进 ≥1.25:1，层级靠字号也站得住 */
+  font-size: 19px;
   margin-bottom: 4px;
 }
 
@@ -689,7 +698,8 @@ code {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--tv-dim);
+  /* 分组标题是该主题下最弱的一层文字：用 --tv-muted，--tv-dim 留给更次要信息 */
+  color: var(--tv-muted);
 }
 
 .sim-nav-group {
