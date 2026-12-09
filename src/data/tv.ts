@@ -150,6 +150,21 @@ export function fgFor(bg: string): string {
   return cDark >= cLight ? '#101014' : '#f5f5f7'
 }
 
+/**
+ * 在候选色里挑一个对底色达 WCAG AA（4.5:1）的颜色，全不达标退回可读前景色。
+ * 供「accent 作文字色」场景使用：亮主色（如 #002 晨光的 #FF6A2B）在浅底上只有
+ * 2.4–2.6:1，而其 hover/deep 档是同色相的加深，属界面可用的语义色（不改主题源值，
+ * 只在运行时为界面文字挑选可读档位）。
+ */
+export function accentTextOn(bg: string, candidates: (string | null | undefined)[]): string {
+  for (const c of candidates) {
+    if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) continue
+    const ratio = contrast(c, bg)
+    if (ratio !== null && ratio >= 4.5) return c
+  }
+  return fgFor(bg)
+}
+
 // ===== 主题 → CSS 变量（--tv-*），含角色回退链 =====
 
 export function themeVars(entry: ThemeEntry): Record<string, string> {
@@ -178,6 +193,14 @@ export function themeVars(entry: ThemeEntry): Record<string, string> {
   const danger = first('danger', 'error', 'accent') ?? accent
   const info = first('info', 'accent') ?? accent
 
+  // accent 作文字色的可读档位：亮主色在浅底上不达标（如 #002 晨光 2.41:1），
+  // 顺延同色相的 hover/deep 加深档；全不达标退回黑/白前景。不改主题源值。
+  const accentText = accentTextOn(card, [
+    l1Value(entry, 'accent'),
+    l1Value(entry, 'accent-hover'),
+    l1Value(entry, 'accent-deep'),
+  ])
+
   return {
     '--tv-bg': bg,
     '--tv-surface': surface,
@@ -188,6 +211,7 @@ export function themeVars(entry: ThemeEntry): Record<string, string> {
     '--tv-border': border,
     '--tv-border-strong': borderStrong,
     '--tv-focus': first('border-focus') ?? accent,
+    '--tv-accent-text': accentText,
     '--tv-text': text,
     '--tv-muted': muted,
     '--tv-dim': dim,

@@ -274,7 +274,7 @@ code {
 
 .sim-select-item.current {
   background: color-mix(in srgb, var(--tv-accent) 14%, transparent);
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-weight: 600;
 }
 
@@ -334,8 +334,8 @@ code {
 }
 
 .chip.on {
-  border-color: var(--tv-accent);
-  color: var(--tv-accent);
+  border-color: var(--tv-accent-text);
+  color: var(--tv-accent-text);
   background: color-mix(in srgb, var(--tv-accent) 12%, transparent);
   font-weight: 600;
 }
@@ -619,7 +619,7 @@ code {
 .gal-hero-stats b {
   display: block;
   font-size: 20px;
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -729,7 +729,7 @@ code {
 
 .sim-nav-item.on {
   background: color-mix(in srgb, var(--tv-accent) 14%, transparent);
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-weight: 600;
 }
 
@@ -1149,7 +1149,7 @@ a.sim-icon-btn {
 .linkbtn {
   border: none;
   background: transparent;
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-size: 12px;
   padding: 2px 5px;
 }
@@ -1248,7 +1248,7 @@ a.sim-icon-btn {
 }
 
 .check input {
-  accent-color: var(--tv-accent);
+  accent-color: var(--tv-accent-text);
   width: 15px;
   height: 15px;
 }
@@ -1285,7 +1285,7 @@ a.sim-icon-btn {
 }
 
 .slider {
-  accent-color: var(--tv-accent);
+  accent-color: var(--tv-accent-text);
   width: 100%;
 }
 
@@ -1617,7 +1617,7 @@ a.sim-icon-btn {
 
 .ex-card-glyph {
   display: inline-flex;
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
 }
 
 .ex-desc {
@@ -1655,7 +1655,7 @@ a.sim-icon-btn {
   height: 34px;
   border-radius: 9px;
   background: color-mix(in srgb, var(--tv-accent) 13%, transparent);
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-size: 15px;
 }
 
@@ -1769,7 +1769,7 @@ a.sim-icon-btn {
 
 .mini-nav.on {
   background: color-mix(in srgb, var(--tv-accent) 14%, transparent);
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-weight: 600;
 }
 
@@ -1844,8 +1844,8 @@ a.sim-icon-btn {
 }
 
 .kan-add:hover {
-  color: var(--tv-accent);
-  border-color: var(--tv-accent);
+  color: var(--tv-accent-text);
+  border-color: var(--tv-accent-text);
 }
 
 .auth-wrap {
@@ -1877,7 +1877,7 @@ a.sim-icon-btn {
 }
 
 .points li::marker {
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
 }
 
 /* ===== 响应式 ===== */
@@ -2087,7 +2087,7 @@ a.sim-icon-btn {
 
 .export-tabs button.on {
   background: var(--tv-accent);
-  border-color: var(--tv-accent);
+  border-color: var(--tv-accent-text);
   color: var(--tv-accent-fg);
   font-weight: 600;
 }

@@ -43,7 +43,7 @@
   font-weight: 600;
   padding: 1px 8px;
   border-radius: 999px;
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   background: color-mix(in srgb, var(--tv-accent) 13%, transparent);
 }
 

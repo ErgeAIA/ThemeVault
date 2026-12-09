@@ -60,7 +60,7 @@
   border-radius: 5px;
   border: 1px solid color-mix(in srgb, var(--tv-border) 70%, transparent);
   background: var(--tv-surface-2);
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   font-family: var(--tv-font-code);
   font-size: 0.92em;
   white-space: nowrap;
@@ -88,11 +88,11 @@
 }
 
 .p2-md-list li::marker {
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
 }
 
 .p2-md-link {
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
@@ -402,7 +402,7 @@
 }
 
 .p2-day.p2-sel {
-  border-color: var(--tv-accent);
+  border-color: var(--tv-accent-text);
   background: color-mix(in srgb, var(--tv-accent) 9%, var(--tv-card));
 }
 
@@ -444,7 +444,7 @@
 .p2-wev.p2-accent {
   background: color-mix(in srgb, var(--tv-accent) 15%, transparent);
   border-color: color-mix(in srgb, var(--tv-accent) 9%, transparent);
-  border-left-color: var(--tv-accent);
+  border-left-color: var(--tv-accent-text);
 }
 
 .p2-ev.p2-ok,
@@ -559,7 +559,7 @@
 }
 
 .p2-week-hd.p2-today {
-  color: var(--tv-accent);
+  color: var(--tv-accent-text);
 }
 
 .p2-week-hd-t {
