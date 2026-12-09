@@ -27,6 +27,8 @@ description: >
   - **反向验证门禁有效**：把 P1-1 的原始硬编码 `#6ee787`/`#ff8a80` 重新注入 `PaletteGallery.tsx` → 门禁立刻报 4 处 FAIL；还原后 PASS。证明原缺陷从此可被自动拦截。
   - **验证**：`pnpm build` EXIT 0；`python scripts/gen_index.py --check` EXIT 0；`node tools/examples/verify-app.mjs` 46 项 PASS / 0 FAIL；`node tools/examples/lint-tokens-app.mjs` PASS（18 文件、0 裸色值、38 个 var 引用完整、42 个允许变量名）、`--selftest` 全通过；`impeccable detect --json src/ index.html` **0 条**。
   - **真实渲染量测（本地构建产物，1440×1000）**：`#001 夜灯` 与 `#002 晨光` 两套品牌主题下均为——381 个徽标**低于 4.5:1 者 0 个**（最差 4.53）、6060 个标签全 11px、复制按钮全 24px、**触控目标低于 24px 者 0 个**（31 个侧栏项亦全达标）、无横向溢出；侧栏分组标题实测取 `--tv-muted`（夜灯 `#C0B7A9` / 晨光 `#55524C`）。
+  - **补充修复**：复测发现 `.pg-fontid-name`（字体身份标签）同属「10.5px + opacity 0.72」双重削弱且部分主题下对比度仅 3.6:1 → 提到 11px 并去掉 `opacity`（提交 `af730c0`）。
+  - **线上终验**：部署 run `48355371848` success，线上 `assets/index-ZdOXSUpp.js` + `assets/index-C8W_z-mb.css` 与本地构建 SHA256 逐字节相同。390×844 渲染扫描 **6620 → 331 条**：`undersized-ui-text` **归零**、`pg-badge` 相关告警 **0 条**；剩余 331 条全部指向**主题自身源值**（solarized #035/#137、vue #060、falcon #064/#065 的上游原文色），属硬性规则 7「AA 标红项是源主题事实，不擅自改值」的保护范围，**不修**。
   - 待用户验证：实机观感（标签变大后卡片密度变化、徽标按主题变色后的整体观感）。
 
 - **今日（2026-12-10）`/impeccable audit` 技术质量审计（只读，未改任何实现）**：审计 GitHub Pages 工作台（1440×1000 与 390×844 真实渲染 + `impeccable detect` 源码扫描）。**总分 15/20（Good）**：A11y 2 / 性能 3 / 主题化 3 / 响应式 3 / 实现完整性 4。问题 9 条（P0 0 / P1 2 / P2 4 / P3 3），报告存 `.impeccable/audit/2026-12-09T16-41-13Z__project.md`。
