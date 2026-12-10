@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:00Z",
+  "generatedAt": "2026-12-10T14:20:04Z",
   "title": "Design System: ThemeVault Workbench",
   "extensions": {
     "colorMeta": {
@@ -580,6 +580,62 @@
       "label": {
         "displayName": "Label",
         "purpose": "元信息、徽章、色块数值、导航分组标题；等宽 + tabular-nums。"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "色块角色标签等次级说明文字（11px 下限）。"
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "极次要的行内元信息（10.5px）。"
+      },
+      "nano": {
+        "displayName": "Nano",
+        "purpose": "最小元信息（10px，仅极次要场景）。"
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "hero 文本的小节标题。"
+      },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "海选页 hero 标题（h2 19px，达 1.25 步进）。"
+      },
+      "hero-lg": {
+        "displayName": "Hero-lg",
+        "purpose": "示例页大标题的中档。"
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "统计数字大字号展示。"
+      },
+      "example-title": {
+        "displayName": "Example-title",
+        "purpose": "示例页标题。"
+      },
+      "example-display": {
+        "displayName": "Example-display",
+        "purpose": "示例页展示级标题。"
+      },
+      "example-hero": {
+        "displayName": "Example-hero",
+        "purpose": "示例页 hero 标题。"
+      },
+      "base": {
+        "displayName": "Base",
+        "purpose": "示例页正文基准。"
+      },
+      "base-lg": {
+        "displayName": "Base-lg",
+        "purpose": "示例页较大正文。"
+      },
+      "base-xl": {
+        "displayName": "Base-xl",
+        "purpose": "示例页最大正文。"
+      },
+      "tiny": {
+        "displayName": "Tiny",
+        "purpose": "装饰性最小字号（仅示例页 9px 场景）。"
       }
     },
     "shadows": [
