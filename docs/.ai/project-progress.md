@@ -17,6 +17,11 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）卡片交互语义重做：点击只选中，跳转落到底部动作行**：用户反馈「点任意位置就跳走」导致取色复制失效。核实两点事实：① 跳转来自 `src/App.tsx:126` 的 `onSelect` 同时做 `setNum` + `setMode('sim')`；② 「点色号复制」只存在于旧 `preview.html:610-621`，React 工作台**从未移植**，并非本次改动弄丢。另发现卡片里的主色按钮样本是 `<button>` 但 onClick 只写 `stopPropagation`，属**可聚焦却无行为的死控件**。
+  - 方案取舍（双向钢人）：方案 2「Button 自己跳转」零新增 UI、顺手修死按钮，但标签与行为冲突（写着 Button 却导航），且样本行是展示 accent + accent-foreground 配色的地方，变成控件就失去样本意义；方案 3「只选中、手动切视图」语义最干净、一行改动，但核心任务「看主题落到真实界面」变成两步且第二步入口在顶栏 300px 外。选定**方案 1 的精修版**：卡片点击只选中；跳转放到卡片底部动作行（与「复制色板」并列，标签居左、动作居右）；样本按钮改非交互 `<span>`；补回色块点击复制 hex + toast。
+  - 实现：`App.tsx` 拆出 `onSelect`（仅 setNum）与 `onOpen`（setNum + setMode sim）；`PaletteGallery.tsx` 新增 `onOpen` prop、`copyHex()` 与 `copied` 状态（1.2s 自动收起）、`.pg-sw-color` 点击复制（`stopPropagation`，避免顺带切主题）、`.pg-open` 动作按钮、`aria-live` toast；CSS 新增 `.pg-specimen` / `.pg-open` / `.pg-toast`，`.pg-copy` 补 `margin-left: auto` 与 `opacity` 0.7→0.9，`.pg-sw-color` 加 `cursor: copy` + hover 内描边。
+  - 验收：`verify-app.mjs` 新增 `[1b]`（点卡片仍留海选且选中 1 张、底部有「查看界面 →」）、`[1c]`（点色块 toast 显示「已复制 #16120E」）、`[1d]`（点「查看界面 →」进入仿真）——**49 项 PASS / 0 FAIL**（原 46 项 + 3）。`pnpm build`、`gen_index --check`、`lint-tokens-app`（18 文件 0 裸色值）、`impeccable detect`（0 条）全绿。视觉经 1440px 截图核对：动作行右对齐、与标签分离，卡片信息密度未明显恶化。
+  - 文档：`.impeccable/design-full.md` 的 Cards/Containers 补 Interaction 段（点击语义、复制、样本非交互、动作右对齐）；CHANGELOG 中英同步。**未改任何主题源值与生成物**。
 - **今日（2026-12-10）DESIGN.md map 化压缩（design-compact --write）**：doctor 提示 DESIGN.md 21.3KB 会随每次 `impeccable context` 全量进上下文，用户确认后执行。frontmatter（37 色 token + 19 排版角色 + 13 圆角档 + 8 组件变体）**完整保留**为机器层；正文压缩为 `impeccable:design-map` 标记的 map（北极星 / 颜色字体摘要 / Rules / Elevation / Don't / Full 指针），21280 → **9250 bytes**（省约 3007 tokens/次读取）；原文移入 `.impeccable/design-full.md`，map 内 `Full:` 行指向。
   - 副作用处理：doctor 报 `design-sidecar-stale`（sidecar 生成于排版角色补齐前）→ 从 design-full.md frontmatter 提取 19 个排版角色同步到 sidecar `typographyMeta`（purpose 全部人工核对填入）；复检 `No drift found`。检测器复测仍 **0 条**。
   - 结论：`DESIGN.md`（map）+ `.impeccable/design-full.md`（全文）+ `.impeccable/design.json`（sidecar）三者一致；后续设计任务默认读 map，需要某节细节时按 Full 指针去 design-full.md 读对应段。

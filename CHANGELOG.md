@@ -7,8 +7,9 @@
 ## [Unreleased]
 
 ### 变更
+- **卡片交互语义重做**：点卡片本体只**选中**（原先任意位置都会跳到界面仿真），跳转改为卡片底部动作行的「查看界面 →」；补回点色块复制该色值（`cursor: copy` + toast「已复制 #hex」），该功能此前只存在于旧 `preview.html`。主色按钮样本由 `<button>` 改为 `<span>`——它只展示配色，原先是个可聚焦但无行为的死控件
 - 工作台首访默认主题改为 **#001 夜灯**（`erge/dark`）：`src/App.tsx` 的 `DEFAULT_ENTRY` 从 `opensquilla/ember` 改为 `erge/dark`，无 `localStorage` 时首访进入夜灯；已有主题选择仍按 `tvTheme` 恢复
-- `tools/examples/verify-app.mjs` 新增 `[1a]` 首访默认断言（全新 profile 无 `localStorage` 时必须选中 `#1 Dark · 夜灯`），防止默认入口被静默改回
+- `tools/examples/verify-app.mjs` 新增 `[1a]` 首访默认断言（全新 profile 无 `localStorage` 时必须选中 `#1 Dark · 夜灯`），以及 `[1b]`/`[1c]`/`[1d]` 卡片交互断言（点卡片不跳转、点色块复制并提示、「查看界面 →」进城仿真），防止该行为回退
 - **可访问性修复**（依据 `docs/.ai/audit/audit-2026-12-10.md` 的 9 条审计发现）：
   - AA 徽标不再用硬编码 `#6ee787` / `#ff8a80`：改为按「`*-on-dark` → 原色 → `*-fill`」取主题语义色，并逐张卡片实测对比度，不达 4.5:1 自动顺延。浅色主题卡上原先仅 1.4:1 的不可读问题消除
   - 色块角色标签由 10px 提到 11px，`opacity` 由 0.85 提到 0.9（弱化层级不再叠在字号上）

@@ -71,15 +71,27 @@ export function paletteText(e: ThemeEntry): string {
 export default function PaletteGallery({
   selectedNumber,
   onSelect,
+  onOpen,
 }: {
   selectedNumber: number
   onSelect: (entry: ThemeEntry) => void
+  onOpen: (entry: ThemeEntry) => void
 }) {
   const [query, setQuery] = useState('')
   const [scheme, setScheme] = useState<'all' | 'light' | 'dark'>('all')
   const [family, setFamily] = useState<string>('all')
   const [sortMode, setSortMode] = useState<'num' | 'aa'>('num')
   const [onlyFail, setOnlyFail] = useState(false)
+  const [copied, setCopied] = useState<string | null>(null)
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  /** 复制单个色值并给即时反馈；不冒泡到卡片，避免顺带切换当前主题。 */
+  const copyHex = (hex: string) => {
+    navigator.clipboard?.writeText(hex).catch(() => {})
+    setCopied(hex)
+    if (copyTimer.current) clearTimeout(copyTimer.current)
+    copyTimer.current = setTimeout(() => setCopied(null), 1200)
+  }
 
   const familyOptions = useMemo(() => {
     return families
@@ -228,7 +240,7 @@ export default function PaletteGallery({
                 boxShadow: isSel ? `0 0 0 2px ${brand?.color || accent || '#ffffff'}` : undefined,
               }}
               onClick={() => onSelect(entry)}
-              title="点击应用此主题到界面仿真"
+              title="点击选中该主题；点色号可复制色值，用底部「查看界面 →」进入仿真"
             >
               <div className="pg-head">
                 <b>
@@ -266,13 +278,12 @@ export default function PaletteGallery({
               {accent && (
                 <div className="pg-accent" style={{ color: ink }}>
                   主色按钮（fg={accentFg}）
-                  <button
-                    type="button"
+                  <span
+                    className="pg-specimen"
                     style={{ background: accent, color: accentFg }}
-                    onClick={(ev) => ev.stopPropagation()}
                   >
                     Button
-                  </button>
+                  </span>
                 </div>
               )}
 
@@ -294,7 +305,15 @@ export default function PaletteGallery({
                     const fg = r === 'accent' && theme.tokens?.['accent-foreground'] ? theme.tokens['accent-foreground'] : fgFor(v)
                     return (
                       <div className="pg-sw" key={r}>
-                        <div className="pg-sw-color" style={{ background: v, color: fg }}>
+                        <div
+                          className="pg-sw-color"
+                          style={{ background: v, color: fg }}
+                          title={`点击复制 ${v}`}
+                          onClick={(ev) => {
+                            ev.stopPropagation()
+                            copyHex(v)
+                          }}
+                        >
                           {v}
                         </div>
                         <div className="pg-sw-label">{r}</div>
@@ -356,6 +375,16 @@ export default function PaletteGallery({
                 >
                   复制色板
                 </button>
+                <button
+                  className="pg-open"
+                  style={{ color: ink }}
+                  onClick={(ev) => {
+                    ev.stopPropagation()
+                    onOpen(entry)
+                  }}
+                >
+                  查看界面 →
+                </button>
               </div>
 
               {isSel && <div className="pg-applied">✓ 当前主题</div>}
@@ -365,6 +394,10 @@ export default function PaletteGallery({
       </div>
 
       {list.length === 0 && <div className="gal-empty">没有匹配的主题，试试清空搜索或切换家族 / 方案。</div>}
+
+      <div className={`pg-toast${copied ? ' show' : ''}`} role="status" aria-live="polite">
+        {copied ? `已复制 ${copied}` : ''}
+      </div>
     </div>
   )
 }

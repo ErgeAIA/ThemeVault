@@ -123,7 +123,8 @@ export default function App() {
           <main className="page">
             <PaletteGallery
               selectedNumber={num}
-              onSelect={(e) => {
+              onSelect={(e) => setNum(e.theme.number)}
+              onOpen={(e) => {
                 setNum(e.theme.number)
                 setMode('sim')
               }}

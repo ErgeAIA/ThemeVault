@@ -7,8 +7,9 @@ This project has **no release artifacts**. Changes are separated by date, like a
 ## [Unreleased]
 
 ### Changed
+- **Card interaction semantics reworked**: clicking a card body now only **selects** it (previously any click jumped to the interface simulation); jumping moved to a "查看界面 →" action in the card's footer action row. Clicking a swatch copies that hex again (`cursor: copy` + a "已复制 #hex" toast) — it previously existed only in the legacy `preview.html`. The primary-button specimen changed from `<button>` to `<span>`: it only demonstrates colors, and had been a focusable control that did nothing
 - The workbench first-visit default theme is now **#001 夜灯** (`erge/dark`): `src/App.tsx`'s `DEFAULT_ENTRY` switches from `opensquilla/ember` to `erge/dark`; visitors without `localStorage` land on Night Lamp, while an existing `tvTheme` choice is still restored
-- `tools/examples/verify-app.mjs` gains assertion `[1a]` for the first-visit default (a fresh profile with no `localStorage` must select `#1 Dark · 夜灯`), guarding against silent regressions
+- `tools/examples/verify-app.mjs` adds assertion `[1a]` for the first-visit default plus `[1b]`/`[1c]`/`[1d]` for card interaction (card click does not navigate, swatch click copies with feedback, "查看界面 →" enters simulation), guarding against regressions
 - **Accessibility fixes** (per the 9 findings in `docs/.ai/audit/audit-2026-12-10.md`):
   - AA badges no longer hard-code `#6ee787` / `#ff8a80`: they now pick theme semantic colors via "`*-on-dark` → base → `*-fill`" and measure contrast against each card's own background, falling through when a color misses 4.5:1. The 1.4:1 unreadable case on light cards is gone
   - Swatch role labels move from 10px to 11px, with `opacity` raised from 0.85 to 0.9 (weakening is no longer stacked on top of small type)

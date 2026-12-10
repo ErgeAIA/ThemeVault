@@ -568,6 +568,58 @@ async function main() {
     if (thOk) pass('[1a] 首访默认主题为 #001 夜灯', 'select=' + JSON.stringify(th));
     else fail('[1a] 首访默认主题为 #001 夜灯', '期望 ' + JSON.stringify(EXPECTED_DEFAULT_THEME) + ' 实得 ' + JSON.stringify(th));
 
+    // 断言 1b：点卡片只选中、不跳转（跳转由底部「查看界面 →」负责）
+    const cardClick = await evaluate(`(function(){
+      var c=document.querySelector('.pg-card'); if(!c) return {err:'no-card'};
+      c.click();
+      var stillGal=!!document.querySelector('.gal');
+      var selected=document.querySelectorAll('.pg-card.selected').length;
+      var hasOpen=!!document.querySelector('.pg-card .pg-open');
+      return {stillGal:stillGal, selected:selected, hasOpen:hasOpen};
+    })()`);
+    if (cardClick.stillGal && cardClick.selected === 1 && cardClick.hasOpen) {
+      pass('[1b] 点卡片只选中不跳转，且底部有「查看界面 →」', JSON.stringify(cardClick));
+    } else {
+      fail('[1b] 点卡片只选中不跳转，且底部有「查看界面 →」', JSON.stringify(cardClick));
+    }
+
+    // 断言 1c：点色块复制色值并给出反馈，仍留在海选视图
+    const swClicked = await evaluate(`(function(){
+      var s=document.querySelector('.pg-sw-color'); if(!s) return {err:'no-swatch'};
+      s.click(); return {ok:true};
+    })()`);
+    await sleep(350);
+    const swClick = await evaluate(`(function(){
+      var toast=document.querySelector('.pg-toast');
+      return {
+        stillGal:!!document.querySelector('.gal'),
+        toastShown: toast ? toast.classList.contains('show') : false,
+        toastText: toast ? (toast.textContent||'').trim() : '',
+      };
+    })()`);
+    if (swClicked.ok && swClick.stillGal && swClick.toastShown && /已复制 #/.test(swClick.toastText || '')) {
+      pass('[1c] 点色块复制色值并提示，仍留在海选视图', JSON.stringify(swClick));
+    } else {
+      fail('[1c] 点色块复制色值并提示，仍留在海选视图', JSON.stringify({ click: swClicked, state: swClick }));
+    }
+
+    // 断言 1d：底部「查看界面 →」进入仿真视图，且带上被点的主题
+    const openClick = await evaluate(`(function(){
+      var b=document.querySelector('.pg-card .pg-open'); if(!b) return {err:'no-open-btn'};
+      b.click();
+      return {inSim:!!document.querySelector('.sim'), gal:!!document.querySelector('.gal')};
+    })()`);
+    await sleep(500);
+    const openState = await evaluate(`(function(){return {inSim:!!document.querySelector('.sim'), gal:!!document.querySelector('.gal')};})()`);
+    if (openState.inSim && !openState.gal) {
+      pass('[1d] 底部「查看界面 →」进入仿真视图', JSON.stringify(openState));
+    } else {
+      fail('[1d] 底部「查看界面 →」进入仿真视图', JSON.stringify({ click: openClick, state: openState }));
+    }
+    // 回到海选视图（仿真视图的返回按钮文案是「▦ 海选」），供后续断言使用
+    await evaluate(evalFn(FN_CLICK_TEXT, ['海选']));
+    await sleep(600);
+
     // 断言 2 前置：切到仿真视图
     const clicked = await evaluate(evalFn(FN_CLICK_TEXT, ['界面仿真']));
     await sleep(600);

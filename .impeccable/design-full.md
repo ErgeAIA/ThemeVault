@@ -350,6 +350,7 @@ components:
 - **Shadow Strategy:** 静止无阴影；hover 时边框提亮并上浮 1px（`transform: translateY(-1px)`，0.15s）。
 - **Border:** 海选卡片用半透明中性描边 `rgba(128,128,140,0.28)`，hover 提到 0.6；普通面板用 `--tv-border`。
 - **Internal Padding:** 12px 14px。
+- **Interaction:** 卡片本体点击只**选中**，不跳转；色块点击复制该色值（`cursor: copy` + 底部 toast「已复制 #hex」）。跳转与复制是底部动作行的两个胶囊：标签居左、动作居右（`margin-left: auto`）。主色按钮样本是 `<span>` 而非 `<button>`——它只展示 accent + accent-foreground 的配色，不进入 Tab 序。
 
 ### Inputs / Fields
 - **Style:** 1px `--tv-border` 描边，圆角 8px，底色 `card`，13px 文字，无内阴影。
