@@ -7,7 +7,11 @@
   "scripts": {
     "dev": "node dev.mjs",
     "build": "tsc --noEmit && node dev.mjs build",
-    "preview": "node dev.mjs preview"
+    "preview": "node dev.mjs preview",
+    "test:props": "node tools/tests/property.mjs",
+    "test:invariants": "node tools/tests/invariants.mjs",
+    "test:mutation": "node tools/tests/mutation-smoke.mjs",
+    "test": "node tools/tests/invariants.mjs && node tools/tests/property.mjs && node tools/tests/mutation-smoke.mjs"
   },
   "dependencies": {
     "prismjs": "^1.30.0",

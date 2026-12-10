@@ -23,6 +23,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile --config.minimumReleaseAge=0
+      # 性质测试 + 不变量 + 守卫变异测试：任一失败即阻断发布
+      - run: pnpm test
       - run: GITHUB_PAGES=1 pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:

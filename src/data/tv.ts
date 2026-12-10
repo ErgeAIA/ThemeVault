@@ -4,6 +4,7 @@
 // 供「调色板海选」与「界面仿真」两个视图共用。
 
 import '../../preview/data.js'
+import { contrast, fgFor, pickAccentText } from './color'
 
 export interface TVBrand {
   color: string
@@ -124,31 +125,9 @@ export function l1Value(entry: ThemeEntry, role: string): string | null {
   return null
 }
 
-// ===== WCAG 对比度（与 preview.html / gen_index.py 同口径；仅 6 位 hex 可算）=====
-
-export function luminance(hex: string): number | null {
-  const h = hex.replace('#', '')
-  if (h.length !== 6) return null
-  const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
-  if (rgb.some((c) => Number.isNaN(c))) return null
-  const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4))
-  return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2])
-}
-
-export function contrast(a: string, b: string): number | null {
-  const la = luminance(a)
-  const lb = luminance(b)
-  if (la === null || lb === null) return null
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
-}
-
-/** 选与底色对比度更高的文字色（黑 / 白）。 */
-export function fgFor(bg: string): string {
-  if (!/^#[0-9a-fA-F]{6}$/.test(bg || '')) return '#e5e5e5'
-  const cDark = contrast('#101014', bg) ?? 0
-  const cLight = contrast('#f5f5f7', bg) ?? 0
-  return cDark >= cLight ? '#101014' : '#f5f5f7'
-}
+// ===== WCAG 对比度（与 preview.html / gen_index.py 同口径）=====
+// 实现在 ./color（纯函数，供组件与性质测试共用），此处 re-export 保持既有引用路径。
+export { contrast, fgFor, inkOn, luminance, normalizeHex, pickAccentText } from './color'
 
 /**
  * 在候选色里挑一个对底色达 WCAG AA（4.5:1）的颜色，全不达标退回可读前景色。
@@ -197,23 +176,10 @@ export function themeVars(entry: ThemeEntry): Record<string, string> {
   // 顺延同色相的 hover/deep 加深档。候选须对 bg / surface / card ≥4.5:1（正文场景），
   // 对 surface-2 ≥3:1 即可——落在其上的唯一场景是 hero 的 20px 粗体数字，属 WCAG
   // 「large text」（3:1）。全不达标退回黑/白前景。不改主题源值。
-  const accentSurfacesAA = [bg, surface, card]
-  const accentPassAll = (c: string | null | undefined): boolean => {
-    if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) return false
-    const allAA = accentSurfacesAA.every((s) => {
-      const r = contrast(c, s)
-      return r !== null && r >= 4.5
-    })
-    if (!allAA) return false
-    const rS2 = contrast(c, surface2)
-    return rS2 !== null && rS2 >= 3.0
-  }
-  const accentCandidates = [
-    l1Value(entry, 'accent'),
-    l1Value(entry, 'accent-hover'),
-    l1Value(entry, 'accent-deep'),
-  ]
-  const accentText = accentCandidates.find(accentPassAll) ?? fgFor(card)
+  const accentText = pickAccentText(
+    { bg, surface, surface2, card },
+    [l1Value(entry, 'accent'), l1Value(entry, 'accent-hover'), l1Value(entry, 'accent-deep')],
+  )
 
   return {
     '--tv-bg': bg,

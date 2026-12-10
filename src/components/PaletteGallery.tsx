@@ -5,10 +5,10 @@ import {
   badgeInfos,
   cardBg,
   cardSections,
-  contrast,
   families,
   fgFor,
   health,
+  inkOn,
   l1Value,
   type ThemeEntry,
 } from '../data/tv'
@@ -16,28 +16,6 @@ import {
 const SCHEME_LABEL: Record<string, string> = { light: 'Light', dark: 'Dark' }
 
 
-/** 选与底色对比度更高的文字色，保证 tag / 色块标签可读。 */
-function readableOn(bg: string): string {
-  if (!/^#[0-9a-fA-F]{6}$/.test(bg || '')) return '#e5e5e5'
-  const cDark = contrast('#101014', bg) ?? 0
-  const cLight = contrast('#f5f5f7', bg) ?? 0
-  return cDark >= cLight ? '#101014' : '#f5f5f7'
-}
-
-/**
- * 在候选色里挑一个对当前卡片底色达 WCAG AA（4.5:1）的颜色。
- * 用于主题语义色（ok / danger）与弱化色（text-dim）：主题自身的色值不保证在
- * 每张卡片底上都达标（同一角色在不同主题间差异很大），因此逐张卡片实测后再用，
- * 不达标就顺延到主题正文色，最后才退回卡片前景色。
- */
-function inkOn(bg: string, candidates: (string | null | undefined)[]): string {
-  for (const c of candidates) {
-    if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) continue
-    const ratio = contrast(c, bg)
-    if (ratio !== null && ratio >= 4.5) return c
-  }
-  return readableOn(bg)
-}
 
 function minRatio(e: ThemeEntry): number {
   const vs = badgeInfos(e).map((b) => b.ratio).filter((r): r is number => r !== null)
@@ -203,7 +181,7 @@ export default function PaletteGallery({
           const { fam, theme } = entry
           const bg = cardBg(entry)
           const text = l1Value(entry, 'text') || '#e5e5e5'
-          const ink = readableOn(bg)
+          const ink = fgFor(bg)
           // 主题语义色在当前卡片底上的可达 AA 版本（不达标自动顺延，不改主题源值）
           const okInk = inkOn(bg, [
             theme.tokens?.['ok-on-dark'],

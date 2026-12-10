@@ -107,3 +107,7 @@ description: >
 ## 2026-10-22 · 目录速览登记 _tvcommon
 
 - `<目录速览 scripts/ 行只列 gen_index / gen_catppuccin / gen_ergemd / gen_vscode>` → update → 追加一行 `_tvcommon.py：跨脚本只读缓存层（ROLE_RE / read_text / parse_palette / load_contract）`，避免后来者另起一份正则或重复解析（DEC-022 / BUG-002）
+
+## 2026-12-10 · Commands 登记性质测试
+
+- `<Commands 表只有生成/校验类命令，无测试入口>` → update → 追加 `pnpm test`（property + invariants + mutation），并说明 CI 在 build 前执行、失败阻断发布；原因：本轮把历史 bug 转成守卫，测试必须成为可发现的常规命令而不是藏在 tools/ 里

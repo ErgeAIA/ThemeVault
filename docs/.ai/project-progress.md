@@ -17,6 +17,13 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）把历史 bug 转成性质测试 + 不变量清单**：新增 `tools/tests/property.mjs`（随机性质 + 全量主题穷举）、`tools/tests/invariants.mjs`（32 条静态不变量）、`tools/tests/mutation-smoke.mjs`（注入历史 bug 验证守卫）；`pnpm test` 串联三者，CI 在 build 前执行。清单与 bug→测试映射见 `docs/.ai/audit/invariants-2026-12-10.md`。
+  - 为让测试跑生产代码，抽出 `src/data/color.ts`（normalizeHex / luminance / contrast / fgFor / inkOn / pickAccentText），`tv.ts` 与 `PaletteGallery.tsx` 改为共用并 re-export；顺带修复 3 位 hex（`#FFF`）无法解析导致兜底灰的问题。
+  - 穷举结果：**151/151** 主题的 `--tv-accent-text` 对 bg/surface/card ≥4.5、对 surface-2 ≥3；`fgFor` 在 151 套卡片底上均 ≥4.5；accent 文字 0 处发明颜色；`textContrast` / `brand.contrast` 与源色 0 漂移（其中 ergemd 需按 `l1RoleMap` 取 `text-secondary`）。
+  - 非 6 位 hex 底色（8 位 alpha / transparent / `color-mix`）不再跳过：测试按页面底色合成建模后纳入断言，覆盖 151/151，未证明区清零。
+  - 变异验证：注入 Tab 写死、顶栏 overflow、accent 作文字、徽标硬编码、卡片跳转 5 类 bug，**5/5** 被对应不变量拦住。过程中修正 6 处测试自身误判（ergemd 映射、CRLF 锚点、`=>` 截断正则、`overflow-x` 匹配、分组选择器、`v1.4` 属演示内容）。
+  - 遗留缺口（有意保留）：演示页 55 个可聚焦但无行为按钮（`INV-7b` 锁数量不增长）；`color-mix` 仅建模 `in srgb, hex, white N%`，其它形态显式失败；8 位 alpha 按 body `#101014` 合成；1px 焦点边框满足 2.4.7 不满足 2.4.11；弹窗无 focus trap；palette 值域由 `lint_intake` 负责；编号稳定性由 `gen_index` 保证。
+  - 命令登记：`AGENTS.md` Commands 表新增 `pnpm test`，并在 `docs/.ai/agents-changelog.md` 留痕。
 - **今日（2026-12-10）`$impeccable audit` 实现完整性维度复查**：源码 `detect` **0 条**；渲染扫描 329 条全部为主题源值（low-contrast 136 / gray-on-color 189 / tiny-text 4），无实现类发现。定向扫描硬编码激活态、无行为按钮、空链接、无名称按钮、过期文案。**结论通过，4/4**；报告存 `docs/.ai/audit/audit-2026-12-10-integrity.md`。
   - 修掉 3 处 P3：① 概览「主题总数」写死 152（含 1 个 skin），改为 `STATS(allThemes.length)` 取 151，与海选口径一致；② 演示通知文案残留「v0.1」，改为「「ThemeVault」新版已发布」；③ 删除 `CustomSelect` 迁移后不再命中的 `.fam-filter` 死样式。
   - 保留 1 处 P3：演示界面内 55 个可聚焦但无行为的按钮（`AppSim.tsx` 26 处、示例页 29 处）。判断为刻意取舍——它们属于标注了「演示数据」的界面示例，接上真实逻辑会让演示变成另一个产品；加 `disabled` 会破坏观感，加 `tabIndex=-1` 改动面大且当前无用户反馈。建议未来若把示例页当可交互 Demo，再走一次 `$impeccable harden`。

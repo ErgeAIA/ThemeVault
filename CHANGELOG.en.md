@@ -6,6 +6,10 @@ This project has **no release artifacts**. Changes are separated by date, like a
 
 ## [Unreleased]
 
+### Added
+- **Property tests and invariant guards** (`pnpm test`): `tools/tests/property.mjs` runs reproducible randomized properties over the pure color functions and exhaustively checks accent-text readability, card foregrounds and color provenance across **151 themes × 4 surfaces**; `tools/tests/invariants.mjs` pins 32 source/data/style invariants; `tools/tests/mutation-smoke.mjs` injects five classes of historical bugs to prove the guards are not vacuous. CI runs it before the build and blocks release on failure
+- Extracted `src/data/color.ts` (contrast, foreground choice, readable-tier policy) so components and tests share one implementation; 3-digit hex (`#FFF`) is now supported
+
 ### Fixed
 - The overview's "主题总数" is now derived from `allThemes.length` (151) instead of the hard-coded 152, matching the gallery and following theme additions/removals; the other three stats remain demo data
 - Removed the leftover "v0.1" version string from the demo notification copy (the sidebar badge was removed earlier)

@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 新增
+- **性质测试与不变量守卫**（`pnpm test`）：`tools/tests/property.mjs` 对纯颜色函数做可复现随机性质测试，并对 **151 套主题 × 4 个表面**穷举验证 accent 文字可读性、卡片前景、配色来源；`tools/tests/invariants.mjs` 固化 32 条源码/数据/样式不变量；`tools/tests/mutation-smoke.mjs` 注入 5 类历史 bug 验证守卫非空转。CI 在 build 前执行，任一失败阻断发布
+- 抽取 `src/data/color.ts`（对比度、前景选择、可读档位策略）供组件与测试共用，测试跑生产代码而非复制实现；顺带支持 3 位 hex（`#FFF`）解析
+
 ### 修复
 - 概览「主题总数」由写死的 152 改为取 `allThemes.length`（151），与海选页口径一致，主题增删后会跟随；其余三项统计仍为演示数据
 - 移除演示通知文案里残留的「v0.1」版本号（侧栏徽标此前已移除）
