@@ -539,6 +539,8 @@ async function main() {
     await send('Emulation.setDeviceMetricsOverride', {
       width: VIEWPORT.width, height: VIEWPORT.height, deviceScaleFactor: 1, mobile: false,
     });
+    // 无头页面默认不持有焦点，?focus / :focus-visible 不会命中；开启焦点模拟才能测聚焦态
+    await send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});
     const loaded = cdp.once('Page.loadEventFired', 30000);
     await send('Page.navigate', { url: base });
     await loaded;
@@ -717,6 +719,42 @@ async function main() {
     } else {
       fail('[1g] 海选的主题与家族下拉均为自定义样式', JSON.stringify(customSel));
     }
+
+    // 断言 1i：搜索框聚焦时只有一条边框（无 outline 叠环），宽度与圆角同默认态
+    const searchDef = await evaluate(`(function(){
+      var s=document.querySelector('.gal-search'); if(!s) return {err:'no-search'};
+      var cs=getComputedStyle(s);
+      return {w:cs.borderTopWidth, r:cs.borderTopLeftRadius};
+    })()`);
+    await evaluate(`(function(){ var s=document.querySelector('.gal-search'); if(s) s.focus(); return true; })()`)
+    // border-color 有 0.12s 过渡，等它结束后再读，否则读到的是过渡起点
+    await sleep(260)
+    const searchFocus = await evaluate(`(function(){
+      var s=document.querySelector('.gal-search'); if(!s) return {err:'no-search'};
+      var cs=getComputedStyle(s);
+      return {
+        focused:s.matches(':focus'),
+        outlineStyle:cs.outlineStyle, outlineWidth:cs.outlineWidth,
+        focusW:cs.borderTopWidth, focusR:cs.borderTopLeftRadius,
+        focusC:cs.borderTopColor,
+        expectC:getComputedStyle(document.querySelector('.app')).getPropertyValue('--tv-focus').trim(),
+      };
+    })()`);
+    const rgbOf = (hex) => {
+      const m = /^#([0-9a-f]{6})$/i.exec(String(hex || '').trim())
+      if (!m) return null
+      const n = parseInt(m[1], 16)
+      return 'rgb(' + ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ')'
+    }
+    const focusOk = searchFocus.focused &&
+      searchFocus.outlineStyle === 'none' &&
+      searchDef.w === searchFocus.focusW &&
+      searchDef.r === searchFocus.focusR &&
+      rgbOf(searchFocus.expectC) === searchFocus.focusC
+    if (focusOk) pass('[1i] 搜索框聚焦只有一条边框，宽度/圆角与默认态一致', JSON.stringify({ def: searchDef, focus: searchFocus }))
+    else fail('[1i] 搜索框聚焦只有一条边框，宽度/圆角与默认态一致', JSON.stringify({ def: searchDef, focus: searchFocus }))
+    await evaluate(`(function(){ var s=document.querySelector('.gal-search'); if(s) s.blur(); return true; })()`)
+    await sleep(150)
 
 
     // 断言 2 前置：切到仿真视图

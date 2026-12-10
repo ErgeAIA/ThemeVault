@@ -2404,3 +2404,48 @@ a.sim-icon-btn {
 .alert {
   border-color: transparent !important;
 }
+
+/* ===== 文本输入的统一状态（悬停 / 聚焦 / 禁用）=====
+   聚焦只改边框颜色，宽度与圆角与默认态完全一致；
+   同时清掉全局 :focus-visible 的 outline——否则 1px 边框外再叠 2px 橙环，
+   表现为“双重边框”。放在文件末尾以覆盖前面同特异性的 :focus 规则。 */
+.gal-search,
+.sim-search,
+.sim-search-lg,
+.input,
+.export-text {
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.gal-search:hover,
+.sim-search:hover,
+.sim-search-lg:hover,
+.input:hover,
+.export-text:hover {
+  border-color: var(--tv-border-strong);
+}
+
+.gal-search:focus,
+.sim-search:focus,
+.sim-search-lg:focus,
+.input:focus,
+.export-text:focus {
+  border-color: var(--tv-focus);
+}
+
+.gal-search:focus-visible,
+.sim-search:focus-visible,
+.sim-search-lg:focus-visible,
+.input:focus-visible,
+.export-text:focus-visible {
+  outline: none;
+}
+
+.gal-search:disabled,
+.sim-search:disabled,
+.sim-search-lg:disabled,
+.input:disabled,
+.export-text:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

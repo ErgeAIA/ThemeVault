@@ -6,6 +6,9 @@ This project has **no release artifacts**. Changes are separated by date, like a
 
 ## [Unreleased]
 
+### Fixed
+- Double border on focused search fields: the global `:focus-visible` 2px outline stacked on top of the field's own 1px border. Text inputs now share one focus treatment — `.gal-search` / `.sim-search` / `.input` / `.export-text` only recolor their 1px border to `--tv-focus` (same width and radius as the default state) and explicitly clear the outline. Hover (`--tv-border-strong`) and disabled (reduced opacity + not-allowed) states were filled in too, with a 0.12s transition
+
 ### Changed
 - **Dropdowns unified to the simulation style**: a shared `src/components/CustomSelect.tsx` replaces the native `<select>` used by the gallery header and family filter with the same custom dropdown (the native system blue highlight is off-theme and read as a different product); all three call sites now share one implementation that follows the active theme
 - **Narrow-screen "Appearance" sheet**: at ≤960px the top bar no longer places the theme and font dropdowns side by side (the former took the width, the latter was hidden, so the font could not be changed). One "外观" button opens a bottom sheet containing the full theme list (151 items, scrollable, current item highlighted) and the font list; choosing applies immediately and closes the sheet. Desktop keeps both dropdowns and hides the button

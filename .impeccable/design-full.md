@@ -353,6 +353,7 @@ components:
 - **Interaction:** 卡片本体点击只**选中**，不跳转；色块点击复制该色值（`cursor: copy` + 底部 toast「已复制 #hex」）。跳转与复制是底部动作行的两个胶囊：标签居左、动作居右（`margin-left: auto`）。主色按钮样本是 `<span>` 而非 `<button>`——它只展示 accent + accent-foreground 的配色，不进入 Tab 序。
 
 ### Inputs / Fields
+- **聚焦只用边框色**：文本控件聚焦时仅把 1px 边框换成 `--tv-focus`，宽度/圆角与默认一致，并清除全局 `:focus-visible` 的 outline（否则形成双环）。hover 用 `--tv-border-strong`，disabled 降透明度；全局 outline 只保留给按钮与链接。
 - **Style:** 1px `--tv-border` 描边，圆角 8px，底色 `card`，13px 文字，无内阴影。
 - **Focus:** 描边换成 `--tv-focus`（品牌主题为 `#D95C1E`，对 bg 4.67:1 过 3:1 控件线），不发光、不加粗。
 - **Error / Disabled:** 错误态沿用 danger 色描边；禁用态由主题决定降透明度，不额外造色。

@@ -17,6 +17,10 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）修复搜索框聚焦双边框**：根因是 `src/index.css` 末尾的全局 `:focus-visible { outline: 2px solid var(--tv-focus); outline-offset: 2px }` 叠在输入框自身的 1px 边框外，形成「外橙环 + 内灰边」。受影响的不止截图里的海选搜索框：`.sim-search`、`.input`、`.export-text` 同样中招（它们各自写了 `outline: none`，但全局 `:focus-visible` 在文件更靠后、同特异性胜出）。
+  - 修复：文件末尾追加统一状态块，`.gal-search / .sim-search / .sim-search-lg / .input / .export-text` 聚焦仅把 1px 边框改成 `--tv-focus`（宽度、圆角与默认态一致，实测均 1px / 8px），并显式 `:focus-visible { outline: none }`；补 hover（`--tv-border-strong`）与 disabled（`opacity .6` + `not-allowed`）；`transition: border-color 0.12s`。全局 `:focus-visible` 保留给按钮与链接（它们没有边框色变化，outline 是唯一焦点提示）。
+  - 验证踩坑：聚焦后立刻读 `getComputedStyle` 会读到过渡起点（仍是默认边框色），必须等 0.12s 后再读；无头页面默认不持有焦点，`matches(:focus)` 为 false，需 `Emulation.setFocusEmulationEnabled` 才能测真实聚焦态。两点都写进了 `[1i]` 的实现方式。
+  - 验收：`verify-app.mjs` 新增 `[1i]`（聚焦后 `outlineStyle=none`、边框宽/圆角与默认一致、边框色 = `--tv-focus` 换算后的 rgb）——**54 项 PASS / 0 FAIL**；build / lint-tokens-app / gen_index --check / detect（0 条）全绿。1440 截图核对：搜索框只余一条橙边；`.sim-search` 实测 `outline none`、边框 `rgb(217,92,30)`、圆角 7px 不变。
 - **今日（2026-12-10）下拉菜单统一 + 窄屏「外观」弹层**：用户指出海选与仿真的下拉样式不一致（海选用原生 `<select>`，系统蓝色高亮；仿真用自定义列表），要求以仿真为准；并采纳「窄屏把主题 / 字体收进一个外观弹层」的建议。
   - 抽取 `src/components/CustomSelect.tsx`（含 `SelectOption` 类型、ESC 关闭、点击外部关闭），`AppSim.tsx` 改为导入；海选顶栏主题选择（`App.tsx`）与家族筛选（`PaletteGallery.tsx`）两处原生 `<select>` 全部替换为同一组件。副作用：主题标签现在也带 scheme（`#1 Dark · 夜灯 · dark`），与仿真一致。
   - 新增窄屏外观弹层：`AppSim.tsx` 增加 `appearanceOpen` 状态与 ESC 监听；顶栏 `.sim-appearance` 按钮（滑块图标）仅 ≤960px 显示，同时隐藏 `.sim-top .top-ctrls`；弹层含 151 项主题列表（可滚动、当前项 `--tv-accent` 14% 混底 + `--tv-accent-text`）与 8 项字体列表（描述省略号收束），选中即生效并关闭。桌面端不显示该按钮、保留原两个下拉。
