@@ -7,6 +7,11 @@ This project has **no release artifacts**. Changes are separated by date, like a
 ## [Unreleased]
 
 ### Fixed
+- The overview's "主题总数" is now derived from `allThemes.length` (151) instead of the hard-coded 152, matching the gallery and following theme additions/removals; the other three stats remain demo data
+- Removed the leftover "v0.1" version string from the demo notification copy (the sidebar badge was removed earlier)
+- Dropped the dead `.fam-filter` rules left behind by the CustomSelect migration
+
+### Fixed
 - Misplaced tab highlight in the simulation view: the `AppSim` top bar hard-coded `className="on"` on the 海选 (gallery) button, so the highlight stayed on 海选 for the entire simulation screen. The 仿真 button is now the active one (`on` + `aria-current="page"`) and 海选 no longer carries `on`; the gallery's 调色板海选 button also gained `aria-current="page"`
 
 ### Fixed

@@ -17,6 +17,10 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）`$impeccable audit` 实现完整性维度复查**：源码 `detect` **0 条**；渲染扫描 329 条全部为主题源值（low-contrast 136 / gray-on-color 189 / tiny-text 4），无实现类发现。定向扫描硬编码激活态、无行为按钮、空链接、无名称按钮、过期文案。**结论通过，4/4**；报告存 `docs/.ai/audit/audit-2026-12-10-integrity.md`。
+  - 修掉 3 处 P3：① 概览「主题总数」写死 152（含 1 个 skin），改为 `STATS(allThemes.length)` 取 151，与海选口径一致；② 演示通知文案残留「v0.1」，改为「「ThemeVault」新版已发布」；③ 删除 `CustomSelect` 迁移后不再命中的 `.fam-filter` 死样式。
+  - 保留 1 处 P3：演示界面内 55 个可聚焦但无行为的按钮（`AppSim.tsx` 26 处、示例页 29 处）。判断为刻意取舍——它们属于标注了「演示数据」的界面示例，接上真实逻辑会让演示变成另一个产品；加 `disabled` 会破坏观感，加 `tabIndex=-1` 改动面大且当前无用户反馈。建议未来若把示例页当可交互 Demo，再走一次 `$impeccable harden`。
+  - 正向确认：所有真实控件均有行为与可访问名称；无 `href="#"`；无控制台 error；`.on` 激活态全部由状态条件生成；概览统计与 `window.__TV` 的 value-theme 数一致（151）。
 - **今日（2026-12-10）修复仿真视图 Tab 高亮错位**：`src/components/AppSim.tsx` 的视图切换里「▦ 海选」按钮写死 `className="on"`，而 `AppSim` 只在仿真模式渲染——于是整个仿真界面高亮一直停在「海选」，「仿真」永不高亮。海选页的表头按钮本身是对的（`on` 在「调色板海选」），所以只有切到仿真后错位。
   - 修复：仿真顶栏改为「◱ 仿真」带 `on` + `aria-current="page"`，「海选」不再带 `on`；海选页「调色板海选」补 `aria-current="page"`，两处激活态在视觉与语义上同步。
   - 验收：`verify-app.mjs` 新增 `[1j]`（海选视图 `.top-modes button.on` 恰好 1 个且文本含「调色板海选」）与 `[2.0b]`（仿真视图 `.sim-top .top-modes` 恰好 1 个 `on`、文本含「仿真」不含「海选」、`aria-current=page`）——**56 项 PASS / 0 FAIL**；build / lint-tokens-app / gen_index --check / detect（0 条）全绿。1080 截图确认仿真页高亮在「仿真」。

@@ -135,8 +135,9 @@ const NAV: { group: string; items: NavItem[] }[] = [
 
 const USER = { name: '宝藏二哥AIA', initial: '宝', role: '管理员' }
 
-const STATS = [
-  { label: '主题总数', value: '152', delta: '+4 本周', up: true },
+/** 概览统计：主题总数取自真实数据，其余为演示数据（页面已标「演示数据」）。 */
+const STATS = (themeTotal: number) => [
+  { label: '主题总数', value: String(themeTotal), delta: '+4 本周', up: true },
   { label: '本月下载', value: '405,091', delta: '+12.5%', up: true },
   { label: '待审核', value: '2', delta: '-1 较昨日', up: false },
   { label: '平均构建', value: '3.65 分', delta: '-8.3%', up: true },
@@ -314,7 +315,7 @@ function Overview() {
       <PageHead title="概览" desc="主题应用后的界面演示 · 演示数据" />
 
       <div className="sim-stats">
-        {STATS.map((s) => (
+        {STATS(allThemes.length).map((s) => (
           <div className="p stat" key={s.label}>
             <div className="stat-label">{s.label}</div>
             <div className="stat-value">{s.value}</div>
@@ -426,7 +427,7 @@ function Overview() {
             <div className="alert info">
               <div className="alert-body">
                 <b>发布完成</b>
-                <span>「ThemeVault v0.1」已发布，示例与文档已同步更新。</span>
+                <span>「ThemeVault」新版已发布，示例与文档已同步更新。</span>
               </div>
               <button className="alert-x" onClick={() => setShowInfo(false)} aria-label="关闭">
                 ×

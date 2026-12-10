@@ -354,22 +354,6 @@ code {
   align-items: start;
 }
 
-.fam-filter {
-  flex: 0 0 auto;
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--tv-border);
-  background: var(--tv-card);
-  color: var(--tv-text);
-  font-size: 13px;
-  outline: none;
-  cursor: pointer;
-}
-
-.fam-filter:focus {
-  border-color: var(--tv-focus);
-}
-
 
 /* ===== 海选完整预览卡片（移植自 preview.html 主题预览）===== */
 
