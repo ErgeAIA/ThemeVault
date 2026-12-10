@@ -17,6 +17,12 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）下拉菜单统一 + 窄屏「外观」弹层**：用户指出海选与仿真的下拉样式不一致（海选用原生 `<select>`，系统蓝色高亮；仿真用自定义列表），要求以仿真为准；并采纳「窄屏把主题 / 字体收进一个外观弹层」的建议。
+  - 抽取 `src/components/CustomSelect.tsx`（含 `SelectOption` 类型、ESC 关闭、点击外部关闭），`AppSim.tsx` 改为导入；海选顶栏主题选择（`App.tsx`）与家族筛选（`PaletteGallery.tsx`）两处原生 `<select>` 全部替换为同一组件。副作用：主题标签现在也带 scheme（`#1 Dark · 夜灯 · dark`），与仿真一致。
+  - 新增窄屏外观弹层：`AppSim.tsx` 增加 `appearanceOpen` 状态与 ESC 监听；顶栏 `.sim-appearance` 按钮（滑块图标）仅 ≤960px 显示，同时隐藏 `.sim-top .top-ctrls`；弹层含 151 项主题列表（可滚动、当前项 `--tv-accent` 14% 混底 + `--tv-accent-text`）与 8 项字体列表（描述省略号收束），选中即生效并关闭。桌面端不显示该按钮、保留原两个下拉。
+  - 过程中修正两处：① `.appearance-backdrop` 初用 `rgba(0,0,0,0.45)` 被 token 门禁拦下（不在设计常量白名单），改为与 `.sim-backdrop` 一致的 `0.42`；② `.sim-appearance { display:none }` 被后置的 `.btn { display:inline-flex }` 覆盖（同特异性、后写者胜），改 `.sim-top .sim-appearance` 提高特异性。
+  - 顺带修正过期文案：海选 hero 原写「点卡片即可在界面仿真里看真实界面效果」，改为「点卡片选中（点色号可复制色值），再用卡片底部『查看界面 →』」。
+  - 验收：`verify-app.mjs` 更新 `[1a]`（改读自定义下拉文本）并新增 `[1g]`（海选顶栏与家族筛选均无原生 select、都有自定义下拉）、`[1h]`（桌面隐藏外观按钮、桌面保留下拉；点击后弹层 `role=dialog` 且含 151 主题 + 8 字体）——**53 项 PASS / 0 FAIL**；build / lint-tokens-app / gen_index --check / detect（0 条）全绿。1440 与 390 截图核对：海选下拉与仿真同款（当前项橙调 + ✓）、外观弹层底部抽屉、字体描述单行省略。
 - **今日（2026-12-10）修复仿真顶栏下拉被裁切 + 移除写死版本号**：用户反馈「仿真」页主题/字体下拉被挡住，「调色板海选」页正常。根因是上一轮为防顶栏竖排加的 `.sim-top { overflow-x: auto }`——一轴设为 `auto` 后另一轴计算为 `auto`，把绝对定位的 `.sim-select-list`（151 项、高 360px）裁在 48px 高的顶栏内。
   - 修复：顶栏移除 overflow，宽度不足改 `flex-wrap: wrap` 换行（≤960px 生效）；≤620px 浮层改 `left: 0; right: auto` 并限宽 `min(320px, calc(100vw - 32px))`，避免右对齐时越出屏幕左侧。实测：1080px 主题下拉 bottom 402 远超顶栏 bottom 49（不裁切），字体下拉 left 693/right 953 在视口内；390px 浮层 left 42/right 362、顶栏 125px 高、无横向溢出。
   - 同时移除侧栏品牌区写死的 `v0.1` 徽标（`AppSim.tsx`，版本号无数据源）；概览页示例文案里的「ThemeVault v0.1」属演示内容，未动。

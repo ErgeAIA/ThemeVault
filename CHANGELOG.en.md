@@ -6,6 +6,11 @@ This project has **no release artifacts**. Changes are separated by date, like a
 
 ## [Unreleased]
 
+### Changed
+- **Dropdowns unified to the simulation style**: a shared `src/components/CustomSelect.tsx` replaces the native `<select>` used by the gallery header and family filter with the same custom dropdown (the native system blue highlight is off-theme and read as a different product); all three call sites now share one implementation that follows the active theme
+- **Narrow-screen "Appearance" sheet**: at ≤960px the top bar no longer places the theme and font dropdowns side by side (the former took the width, the latter was hidden, so the font could not be changed). One "外观" button opens a bottom sheet containing the full theme list (151 items, scrollable, current item highlighted) and the font list; choosing applies immediately and closes the sheet. Desktop keeps both dropdowns and hides the button
+- Fixed stale gallery copy that claimed clicking a card opened the simulation; cards now select, and the footer "查看界面 →" navigates
+
 ### Fixed
 - The theme / font dropdowns in the simulation top bar were clipped: the `overflow-x: auto` added to `.sim-top` also clipped absolutely-positioned children (setting one overflow axis to auto makes the other compute to auto). The bar no longer sets overflow and wraps with `flex-wrap` when space runs out; at ≤620px the popover aligns left and is capped at `calc(100vw - 32px)` so it never runs off the left edge
 - Removed the hard-coded `v0.1` badge in the sidebar brand block (the version had no data source)

@@ -10,6 +10,7 @@ import {
 import { fontThemes } from './data/fontThemes'
 import { loadGoogleFonts } from './lib/fontLoader'
 import PaletteGallery from './components/PaletteGallery'
+import CustomSelect from './components/CustomSelect'
 import AppSim from './components/AppSim'
 
 type Mode = 'gallery' | 'sim'
@@ -109,14 +110,15 @@ export default function App() {
               </a>
               <label>
                 主题
-                <select value={num} onChange={(e) => setNum(Number(e.target.value))}>
-                  {allThemes.map(({ theme }) => (
-                    <option key={theme.number} value={theme.number}>
-                      #{theme.number} {theme.displayName}
-                      {theme.zhName ? ` · ${theme.zhName}` : ''}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  ariaLabel="选择主题"
+                  value={num}
+                  onChange={(v) => setNum(v as number)}
+                  options={allThemes.map(({ theme }) => ({
+                    value: theme.number,
+                    label: `#${theme.number} ${theme.displayName}${theme.zhName ? ` · ${theme.zhName}` : ''} · ${theme.scheme}`,
+                  }))}
+                />
               </label>
             </div>
           </header>

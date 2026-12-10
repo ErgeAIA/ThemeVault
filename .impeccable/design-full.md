@@ -358,6 +358,8 @@ components:
 - **Error / Disabled:** 错误态沿用 danger 色描边；禁用态由主题决定降透明度，不额外造色。
 
 ### Navigation
+- **下拉统一走 `CustomSelect`**：海选顶栏、家族筛选、仿真顶栏共用 `src/components/CustomSelect.tsx`（主题化的列表、当前项 accent 混底 + `--tv-accent-text`、ESC 关闭），不使用原生 `<select>`。
+- **窄屏外观**：≤960px 顶栏只留「外观」按钮，主题（151 项）与字体列表收进底部弹层；桌面保留两个下拉。
 - **顶栏不设 overflow**：`overflow-x: auto` 会让另一轴变成 auto，连带裁掉绝对定位的下拉浮层；空间不足时用 `flex-wrap` 换行，窄屏把浮层改为左对齐并限宽。
 - **顶部常驻导出**：仿真顶栏右侧是 `.sim-export` 主按钮（accent 底 + accent-fg 文字 + 14px 箭头图标），任意滚动位置都可打开导出弹窗；≤960px 只留图标、≤620px 顶栏换行成两行。
 - **Style:** 侧栏 224px 可折叠至 60px；导航项圆角 8px，内边距 7px 9px，13px 文字，图标 18px 居左、文字 `flex: 1` 撑开、右侧可放 caret。

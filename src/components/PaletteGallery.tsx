@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
+import CustomSelect from './CustomSelect'
 import {
   allThemes,
   badgeInfos,
@@ -146,7 +147,7 @@ export default function PaletteGallery({
         <div className="gal-hero-text">
           <h2>ThemeVault · UI 主题色板资产仓库</h2>
           <p>
-            收集 {allThemes.length} 套开源主题，规范化为可直接适配的语义色板。挑一套主题，点卡片即可在「界面仿真」里看真实界面效果。
+            收集 {allThemes.length} 套开源主题，规范化为可直接适配的语义色板。挑一套主题，点卡片选中（点色号可复制色值），再用卡片底部「查看界面 →」看真实界面效果。
           </p>
         </div>
         <div className="gal-hero-stats">
@@ -167,14 +168,17 @@ export default function PaletteGallery({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select className="fam-filter" value={family} onChange={(e) => setFamily(e.target.value)}>
-          <option value="all">全部家族</option>
-          {familyOptions.map((f) => (
-            <option key={f.family} value={f.family}>
-              {f.name} ({f.n})
-            </option>
-          ))}
-        </select>
+        <div className="fam-select">
+          <CustomSelect
+            ariaLabel="按家族筛选"
+            value={family}
+            onChange={(v) => setFamily(v as string)}
+            options={[
+              { value: 'all', label: '全部家族' },
+              ...familyOptions.map((f) => ({ value: f.family, label: `${f.name} (${f.n})` })),
+            ]}
+          />
+        </div>
         {(['all', 'light', 'dark'] as const).map((s) => (
           <button key={s} className={`chip${scheme === s ? ' on' : ''}`} onClick={() => setScheme(s)}>
             {s === 'all' ? '全部' : SCHEME_LABEL[s]}

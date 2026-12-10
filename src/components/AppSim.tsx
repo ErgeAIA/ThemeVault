@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import Prism from 'prismjs'
 import 'prismjs/components/prism-typescript'
 import { allThemes, fgFor, themeVars, type FontStacks, type ThemeEntry } from '../data/tv'
 import { paletteText } from './PaletteGallery'
+import CustomSelect from './CustomSelect'
 import { EXAMPLE_PAGES, EXAMPLE_MAP } from './examples/registry'
 import { ExampleGlyph } from './examples/shell'
 
@@ -20,72 +21,6 @@ function useMediaQuery(query: string): boolean {
   return matches
 }
 
-interface SelectOption<T extends string | number> {
-  value: T
-  label: string
-}
-
-function CustomSelect<T extends string | number>({
-  value,
-  options,
-  onChange,
-  ariaLabel,
-}: {
-  value: T
-  options: SelectOption<T>[]
-  onChange: (v: T) => void
-  ariaLabel: string
-}) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false)
-    }
-    window.addEventListener('mousedown', onClick)
-    return () => window.removeEventListener('mousedown', onClick)
-  }, [])
-
-  const current = options.find((o) => o.value === value)
-
-  return (
-    <div className="sim-select" ref={ref}>
-      <button
-        type="button"
-        className={`sim-select-btn${open ? ' open' : ''}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={ariaLabel}
-      >
-        <span className="sim-select-current">{current ? current.label : '选择'}</span>
-      </button>
-      {open && (
-        <div className="sim-select-list" role="listbox">
-          {options.map((o) => {
-            const selected = o.value === value
-            return (
-              <button
-                key={String(o.value)}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                className={`sim-select-item${selected ? ' current' : ''}`}
-                onClick={() => {
-                  onChange(o.value)
-                  setOpen(false)
-                }}
-              >
-                <span>{o.label}</span>
-                {selected && <span className="sim-select-check">✓</span>}
-              </button>
-            )
-          })}
-        </div>
-      )}
-    </div>
-  )
-}
 
 // 侧栏导航（结构参考 xieyi examples#sidebar，纯 CSS + --tv-* 变量实现）
 // 侧栏图标（线条风格 SVG，统一 currentColor 描边）
@@ -1569,6 +1504,16 @@ export default function AppSim({
   const [drawer, setDrawer] = useState(false)
   const [openNav, setOpenNav] = useState<Record<string, boolean>>({ 示例: true })
   const [exportOpen, setExportOpen] = useState(false)
+  const [appearanceOpen, setAppearanceOpen] = useState(false)
+
+  useEffect(() => {
+    if (!appearanceOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAppearanceOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [appearanceOpen])
   const isMobile = useMediaQuery('(max-width: 960px)')
   const toggleSidebar = () => (isMobile ? setDrawer((d) => !d) : setCollapsed((c) => !c))
 
@@ -1816,6 +1761,27 @@ export default function AppSim({
                 </label>
               </div>
               <button
+                className="btn ghost sim-appearance"
+                onClick={() => setAppearanceOpen(true)}
+                title="外观设置：主题与字体"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 5h11M2.5 11h11" />
+                  <circle cx="6" cy="5" r="1.8" fill="var(--tv-surface)" />
+                  <circle cx="10.5" cy="11" r="1.8" fill="var(--tv-surface)" />
+                </svg>
+                <span className="sim-appearance-label">外观</span>
+              </button>
+              <button
                 className="btn primary sim-export"
                 onClick={() => setExportOpen(true)}
                 title="导出当前主题与字体的资产（JS / CSS / Tailwind），无需滚动到页尾"
@@ -1869,6 +1835,77 @@ export default function AppSim({
           stacks={stacks}
           onClose={() => setExportOpen(false)}
         />
+      )}
+
+      {appearanceOpen && (
+        <div className="appearance-backdrop" onClick={() => setAppearanceOpen(false)}>
+          <div
+            className="appearance-box"
+            role="dialog"
+            aria-modal="true"
+            aria-label="外观设置：主题与字体"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="export-head">
+              <h3>外观</h3>
+              <button
+                className="export-x"
+                onClick={() => setAppearanceOpen(false)}
+                aria-label="关闭"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="export-sub">选择主题与字体，改动立即生效。</p>
+            <div className="appearance-label">主题</div>
+            <div className="appearance-list" role="listbox" aria-label="选择主题">
+              {allThemes.map(({ theme }) => {
+                const on = theme.number === num
+                return (
+                  <button
+                    key={theme.number}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    className={`appearance-item${on ? ' on' : ''}`}
+                    onClick={() => {
+                      setNum(theme.number)
+                      setAppearanceOpen(false)
+                    }}
+                  >
+                    <span>
+                      #{theme.number} {theme.displayName}
+                      {theme.zhName ? ` · ${theme.zhName}` : ''}
+                    </span>
+                    <span className="appearance-meta">{theme.scheme}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="appearance-label">字体</div>
+            <div className="appearance-list compact" role="listbox" aria-label="选择字体">
+              {fontSchemes.map((f) => {
+                const on = f.id === fontId
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    className={`appearance-item${on ? ' on' : ''}`}
+                    onClick={() => {
+                      setFontId(f.id)
+                      setAppearanceOpen(false)
+                    }}
+                  >
+                    <span>{f.name}</span>
+                    <span className="appearance-meta">{f.description}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )

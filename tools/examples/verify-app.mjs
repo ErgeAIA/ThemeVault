@@ -61,7 +61,7 @@ const EXPECTED_DEMOS = [
 const EXPECTED_ALL = EXPECTED_PAGES.concat(EXPECTED_DEMOS);
 
 /** 首访默认主题：无 localStorage 时应选中 #001 夜灯（src/App.tsx 的 DEFAULT_ENTRY）。 */
-const EXPECTED_DEFAULT_THEME = { value: '1', textContains: '夜灯' };
+const EXPECTED_DEFAULT_THEME = { textContains: ['#1 Dark', '夜灯'] };
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -272,8 +272,8 @@ const FN_GALLERY = 'function(){' +
   'var grid=document.querySelectorAll(".gal-grid").length;' +
   'var hero=document.querySelectorAll(".gal-hero").length;' +
   'var onBtns=Array.prototype.map.call(document.querySelectorAll(".top-modes button.on"),function(b){return (b.textContent||"").trim();});' +
-  'var sel=document.querySelector(".top-ctrls select");' +
-  'var theme=sel?{value:sel.value,text:(sel.selectedOptions[0]?sel.selectedOptions[0].textContent:"")}:null;' +
+  'var sel=document.querySelector(".top-ctrls .sim-select-current");' +
+  'var theme=sel?{text:(sel.textContent||"").trim()}:null;' +
   'return {gal:!!gal,cards:cards,grid:grid,hero:hero,onBtns:onBtns,theme:theme};}';
 
 /** 点击文本包含 txt 的按钮 */
@@ -563,10 +563,10 @@ async function main() {
 
     // 断言 1a：全新 profile 无 localStorage 时，默认主题必须是 #001 夜灯
     const th = gal.theme || {};
-    const thOk = String(th.value) === EXPECTED_DEFAULT_THEME.value &&
-      String(th.text || '').indexOf(EXPECTED_DEFAULT_THEME.textContains) >= 0;
+    const thText = String(th.text || '');
+    const thOk = EXPECTED_DEFAULT_THEME.textContains.every((s) => thText.indexOf(s) >= 0);
     if (thOk) pass('[1a] 首访默认主题为 #001 夜灯', 'select=' + JSON.stringify(th));
-    else fail('[1a] 首访默认主题为 #001 夜灯', '期望 ' + JSON.stringify(EXPECTED_DEFAULT_THEME) + ' 实得 ' + JSON.stringify(th));
+    else fail('[1a] 首访默认主题为 #001 夜灯', '期望包含 ' + JSON.stringify(EXPECTED_DEFAULT_THEME.textContains) + ' 实得 ' + JSON.stringify(th));
 
     // 断言 1b：点卡片只选中、不跳转（跳转由底部「查看界面 →」负责）
     const cardClick = await evaluate(`(function(){
@@ -670,9 +670,54 @@ async function main() {
     })()`);
     await sleep(250);
 
+    // 断言 1h：桌面隐藏「外观」按钮；窄屏由它替代主题/字体下拉（点击可打开弹层）
+    const appearance = await evaluate(`(function(){
+      var b=document.querySelector('.sim-top .sim-appearance');
+      if(!b) return {err:'no-btn'};
+      var hiddenAtDesktop=getComputedStyle(b).display==='none';
+      var ctrlsHiddenAtDesktop=getComputedStyle(document.querySelector('.sim-top .top-ctrls')).display!=='none';
+      b.click();
+      return {hiddenAtDesktop:hiddenAtDesktop, ctrlsVisibleAtDesktop:ctrlsHiddenAtDesktop};
+    })()`);
+    await sleep(350);
+    const sheet = await evaluate(`(function(){
+      var box=document.querySelector('.appearance-box');
+      if(!box) return {err:'no-sheet'};
+      var lists=box.querySelectorAll('.appearance-list');
+      return {
+        role: box.getAttribute('role'),
+        themeItems: lists[0]?lists[0].children.length:0,
+        fontItems: lists[1]?lists[1].children.length:0,
+      };
+    })()`);
+    if (appearance.hiddenAtDesktop && appearance.ctrlsVisibleAtDesktop && sheet.role === 'dialog' && sheet.themeItems > 100 && sheet.fontItems > 0) {
+      pass('[1h] 桌面隐藏「外观」入口，弹层含完整主题与字体列表', JSON.stringify({ appearance, sheet }));
+    } else {
+      fail('[1h] 桌面隐藏「外观」入口，弹层含完整主题与字体列表', JSON.stringify({ appearance, sheet }));
+    }
+    await evaluate(`(function(){
+      var x=document.querySelector('.appearance-box .export-x'); if(x) x.click(); return true;
+    })()`);
+    await sleep(250);
+
     // 回到海选视图（仿真视图的返回按钮文案是「▦ 海选」），供后续断言使用
     await evaluate(evalFn(FN_CLICK_TEXT, ['海选']));
     await sleep(600);
+
+    // 断言 1g：海选顶栏主题选择使用与仿真一致的自定义下拉（不再有原生 select）
+    const customSel = await evaluate(`(function(){
+      var nat=document.querySelectorAll('.top-ctrls select').length;
+      var btn=document.querySelector('.top-ctrls .sim-select-btn');
+      var fam=document.querySelectorAll('.gal-tools select').length;
+      var famBtn=document.querySelector('.gal-tools .sim-select-btn');
+      return {nativeInTop:nat, customInTop:!!btn, nativeFam:fam, customFam:!!famBtn};
+    })()`);
+    if (customSel.nativeInTop === 0 && customSel.customInTop && customSel.nativeFam === 0 && customSel.customFam) {
+      pass('[1g] 海选的主题与家族下拉均为自定义样式', JSON.stringify(customSel));
+    } else {
+      fail('[1g] 海选的主题与家族下拉均为自定义样式', JSON.stringify(customSel));
+    }
+
 
     // 断言 2 前置：切到仿真视图
     const clicked = await evaluate(evalFn(FN_CLICK_TEXT, ['界面仿真']));

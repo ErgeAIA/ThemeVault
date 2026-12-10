@@ -1004,6 +1004,112 @@ a.sim-icon-btn {
   flex-shrink: 0;
 }
 
+/* 窄屏外观入口：桌面隐藏，≤960px 用它替代主题 / 字体两个下拉。
+   选择器带 .sim-top 提高特异性，否则会被后面的 .btn { display: inline-flex } 覆盖。 */
+.sim-top .sim-appearance {
+  display: none;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 12px;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sim-appearance svg {
+  flex-shrink: 0;
+}
+
+/* 外观弹层：窄屏底部抽屉，宽屏居中面板 */
+.appearance-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 55;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.appearance-box {
+  width: min(560px, 100%);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--tv-surface);
+  border: 1px solid var(--tv-border);
+  border-radius: 14px 14px 0 0;
+}
+
+.appearance-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tv-muted);
+  margin-top: 2px;
+}
+
+.appearance-list {
+  max-height: 32vh;
+  overflow-y: auto;
+  border: 1px solid var(--tv-border);
+  border-radius: 8px;
+  background: var(--tv-card);
+}
+
+.appearance-list.compact {
+  max-height: 22vh;
+}
+
+.appearance-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  color: var(--tv-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.appearance-item:hover {
+  background: var(--tv-hover);
+}
+
+.appearance-item.on {
+  background: color-mix(in srgb, var(--tv-accent) 14%, transparent);
+  color: var(--tv-accent-text);
+  font-weight: 600;
+}
+
+.appearance-meta {
+  flex-shrink: 0;
+  max-width: 58%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tv-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 621px) {
+  .appearance-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .appearance-box {
+    border-radius: 14px;
+  }
+}
+
 /* 顶栏控件禁止被压扁（否则中文会竖排） */
 .sim-top .top-modes,
 .sim-top .top-modes button,
@@ -2049,6 +2155,15 @@ a.sim-icon-btn {
 
   .sim-font-label,
   .sim-bell {
+    display: none;
+  }
+
+  /* 窄屏：主题 / 字体两个下拉收进「外观」弹层，顶栏只留一个按钮 */
+  .sim-top .sim-appearance {
+    display: inline-flex;
+  }
+
+  .sim-top .top-ctrls {
     display: none;
   }
 
