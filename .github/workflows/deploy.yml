@@ -26,6 +26,8 @@ jobs:
       # 性质测试 + 不变量 + 守卫变异测试：任一失败即阻断发布
       - run: pnpm test
       - run: GITHUB_PAGES=1 pnpm build
+      # 浏览器行为验收（默认主题、卡片语义、下拉、Tab、焦点）
+      - run: node tools/examples/verify-app.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

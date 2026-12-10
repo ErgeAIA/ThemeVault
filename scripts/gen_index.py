@@ -357,9 +357,15 @@ def load_old_numbers(path: Path) -> dict[tuple[str, str], int]:
     }
 
 
-def assign_numbers(families: list[dict]) -> None:
-    """给每个 theme 填全局编号 number（就地修改）。"""
-    old = load_old_numbers(INDEX_JSON)
+def assign_numbers(
+    families: list[dict], old: dict[tuple[str, str], int] | None = None
+) -> None:
+    """给每个 theme 填全局编号 number（就地修改）。
+
+    old 可注入（测试用）；缺省读磁盘 INDEX.json。
+    """
+    if old is None:
+        old = load_old_numbers(INDEX_JSON)
     next_num = (max(old.values()) + 1) if old else 1
     for fam in families:
         for theme in fam["themes"]:
@@ -371,13 +377,16 @@ def assign_numbers(families: list[dict]) -> None:
                 next_num += 1
 
 
-def renumber_themes(families: list[dict]) -> dict[tuple[str, str], tuple[int, int]]:
+def renumber_themes(
+    families: list[dict], old: dict[tuple[str, str], int] | None = None
+) -> dict[tuple[str, str], tuple[int, int]]:
     """一次性全局重排编号（就地修改）：置顶家族优先，其余按旧号升序顺延。
 
     与 assign_numbers（追加分配、已有编号永不变）不同，本函数会改变已有编号，
     仅供 `--renumber` 显式迁移使用。返回 {(family, id): (旧号, 新号)} 供打印迁移映射。
     """
-    old = load_old_numbers(INDEX_JSON)
+    if old is None:
+        old = load_old_numbers(INDEX_JSON)
     if not old:
         raise SystemExit(
             "ERROR: INDEX.json 不存在或缺编号，无法重排；先运行 "

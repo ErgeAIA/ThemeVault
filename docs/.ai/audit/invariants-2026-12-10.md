@@ -17,6 +17,7 @@ description: >
 | `tools/tests/property.mjs` | 纯函数性质测试 | 随机 + 全量主题穷举（151 套） |
 | `tools/tests/invariants.mjs` | 源码/数据/样式不变量 | 静态解析，穷举 |
 | `tools/tests/mutation-smoke.mjs` | 守卫有效性 | 注入已知 bug，断言对应 INV 变红 |
+| `tools/tests/number-stability.mjs` | 编号不变式 | 注入旧映射，验证「已有不变、新增 max+1、空洞不复用、重排可复现」 |
 | `tools/examples/verify-app.mjs` | 浏览器行为 | headless Chrome，56 项 |
 
 测试直接 `import src/data/color.ts`——测的是生产代码本身，不复制实现。CI（`.github/workflows/deploy.yml`）在 `pnpm build` 前执行 `pnpm test`，任一失败即阻断发布。
@@ -71,11 +72,21 @@ description: >
 
 `INV-1..18` 覆盖：激活态、顶栏 overflow、输入聚焦、Tab 归属、版本号、统计来源、死按钮、可访问名称、空链接、弹窗语义、`--tv-*` 引用完整性、数据一致性、默认主题、卡片语义、色块复制、下拉统一、窄屏外观、placeholder、硬编码语义色、accent 文字档。
 
+### C2. 编号不变式（5 组行为断言）
+
+| # | 不变量 | 证据 |
+|---|---|---|
+| N1 | 首次运行按遍历顺序分配 1..N | 2 家族 3 主题 |
+| N2 | 已有编号不随遍历顺序变化 | 打乱家族顺序仍为 1/2/3 |
+| N3 | 新增主题取 max+1 并依次递增 | 7/9 → 新主题 10、11 |
+| N4 | 编号空洞不复用 | 存在 100 时新主题从 101 起 |
+| N5 | 一次性重排可复现：置顶家族按 id、其余按旧号 | erge 1/2，其余 3/4/5；映射 151→1 |
+
 ### D. 接受的缺口（未证明，但有意保留）
 
 | # | 缺口 | 判断 |
 |---|---|---|
-| G1 | 演示界面 55 个可聚焦但无行为的按钮 | 全部位于「演示数据」标注的示例页；接真实逻辑会改变产品定位。`INV-7b` 锁住数量不增长（≤26 in AppSim），新增必须显式调整上限 |
+| G1 | ~~演示界面 55 个可聚焦但无行为的按钮~~ | **已解决（2026-12-10）**：59 个静态按钮统一补 `tabIndex={-1}`，保留视觉、移出 Tab 序；`INV-7` 升级为「零个可聚焦但无行为的按钮」，`INV-7b` 断言静态按钮均有 tabIndex |
 | G2 | `color-mix` 只建模 `in srgb, <hex>, white N%` | 其它形态会让 P8 报「不可解析」而非静默通过；属显式失败而非假绿 |
 | G3 | 8 位 hex 的 alpha 按页面底色合成（深色 `#101014`） | 仅 synthwave/jellyfish 使用；页面 body 恒为 `#101014`，假设成立 |
 | G4 | 透明底主题（lucent-orng）按页面底色建模 | 与 `cardBg()` 的既有兜底一致 |

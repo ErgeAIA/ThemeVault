@@ -17,6 +17,8 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）测试体系补完（三项收尾）**：① `verify-app.mjs` 支持 CI——补 Linux/macOS 浏览器路径（`/usr/bin/google-chrome` 等）、CI 环境自动加 `--no-sandbox --disable-dev-shm-usage`，并把 `node tools/examples/verify-app.mjs` 接进 deploy workflow（build 之后、上传产物之前）；② 演示界面 59 个无行为按钮统一补 `tabIndex={-1}`（保留视觉、移出 Tab 序），`INV-7` 从「锁数量」升级为「零个可聚焦但无行为的按钮」，`INV-7b` 断言静态按钮均有 tabIndex；③ 新增 `tools/tests/number-stability.mjs`，调用 `gen_index.py` 的 `assign_numbers/renumber_themes`（二者改为可注入旧映射）验证 5 组编号不变式：首次 1..N、已有不随顺序变、新增 max+1、空洞不复用、重排可复现。
+  - `pnpm test` 现为 4 个套件串联（invariants → property → number-stability → mutation），本地全绿；AGENTS Commands 描述同步。
 - **今日（2026-12-10）把历史 bug 转成性质测试 + 不变量清单**：新增 `tools/tests/property.mjs`（随机性质 + 全量主题穷举）、`tools/tests/invariants.mjs`（32 条静态不变量）、`tools/tests/mutation-smoke.mjs`（注入历史 bug 验证守卫）；`pnpm test` 串联三者，CI 在 build 前执行。清单与 bug→测试映射见 `docs/.ai/audit/invariants-2026-12-10.md`。
   - 为让测试跑生产代码，抽出 `src/data/color.ts`（normalizeHex / luminance / contrast / fgFor / inkOn / pickAccentText），`tv.ts` 与 `PaletteGallery.tsx` 改为共用并 re-export；顺带修复 3 位 hex（`#FFF`）无法解析导致兜底灰的问题。
   - 穷举结果：**151/151** 主题的 `--tv-accent-text` 对 bg/surface/card ≥4.5、对 surface-2 ≥3；`fgFor` 在 151 套卡片底上均 ≥4.5；accent 文字 0 处发明颜色；`textContrast` / `brand.contrast` 与源色 0 漂移（其中 ergemd 需按 `l1RoleMap` 取 `text-secondary`）。

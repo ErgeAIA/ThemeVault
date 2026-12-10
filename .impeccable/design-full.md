@@ -344,6 +344,7 @@ components:
 - **Style:** 胶囊 999px，1px `border` 描边，底色 `card`，文字 `text-muted`，12.5px。
 - **State:** 选中态（`.chip.on`）换主色描边与主色文字，底色为主色 12% 混透，字重提到 600。用于 light/dark 方案筛选与排序切换。
 
+- **演示静态控件**：示例页里不接逻辑的按钮保留视觉但必须 `tabIndex={-1}`，不得留在 Tab 序（`INV-7` 门禁）。
 ### Cards / Containers
 - **Corner Style:** 12px（`--tv-radius`），主题可改为 0px。
 - **Background:** 主题的 `surface` / `card` 面，或主色 8% 混面（hero 区）。

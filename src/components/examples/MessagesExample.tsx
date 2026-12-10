@@ -195,7 +195,7 @@ export default function MessagesExample({ ctx }: ExamplePageProps) {
 
             <div className="p1-composer">
               <div className="p1-composer-row">
-                <button type="button" className="p1-ico-btn" aria-label="添加附件">
+                <button type="button" className="p1-ico-btn" aria-label="添加附件" tabIndex={-1}>
                   <IconAttach />
                 </button>
                 <input
@@ -204,7 +204,7 @@ export default function MessagesExample({ ctx }: ExamplePageProps) {
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="回复 #048 的契约变更——例如：syntax-operator 移入 derivedOptional 后，palette.md 备注列需同步"
                 />
-                <button type="button" className="btn primary sm-btn p1-send" disabled={!canSend}>
+                <button type="button" className="btn primary sm-btn p1-send" disabled={!canSend} tabIndex={-1}>
                   发送
                 </button>
               </div>
@@ -237,20 +237,20 @@ export default function MessagesExample({ ctx }: ExamplePageProps) {
           <ExFrame title="composer">
             <div className="p1-composer" style={{ borderTop: 'none', padding: 0 }}>
               <div className="p1-composer-row">
-                <button type="button" className="p1-ico-btn" aria-label="添加附件">
+                <button type="button" className="p1-ico-btn" aria-label="添加附件" tabIndex={-1}>
                   <IconAttach />
                 </button>
                 <input className="input p1-input-msg" placeholder="空 draft：发送按钮禁用" />
-                <button type="button" className="btn primary sm-btn p1-send" disabled>
+                <button type="button" className="btn primary sm-btn p1-send" disabled tabIndex={-1}>
                   发送
                 </button>
               </div>
               <div className="p1-composer-row" style={{ marginTop: 8 }}>
-                <button type="button" className="p1-ico-btn" aria-label="添加附件">
+                <button type="button" className="p1-ico-btn" aria-label="添加附件" tabIndex={-1}>
                   <IconAttach />
                 </button>
                 <input className="input p1-input-msg" defaultValue="已输入内容" />
-                <button type="button" className="btn primary sm-btn">
+                <button type="button" className="btn primary sm-btn" tabIndex={-1}>
                   发送
                 </button>
               </div>

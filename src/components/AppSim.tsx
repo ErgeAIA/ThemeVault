@@ -359,8 +359,8 @@ function Overview() {
                   </td>
                   <td className="td-dim">{r.time}</td>
                   <td className="td-act">
-                    <button className="linkbtn">编辑</button>
-                    <button className="linkbtn danger">删除</button>
+                    <button className="linkbtn" tabIndex={-1}>编辑</button>
+                    <button className="linkbtn danger" tabIndex={-1}>删除</button>
                   </td>
                 </tr>
               ))}
@@ -415,8 +415,8 @@ function Overview() {
               />
             </label>
             <div className="form-foot">
-              <button className="btn ghost">取消</button>
-              <button className="btn primary">保存更改</button>
+              <button className="btn ghost" tabIndex={-1}>取消</button>
+              <button className="btn primary" tabIndex={-1}>保存更改</button>
             </div>
           </div>
         </div>
@@ -455,9 +455,9 @@ function Overview() {
             </div>
           </div>
           <div className="btnrow">
-            <button className="btn primary">主要</button>
-            <button className="btn ghost">幽灵</button>
-            <button className="btn danger">危险</button>
+            <button className="btn primary" tabIndex={-1}>主要</button>
+            <button className="btn ghost" tabIndex={-1}>幽灵</button>
+            <button className="btn danger" tabIndex={-1}>危险</button>
           </div>
           <div className="chips">
             <span className="st ok">通过</span>
@@ -636,8 +636,8 @@ function ComponentsPage() {
                 <td className="td-dim">{r.ver}</td>
                 <td className="td-dim">{r.time}</td>
                 <td className="td-act">
-                  <button className="linkbtn">编辑</button>
-                  <button className="linkbtn danger">删除</button>
+                  <button className="linkbtn" tabIndex={-1}>编辑</button>
+                  <button className="linkbtn danger" tabIndex={-1}>删除</button>
                 </td>
               </tr>
             ))}
@@ -855,7 +855,7 @@ function ResourcesPage() {
           <CardHead title="分类" desc="按用途筛选" />
           <div className="chips">
             {['全部', '组件库', '样式', '原语', '图标', '动画', 'AI'].map((c, i) => (
-              <button key={c} className={`chip${i === 0 ? ' on' : ''}`}>
+              <button key={c} className={`chip${i === 0 ? ' on' : ''}`} tabIndex={-1}>
                 {c}
               </button>
             ))}
@@ -873,7 +873,7 @@ function ResourcesPage() {
               <input className="input" placeholder="它解决了什么问题" />
             </label>
             <div className="form-foot">
-              <button className="btn primary">提交</button>
+              <button className="btn primary" tabIndex={-1}>提交</button>
             </div>
           </div>
         </div>
@@ -907,7 +907,7 @@ function SettingsPage() {
               <input className="input" defaultValue="space.bilibili.com/67221461" />
             </label>
             <div className="form-foot">
-              <button className="btn primary">保存更改</button>
+              <button className="btn primary" tabIndex={-1}>保存更改</button>
             </div>
           </div>
         </div>
@@ -963,7 +963,7 @@ function SettingsPage() {
             <input className="input" placeholder="backup@example.com" />
           </label>
           <div className="form-foot">
-            <button className="btn ghost">更新</button>
+            <button className="btn ghost" tabIndex={-1}>更新</button>
           </div>
         </div>
       </div>
@@ -995,7 +995,7 @@ function MembersPage() {
                 <div className="td-dim member-sub">{m.role}</div>
               </div>
               <span className={`st ${m.tone}`}>{i === 0 ? '所有者' : '成员'}</span>
-              {i > 0 && <button className="linkbtn danger">移除</button>}
+              {i > 0 && <button className="linkbtn danger" tabIndex={-1}>移除</button>}
             </div>
           ))}
         </div>
@@ -1015,7 +1015,7 @@ function MembersPage() {
               </select>
             </label>
             <div className="form-foot">
-              <button className="btn primary">发送邀请</button>
+              <button className="btn primary" tabIndex={-1}>发送邀请</button>
             </div>
           </div>
         </div>
@@ -1148,8 +1148,8 @@ function MiniForm() {
             <input className="input" placeholder="用于本地化推荐" />
           </label>
           <div className="form-foot">
-            <button className="btn ghost sm-btn">取消</button>
-            <button className="btn primary sm-btn">保存更改</button>
+            <button className="btn ghost sm-btn" tabIndex={-1}>取消</button>
+            <button className="btn primary sm-btn" tabIndex={-1}>保存更改</button>
           </div>
         </div>
       </div>
@@ -1167,8 +1167,8 @@ function MiniTable() {
             <span>删除后不可恢复，关联的 3 条记录将一并移除。</span>
           </div>
           <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
-            <button className="btn ghost sm-btn">取消</button>
-            <button className="btn danger sm-btn">确认删除</button>
+            <button className="btn ghost sm-btn" tabIndex={-1}>取消</button>
+            <button className="btn danger sm-btn" tabIndex={-1}>确认删除</button>
           </div>
         </div>
         <table className="tbl">
@@ -1185,19 +1185,19 @@ function MiniTable() {
               <td className="td-name">项目 A</td>
               <td className="td-dim">李雷</td>
               <td><span className="st info">进行中</span></td>
-              <td className="td-act"><button className="linkbtn danger">删除</button></td>
+              <td className="td-act"><button className="linkbtn danger" tabIndex={-1}>删除</button></td>
             </tr>
             <tr>
               <td className="td-name">项目 B</td>
               <td className="td-dim">韩梅梅</td>
               <td><span className="st ok">已完成</span></td>
-              <td className="td-act"><button className="linkbtn danger">删除</button></td>
+              <td className="td-act"><button className="linkbtn danger" tabIndex={-1}>删除</button></td>
             </tr>
             <tr>
               <td className="td-name">项目 C</td>
               <td className="td-dim">张伟</td>
               <td><span className="st warn">待审核</span></td>
-              <td className="td-act"><button className="linkbtn danger">删除</button></td>
+              <td className="td-act"><button className="linkbtn danger" tabIndex={-1}>删除</button></td>
             </tr>
           </tbody>
         </table>
@@ -1225,7 +1225,7 @@ function MiniKanban() {
               {c.cards.map((k) => (
                 <div className="kan-card" key={k}>{k}</div>
               ))}
-              <button className="kan-add">＋ 添加卡片</button>
+              <button className="kan-add" tabIndex={-1}>＋ 添加卡片</button>
             </div>
           ))}
         </div>
@@ -1240,8 +1240,8 @@ function MiniAuth() {
       <div className="auth-wrap">
         <div className="auth-card">
           <div className="tabs" style={{ alignSelf: 'flex-start' }}>
-            <button className="tab on">登录</button>
-            <button className="tab">注册</button>
+            <button className="tab on" tabIndex={-1}>登录</button>
+            <button className="tab" tabIndex={-1}>注册</button>
           </div>
           <h4 style={{ marginTop: 10 }}>欢迎回来</h4>
           <p className="ex-desc" style={{ marginTop: 3 }}>登录以继续管理你的账号</p>
@@ -1254,7 +1254,7 @@ function MiniAuth() {
               <span>密码</span>
               <input className="input" type="password" placeholder="••••••••" />
             </label>
-            <button className="btn primary" style={{ justifyContent: 'center' }}>登录</button>
+            <button className="btn primary" style={{ justifyContent: 'center' }} tabIndex={-1}>登录</button>
           </div>
         </div>
       </div>

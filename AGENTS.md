@@ -183,7 +183,7 @@ docs/handoff/             会话交接文档
 | 脚手架家族 | `python scripts/scaffold_family.py --family <id> --project <n> --repo <url> --license <spdx> --themes <ids…>` | S1，不覆盖既有文件 |
 | 生成/校验 tokens.json | `python scripts/gen_tokens.py [--check]` | 整理 IR，见 docs/organize-ir.md |
 | 生成/校验 family mapping | `python scripts/gen_family_mapping.py [--check] [--strict]` | hints 缓存；strict 卡零线索 |
-| 性质/不变量测试 | `pnpm test` | 属性测试 + 32 条静态不变量 + 守卫变异测试；CI 在 build 前执行，任一失败阻断发布 |
+| 性质/不变量测试 | `pnpm test` | 属性测试 + 32 条静态不变量 + 编号稳定性 + 守卫变异测试；CI 在 build 前执行，任一失败阻断发布 |
 | 生成/校验 INDEX.md·AI-MAP 视图 | `python scripts/gen_docs_views.py [--check]` | 整理 P3 |
 
 ## Conventions

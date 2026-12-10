@@ -197,7 +197,7 @@ export default function FormExample({ ctx }: ExamplePageProps) {
                     </select>
                   </label>
                   <div className="ex-bar">
-                    <button type="button" className="btn primary sm-btn p1-dis" disabled>
+                    <button type="button" className="btn primary sm-btn p1-dis" disabled tabIndex={-1}>
                       写入 palette.md
                     </button>
                     <span className="ex-cap">禁用按钮保留主色底？否，统一降为 surface-2</span>
@@ -216,7 +216,7 @@ export default function FormExample({ ctx }: ExamplePageProps) {
                     </select>
                   </label>
                   <div className="ex-bar">
-                    <button type="button" className="btn primary sm-btn">
+                    <button type="button" className="btn primary sm-btn" tabIndex={-1}>
                       写入 palette.md
                     </button>
                   </div>
@@ -302,10 +302,10 @@ export default function FormExample({ ctx }: ExamplePageProps) {
                   />
                 </label>
                 <div className="ex-bar">
-                  <button type="button" className="btn ghost sm-btn">
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>
                     上一步
                   </button>
-                  <button type="button" className="btn primary sm-btn">
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>
                     下一步
                   </button>
                   <span className="ex-cap">第 2 步允许回退，第 3 步才校验契约</span>
@@ -317,7 +317,7 @@ export default function FormExample({ ctx }: ExamplePageProps) {
           {scene === 'select' && (
             <ExSection title="长下拉（展开态）" desc="14 项 + 分组标题 + 一项超长名">
               <div className="p1-sel">
-                <button type="button" className="p1-sel-btn" aria-expanded="true" aria-haspopup="listbox">
+                <button type="button" className="p1-sel-btn" aria-expanded="true" aria-haspopup="listbox" tabIndex={-1}>
                   <span className="p1-sel-value">{picked}</span>
                   <span className="p1-sel-caret" aria-hidden="true">▲</span>
                 </button>
@@ -361,7 +361,7 @@ export default function FormExample({ ctx }: ExamplePageProps) {
                 <span className="p1-drop-sub">
                   支持 .md / .json，单文件 ≤ 2 MB；批量导入会按家族自动分组
                 </span>
-                <button type="button" className="btn ghost sm-btn" style={{ marginTop: 4 }}>
+                <button type="button" className="btn ghost sm-btn" style={{ marginTop: 4 }} tabIndex={-1}>
                   选择文件
                 </button>
               </div>
@@ -395,10 +395,10 @@ export default function FormExample({ ctx }: ExamplePageProps) {
             <div className="ex-sub">
               <div className="p1-mini-title">启用 / 禁用 同屏</div>
               <div className="ex-bar" style={{ marginTop: 8 }}>
-                <button type="button" className="btn primary sm-btn">
+                <button type="button" className="btn primary sm-btn" tabIndex={-1}>
                   已启用
                 </button>
-                <button type="button" className="btn primary sm-btn p1-dis" disabled>
+                <button type="button" className="btn primary sm-btn p1-dis" disabled tabIndex={-1}>
                   已禁用
                 </button>
               </div>

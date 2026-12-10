@@ -142,10 +142,10 @@ export default function PricingExample({ ctx }: ExamplePageProps) {
           而是靠 <code className="ex-mono">palette.md</code> 与 <code className="ex-mono">contract.json</code> 两事实源。
         </p>
         <div className="p2-hero-cta">
-          <button type="button" className="btn primary p2-cta">
+          <button type="button" className="btn primary p2-cta" tabIndex={-1}>
             开始免费试用
           </button>
-          <button type="button" className="btn ghost p2-cta">
+          <button type="button" className="btn ghost p2-cta" tabIndex={-1}>
             查看迁移指南
           </button>
         </div>
@@ -208,8 +208,7 @@ export default function PricingExample({ ctx }: ExamplePageProps) {
               <button
                 type="button"
                 className={'btn ' + p.cta + ' sm-btn'}
-                style={{ marginTop: 'auto', width: '100%', justifyContent: 'center' }}
-              >
+                style={{ marginTop: 'auto', width: '100%', justifyContent: 'center' }} tabIndex={-1}>
                 {p.id === 'free' ? '免费开始' : p.id === 'team' ? '升级到团队版' : '联系销售'}
               </button>
             </div>

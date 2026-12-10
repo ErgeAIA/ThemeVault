@@ -7,6 +7,9 @@
 ## [Unreleased]
 
 ### 新增
+- 浏览器验收接入 CI：`verify-app.mjs` 支持 Linux/macOS 浏览器路径，CI 自动加 `--no-sandbox`；deploy workflow 在 build 后执行，覆盖默认主题、卡片语义、下拉、Tab、焦点等 56 项
+- 编号稳定性测试：验证「已有编号永不变、新增 max+1、空洞不复用、一次性重排可复现」
+- 演示界面 59 个静态按钮补 `tabIndex={-1}`：保留视觉、移出 Tab 序，`INV-7` 要求零个可聚焦但无行为的按钮
 - **性质测试与不变量守卫**（`pnpm test`）：`tools/tests/property.mjs` 对纯颜色函数做可复现随机性质测试，并对 **151 套主题 × 4 个表面**穷举验证 accent 文字可读性、卡片前景、配色来源；`tools/tests/invariants.mjs` 固化 32 条源码/数据/样式不变量；`tools/tests/mutation-smoke.mjs` 注入 5 类历史 bug 验证守卫非空转。CI 在 build 前执行，任一失败阻断发布
 - 抽取 `src/data/color.ts`（对比度、前景选择、可读档位策略）供组件与测试共用，测试跑生产代码而非复制实现；顺带支持 3 位 hex（`#FFF`）解析
 

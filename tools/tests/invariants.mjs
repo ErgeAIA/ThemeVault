@@ -109,35 +109,38 @@ function check(id, ok, detail) {
   check('INV-6 主题总数不写死且取 allThemes.length', !hardcoded && derived, '')
 }
 
-/* ---------- 7. 真实控件不得是死按钮；演示内容的死按钮数量有上限 ---------- */
+/* ---------- 7. 不得存在「可聚焦但无行为」的按钮 ---------- */
 {
-  const strictFiles = ['src/App.tsx', 'src/components/PaletteGallery.tsx', 'src/components/CustomSelect.tsx']
+  // 演示界面里的静态按钮可以保留视觉，但必须 tabIndex={-1} 移出 Tab 序；
+  // 真实控件必须有 onClick。判定：无 onClick / 无 tabIndex / 非 disabled / 非 submit。
+  const files = []
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const rel = path.join(dir, e.name)
+      if (e.isDirectory()) walk(rel)
+      else if (/\.tsx$/.test(e.name)) files.push(rel)
+    }
+  }
+  walk('src/components')
+  files.push('src/App.tsx')
+
   const offenders = []
-  for (const f of strictFiles) {
+  let total = 0
+  let statics = 0
+  for (const f of files) {
     const s = read(f)
     const re = /<button([^>]*)>/g
     let m
     while ((m = re.exec(s)) !== null) {
       const attrs = m[1]
+      total++
+      if (/tabIndex/.test(attrs)) { statics++; continue }
       if (/onClick|disabled|type="submit"/.test(attrs)) continue
       offenders.push(`${f} @${s.slice(0, m.index).split('\n').length}`)
     }
   }
-  check('INV-7 工作台外壳无死按钮', offenders.length === 0, offenders.join('; '))
-
-  // 演示界面（AppSim 的 mock 页 + examples）允许静态控件，但数量不得增长
-  const allowed = { 'src/components/AppSim.tsx': 26 }
-  const counted = {}
-  for (const f of ['src/components/AppSim.tsx']) {
-    const s = read(f)
-    const re = /<button([^>]*)>/g
-    let m
-    let n = 0
-    while ((m = re.exec(s)) !== null) if (!/onClick|disabled|type="submit"/.test(m[1])) n++
-    counted[f] = n
-  }
-  const over = Object.entries(allowed).filter(([f, max]) => (counted[f] || 0) > max)
-  check('INV-7b 演示页死按钮数量不增长', over.length === 0, over.map(([f, max]) => `${f}: ${counted[f]} > ${max}`).join('; '))
+  check('INV-7 无「可聚焦但无行为」的按钮', offenders.length === 0, offenders.slice(0, 8).join('; '))
+  check('INV-7b 演示静态按钮均有 tabIndex', statics >= 50, `statics=${statics} total=${total}`)
 }
 
 /* ---------- 8. 图标按钮必须有可访问名称；无空链接 ---------- */

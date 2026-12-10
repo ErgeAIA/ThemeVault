@@ -7,6 +7,9 @@ This project has **no release artifacts**. Changes are separated by date, like a
 ## [Unreleased]
 
 ### Added
+- Browser verification in CI: `verify-app.mjs` now finds Linux/macOS browsers and adds `--no-sandbox` on CI; the deploy workflow runs it after the build, covering 56 checks (default theme, card semantics, dropdowns, tabs, focus)
+- Number-stability test: existing numbers never change, new themes take max+1, gaps are never reused, and a one-shot renumber is reproducible
+- 59 static demo buttons gain `tabIndex={-1}`: visuals stay, Tab order is cleared; `INV-7` now requires zero focusable no-op buttons
 - **Property tests and invariant guards** (`pnpm test`): `tools/tests/property.mjs` runs reproducible randomized properties over the pure color functions and exhaustively checks accent-text readability, card foregrounds and color provenance across **151 themes × 4 surfaces**; `tools/tests/invariants.mjs` pins 32 source/data/style invariants; `tools/tests/mutation-smoke.mjs` injects five classes of historical bugs to prove the guards are not vacuous. CI runs it before the build and blocks release on failure
 - Extracted `src/data/color.ts` (contrast, foreground choice, readable-tier policy) so components and tests share one implementation; 3-digit hex (`#FFF`) is now supported
 

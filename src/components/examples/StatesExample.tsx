@@ -142,33 +142,33 @@ export default function StatesExample({ ctx }: ExamplePageProps) {
             <div className="ex-bar" style={{ marginTop: 14 }}>
               {scene === 'empty' && (
                 <>
-                  <button type="button" className="btn primary sm-btn">导入主题</button>
-                  <button type="button" className="btn ghost sm-btn">查看文档</button>
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>导入主题</button>
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>查看文档</button>
                 </>
               )}
               {scene === 'error' && (
                 <>
-                  <button type="button" className="btn primary sm-btn">重试</button>
-                  <button type="button" className="btn ghost sm-btn">查看状态页</button>
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>重试</button>
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>查看状态页</button>
                 </>
               )}
               {scene === 'notfound' && (
                 <>
-                  <button type="button" className="btn primary sm-btn">回到首页</button>
-                  <button type="button" className="btn ghost sm-btn">搜索主题</button>
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>回到首页</button>
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>搜索主题</button>
                 </>
               )}
               {scene === 'loading' && <span className="ex-cap">已加载 7 / 12</span>}
               {scene === 'offline' && (
                 <>
-                  <button type="button" className="btn primary sm-btn">重新连接</button>
-                  <button type="button" className="btn ghost sm-btn">浏览缓存</button>
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>重新连接</button>
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>浏览缓存</button>
                 </>
               )}
               {scene === 'forbidden' && (
                 <>
-                  <button type="button" className="btn primary sm-btn">申请权限</button>
-                  <button type="button" className="btn ghost sm-btn">切换账号</button>
+                  <button type="button" className="btn primary sm-btn" tabIndex={-1}>申请权限</button>
+                  <button type="button" className="btn ghost sm-btn" tabIndex={-1}>切换账号</button>
                 </>
               )}
             </div>

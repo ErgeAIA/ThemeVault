@@ -171,7 +171,7 @@ export default function DetailExample({ ctx }: ExamplePageProps) {
               </p>
 
               <div className="ex-bar" style={{ marginTop: 'auto', paddingTop: 10 }}>
-                <button type="button" className="btn ghost sm-btn">
+                <button type="button" className="btn ghost sm-btn" tabIndex={-1}>
                   查看 palette.md
                 </button>
                 <button type="button" className="btn ghost sm-btn" onClick={() => setDrawer(true)}>

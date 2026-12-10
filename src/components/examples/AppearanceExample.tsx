@@ -194,8 +194,7 @@ export default function AppearanceExample({ ctx }: ExamplePageProps) {
                               : accentPath === 'secondary'
                                 ? 'var(--tv-accent-2)'
                                 : 'var(--tv-accent-deep)',
-                        }}
-                      >
+                        }} tabIndex={-1}>
                         保存
                       </button>
                     </dd>
@@ -206,8 +205,7 @@ export default function AppearanceExample({ ctx }: ExamplePageProps) {
                       <button
                         type="button"
                         className="btn ghost sm-btn"
-                        style={{ borderRadius: Math.max(0, radius - 4) }}
-                      >
+                        style={{ borderRadius: Math.max(0, radius - 4) }} tabIndex={-1}>
                         取消
                       </button>
                     </dd>
@@ -232,8 +230,7 @@ export default function AppearanceExample({ ctx }: ExamplePageProps) {
                 <button
                   type="button"
                   className="btn primary sm-btn"
-                  style={{ borderRadius: Math.max(0, radius - 4) }}
-                >
+                  style={{ borderRadius: Math.max(0, radius - 4) }} tabIndex={-1}>
                   应用
                 </button>
               </div>
@@ -251,10 +248,10 @@ export default function AppearanceExample({ ctx }: ExamplePageProps) {
           <div className="ex-bar" style={{ marginTop: 12 }}>
             <span className="ex-cap">当前：{entry.theme.displayName} · {radius}px · {fontSize}px</span>
             <div className="ex-bar-right ex-bar">
-              <button type="button" className="btn ghost sm-btn">
+              <button type="button" className="btn ghost sm-btn" tabIndex={-1}>
                 重置
               </button>
-              <button type="button" className="btn primary sm-btn">
+              <button type="button" className="btn primary sm-btn" tabIndex={-1}>
                 保存更改
               </button>
             </div>

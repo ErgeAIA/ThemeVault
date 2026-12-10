@@ -11,7 +11,8 @@
     "test:props": "node tools/tests/property.mjs",
     "test:invariants": "node tools/tests/invariants.mjs",
     "test:mutation": "node tools/tests/mutation-smoke.mjs",
-    "test": "node tools/tests/invariants.mjs && node tools/tests/property.mjs && node tools/tests/mutation-smoke.mjs"
+    "test": "node tools/tests/invariants.mjs && node tools/tests/property.mjs && node tools/tests/number-stability.mjs && node tools/tests/mutation-smoke.mjs",
+    "test:numbers": "node tools/tests/number-stability.mjs"
   },
   "dependencies": {
     "prismjs": "^1.30.0",
