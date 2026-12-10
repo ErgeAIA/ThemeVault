@@ -17,6 +17,9 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）DESIGN.md map 化压缩（design-compact --write）**：doctor 提示 DESIGN.md 21.3KB 会随每次 `impeccable context` 全量进上下文，用户确认后执行。frontmatter（37 色 token + 19 排版角色 + 13 圆角档 + 8 组件变体）**完整保留**为机器层；正文压缩为 `impeccable:design-map` 标记的 map（北极星 / 颜色字体摘要 / Rules / Elevation / Don't / Full 指针），21280 → **9250 bytes**（省约 3007 tokens/次读取）；原文移入 `.impeccable/design-full.md`，map 内 `Full:` 行指向。
+  - 副作用处理：doctor 报 `design-sidecar-stale`（sidecar 生成于排版角色补齐前）→ 从 design-full.md frontmatter 提取 19 个排版角色同步到 sidecar `typographyMeta`（purpose 全部人工核对填入）；复检 `No drift found`。检测器复测仍 **0 条**。
+  - 结论：`DESIGN.md`（map）+ `.impeccable/design-full.md`（全文）+ `.impeccable/design.json`（sidecar）三者一致；后续设计任务默认读 map，需要某节细节时按 Full 指针去 design-full.md 读对应段。
 - **今日（2026-12-10）按 audit 建议修复工作台 P1/P2/P3（9 条全部处理）**：审计报告 `docs/.ai/audit/audit-2026-12-10.md` 的 9 条发现逐条修复，**未改任何主题源值与生成物**（`themes/`、`INDEX.json`、`preview/data.js` 零改动）。
   - **P1-1 徽标硬编码色**：`src/components/PaletteGallery.tsx` 新增 `inkOn(bg, candidates)`——按「`*-on-dark` → 原色 → `*-fill`」顺序取候选，逐张卡片实测对当前底色的对比度，**不达 4.5:1 就顺延**，最后退回卡片前景色。徽标色从固定 2 色变为按主题逐卡计算（实测 48 种），彻底消除浅色卡上 1.4:1 的不可读。
   - **P1-2 色块标签**：`.pg-sw-label` 10px → **11px**，`opacity: 0.85` → `0.9`（弱化不再叠在字号上）。6060 个标签全部 11px。
