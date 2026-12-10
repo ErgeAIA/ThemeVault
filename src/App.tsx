@@ -88,7 +88,7 @@ export default function App() {
               </div>
             </div>
             <nav className="top-modes" aria-label="视图切换">
-              <button className="on" onClick={() => setMode('gallery')}>
+              <button className="on" onClick={() => setMode('gallery')} aria-current="page">
                 ▦ 调色板海选
               </button>
               <button onClick={() => setMode('sim')}>

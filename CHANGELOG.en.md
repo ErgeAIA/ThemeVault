@@ -7,6 +7,9 @@ This project has **no release artifacts**. Changes are separated by date, like a
 ## [Unreleased]
 
 ### Fixed
+- Misplaced tab highlight in the simulation view: the `AppSim` top bar hard-coded `className="on"` on the 海选 (gallery) button, so the highlight stayed on 海选 for the entire simulation screen. The 仿真 button is now the active one (`on` + `aria-current="page"`) and 海选 no longer carries `on`; the gallery's 调色板海选 button also gained `aria-current="page"`
+
+### Fixed
 - Double border on focused search fields: the global `:focus-visible` 2px outline stacked on top of the field's own 1px border. Text inputs now share one focus treatment — `.gal-search` / `.sim-search` / `.input` / `.export-text` only recolor their 1px border to `--tv-focus` (same width and radius as the default state) and explicitly clear the outline. Hover (`--tv-border-strong`) and disabled (reduced opacity + not-allowed) states were filled in too, with a 0.12s transition
 
 ### Changed

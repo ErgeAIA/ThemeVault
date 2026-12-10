@@ -563,6 +563,14 @@ async function main() {
     if (galOk) pass('[1] 默认视图为「调色板海选」', '.gal 存在，主题卡 ' + gal.cards + ' 张，按钮态 ' + JSON.stringify(gal.onBtns));
     else fail('[1] 默认视图为「调色板海选」', JSON.stringify(gal));
 
+    // 断言 1j：海选视图高亮落在「调色板海选」，且只有一个激活项
+    {
+      const onBtns = gal.onBtns || [];
+      const galTabOk = onBtns.length === 1 && /调色板海选/.test(onBtns[0]);
+      if (galTabOk) pass('[1j] 海选视图高亮落在「调色板海选」，只有一个激活项', JSON.stringify(onBtns));
+      else fail('[1j] 海选视图高亮落在「调色板海选」，只有一个激活项', JSON.stringify(onBtns));
+    }
+
     // 断言 1a：全新 profile 无 localStorage 时，默认主题必须是 #001 夜灯
     const th = gal.theme || {};
     const thText = String(th.text || '');
@@ -763,6 +771,25 @@ async function main() {
     const simReady = await evaluate('(function(){return document.querySelectorAll(".sim").length;})()');
     if (clicked === 'ok' && simReady > 0) pass('[2.0] 已切换到「界面仿真」视图', '点击按钮 => .sim 存在');
     else fail('[2.0] 已切换到「界面仿真」视图', 'click=' + clicked + ' sim=' + simReady);
+
+    // 断言 2.0b：仿真视图的高亮必须落在「仿真」上，且只有一个 on（曾把「海选」写死为 on）
+    const simTabs = await evaluate(`(function(){
+      var nav=document.querySelector('.sim-top .top-modes');
+      if(!nav) return {err:'no-nav'};
+      var btns=[].slice.call(nav.querySelectorAll('button'));
+      var on=btns.filter(function(b){return b.classList.contains('on');});
+      return {
+        count: btns.length,
+        onCount: on.length,
+        onText: on.map(function(b){return (b.textContent||'').trim();}),
+        ariaCurrent: on.map(function(b){return b.getAttribute('aria-current');}),
+      };
+    })()`);
+    const simTabOk = simTabs !== null && simTabs.onCount === 1 &&
+      /仿真/.test((simTabs.onText || []).join('')) &&
+      !/海选/.test((simTabs.onText || []).join(''));
+    if (simTabOk) pass('[2.0b] 仿真视图高亮落在「仿真」，只有一个激活项', JSON.stringify(simTabs));
+    else fail('[2.0b] 仿真视图高亮落在「仿真」，只有一个激活项', JSON.stringify(simTabs));
 
     // 断言 2：「示例」菜单下是一条扁平列表（不分段）：
     // 前 9 项为界面示例页（按预览使用顺序），其后接原有布局缩影，全程无分隔标题

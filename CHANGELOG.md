@@ -7,6 +7,9 @@
 ## [Unreleased]
 
 ### 修复
+- 仿真视图的 Tab 高亮错位：`AppSim` 顶栏把「海选」按钮的 `className="on"` 写死了，导致整个仿真界面里高亮始终停在「海选」。改为「仿真」为激活项（`on` + `aria-current="page"`），「海选」不再带 `on`；海选页的「调色板海选」同步补 `aria-current="page"`
+
+### 修复
 - 搜索框聚焦时出现「双重边框」：全局 `:focus-visible` 的 2px outline 叠加在输入框自身的 1px 边框外。改为文本输入统一「只改边框色」的聚焦表现——`.gal-search` / `.sim-search` / `.input` / `.export-text` 聚焦时仅把 1px 边框换成 `--tv-focus`，宽度与圆角与默认态完全一致，并显式清除 outline；同时补齐 hover（`--tv-border-strong`）与 disabled（降透明度 + not-allowed）状态，过渡 0.12s
 
 ### 变更

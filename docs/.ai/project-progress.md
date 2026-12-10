@@ -17,6 +17,10 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）修复仿真视图 Tab 高亮错位**：`src/components/AppSim.tsx` 的视图切换里「▦ 海选」按钮写死 `className="on"`，而 `AppSim` 只在仿真模式渲染——于是整个仿真界面高亮一直停在「海选」，「仿真」永不高亮。海选页的表头按钮本身是对的（`on` 在「调色板海选」），所以只有切到仿真后错位。
+  - 修复：仿真顶栏改为「◱ 仿真」带 `on` + `aria-current="page"`，「海选」不再带 `on`；海选页「调色板海选」补 `aria-current="page"`，两处激活态在视觉与语义上同步。
+  - 验收：`verify-app.mjs` 新增 `[1j]`（海选视图 `.top-modes button.on` 恰好 1 个且文本含「调色板海选」）与 `[2.0b]`（仿真视图 `.sim-top .top-modes` 恰好 1 个 `on`、文本含「仿真」不含「海选」、`aria-current=page`）——**56 项 PASS / 0 FAIL**；build / lint-tokens-app / gen_index --check / detect（0 条）全绿。1080 截图确认仿真页高亮在「仿真」。
+  - 踩坑：首次跑验收时 `[2.0b]` 仍读到旧的「海选」高亮——因为 `verify-app` 读的是 `dist/`，改完源码未重建。凡改前端后先 `pnpm build` 再跑本脚本。
 - **今日（2026-12-10）修复搜索框聚焦双边框**：根因是 `src/index.css` 末尾的全局 `:focus-visible { outline: 2px solid var(--tv-focus); outline-offset: 2px }` 叠在输入框自身的 1px 边框外，形成「外橙环 + 内灰边」。受影响的不止截图里的海选搜索框：`.sim-search`、`.input`、`.export-text` 同样中招（它们各自写了 `outline: none`，但全局 `:focus-visible` 在文件更靠后、同特异性胜出）。
   - 修复：文件末尾追加统一状态块，`.gal-search / .sim-search / .sim-search-lg / .input / .export-text` 聚焦仅把 1px 边框改成 `--tv-focus`（宽度、圆角与默认态一致，实测均 1px / 8px），并显式 `:focus-visible { outline: none }`；补 hover（`--tv-border-strong`）与 disabled（`opacity .6` + `not-allowed`）；`transition: border-color 0.12s`。全局 `:focus-visible` 保留给按钮与链接（它们没有边框色变化，outline 是唯一焦点提示）。
   - 验证踩坑：聚焦后立刻读 `getComputedStyle` 会读到过渡起点（仍是默认边框色），必须等 0.12s 后再读；无头页面默认不持有焦点，`matches(:focus)` 为 false，需 `Emulation.setFocusEmulationEnabled` 才能测真实聚焦态。两点都写进了 `[1i]` 的实现方式。

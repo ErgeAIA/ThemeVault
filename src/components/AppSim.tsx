@@ -1732,10 +1732,10 @@ export default function AppSim({
             <div className="sim-top-right">
               <input className="sim-search" placeholder="搜索…" aria-label="演示搜索" />
               <nav className="top-modes" aria-label="视图切换">
-                <button className="on" onClick={() => setMode('gallery')}>
-                  ▦ 海选
+                <button onClick={() => setMode('gallery')}>▦ 海选</button>
+                <button className="on" onClick={() => setMode('sim')} aria-current="page">
+                  ◱ 仿真
                 </button>
-                <button onClick={() => setMode('sim')}>◱ 仿真</button>
               </nav>
               <div className="top-ctrls">
                 <label>
