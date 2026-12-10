@@ -951,6 +951,8 @@ a.sim-icon-btn {
   padding: 0 16px;
   background: var(--tv-surface);
   border-bottom: 1px solid var(--tv-border);
+  /* 宁可横向滚动，也不把控件压成竖排文字 */
+  overflow-x: auto;
 }
 
 .sim-icon-btn {
@@ -986,6 +988,40 @@ a.sim-icon-btn {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 顶栏常驻导出入口：避免先滚到页尾再找导出 */
+.sim-export {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 12px;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sim-export svg {
+  flex-shrink: 0;
+}
+
+/* 顶栏控件禁止被压扁（否则中文会竖排） */
+.sim-top .top-modes,
+.sim-top .top-modes button,
+.sim-top .top-ctrls,
+.sim-top .top-ctrls label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 中等宽度：先牺牲演示搜索，保证顶栏不打折 */
+@media (max-width: 1200px) {
+  .sim-search {
+    display: none;
+  }
+
+  .sim-select-btn {
+    max-width: 170px;
+  }
 }
 
 .sim-search {
@@ -2012,6 +2048,11 @@ a.sim-icon-btn {
     display: none;
   }
 
+  /* 窄屏下导出按钮只留图标，避免挤占顶栏 */
+  .sim-export-label {
+    display: none;
+  }
+
   .sim-demo-badge {
     display: none;
   }
@@ -2026,6 +2067,28 @@ a.sim-icon-btn {
 
   .gal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  /* 手机宽度：仿真顶栏换行成两行，让导出入口始终可见，而不是被推到横向滚动之外 */
+  .sim-top {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+    overflow-x: visible;
+  }
+
+  .sim-top-right {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sim-top-right .sim-export {
+    margin-left: auto;
   }
 }
 

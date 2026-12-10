@@ -17,6 +17,11 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）资产导出入口从概览页头移到仿真顶栏**：原入口是 `Overview` 的 `PageHead action="资产导出"`，位于滚动区内的页头，必须先滚到顶部才够得到。改为顶栏右侧常驻主按钮（箭头图标 + 文案），任意滚动位置直接打开导出弹窗（弹窗本身已是 `role="dialog"` 的既有实现，未重写）。
+  - 实现：`AppSim.tsx` 顶栏 `.sim-top-right` 末尾加 `.sim-export` 按钮（内联 SVG，非 Unicode 图标）；移除 `Overview` 的 `onExport` prop 与页头 action，避免两个入口并存。CSS：`.sim-top` 常设 `overflow-x: auto` 防压扁、关键控件 `flex-shrink: 0` + `white-space: nowrap`、≤1200 隐藏演示搜索、≤960 导出只留图标、≤620 顶栏换行两行。
+  - 过程中发现并修正的真实回归：首版加按钮后，1080px 下顶栏被挤成竖排文字（`.sim-top-right` 高度 69px、导航按钮逐字换行）、390px 下导出按钮被推到 x=571（需横向滚动才够得到）。测量后按宽度分层处理，最终 1080 显示完整文案、390 按钮 x=335/可见、`scrollWidth === clientWidth` 无横向溢出。
+  - 验收：`verify-app.mjs` 新增 `[1e]`（顶栏有 `.sim-export`、点击后 `.export-box[role=dialog]` 出现）——**50 项 PASS / 0 FAIL**；`pnpm build`、`gen_token`/`gen_index --check`、`lint-tokens-app`（0 裸色值）全绿。1440 / 1080 / 390 三档截图核对：1440 有搜索框与完整文案，1080 隐藏搜索保留文案，390 图标化并换行。
+  - 文档：CHANGELOG 中英同步；未改主题源值与生成物。
 - **今日（2026-12-10）卡片交互语义重做：点击只选中，跳转落到底部动作行**：用户反馈「点任意位置就跳走」导致取色复制失效。核实两点事实：① 跳转来自 `src/App.tsx:126` 的 `onSelect` 同时做 `setNum` + `setMode('sim')`；② 「点色号复制」只存在于旧 `preview.html:610-621`，React 工作台**从未移植**，并非本次改动弄丢。另发现卡片里的主色按钮样本是 `<button>` 但 onClick 只写 `stopPropagation`，属**可聚焦却无行为的死控件**。
   - 方案取舍（双向钢人）：方案 2「Button 自己跳转」零新增 UI、顺手修死按钮，但标签与行为冲突（写着 Button 却导航），且样本行是展示 accent + accent-foreground 配色的地方，变成控件就失去样本意义；方案 3「只选中、手动切视图」语义最干净、一行改动，但核心任务「看主题落到真实界面」变成两步且第二步入口在顶栏 300px 外。选定**方案 1 的精修版**：卡片点击只选中；跳转放到卡片底部动作行（与「复制色板」并列，标签居左、动作居右）；样本按钮改非交互 `<span>`；补回色块点击复制 hex + toast。
   - 实现：`App.tsx` 拆出 `onSelect`（仅 setNum）与 `onOpen`（setNum + setMode sim）；`PaletteGallery.tsx` 新增 `onOpen` prop、`copyHex()` 与 `copied` 状态（1.2s 自动收起）、`.pg-sw-color` 点击复制（`stopPropagation`，避免顺带切主题）、`.pg-open` 动作按钮、`aria-live` toast；CSS 新增 `.pg-specimen` / `.pg-open` / `.pg-toast`，`.pg-copy` 补 `margin-left: auto` 与 `opacity` 0.7→0.9，`.pg-sw-color` 加 `cursor: copy` + hover 内描边。

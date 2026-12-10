@@ -363,7 +363,7 @@ function CardHead({ title, desc, extra }: { title: string; desc?: string; extra?
 
 // ===== 概览 =====
 
-function Overview({ onExport }: { onExport?: () => void } = {}) {
+function Overview() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('全部')
   const [notify, setNotify] = useState(true)
   const [emailUp, setEmailUp] = useState(true)
@@ -376,7 +376,7 @@ function Overview({ onExport }: { onExport?: () => void } = {}) {
 
   return (
     <>
-      <PageHead title="概览" desc="主题应用后的界面演示 · 演示数据" action="资产导出" onAction={onExport} />
+      <PageHead title="概览" desc="主题应用后的界面演示 · 演示数据" />
 
       <div className="sim-stats">
         {STATS.map((s) => (
@@ -1818,6 +1818,27 @@ export default function AppSim({
                   />
                 </label>
               </div>
+              <button
+                className="btn primary sim-export"
+                onClick={() => setExportOpen(true)}
+                title="导出当前主题与字体的资产（JS / CSS / Tailwind），无需滚动到页尾"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 10.5v-8M8 2.5 5 5.5M8 2.5l3 3" />
+                  <path d="M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10" />
+                </svg>
+                <span className="sim-export-label">资产导出</span>
+              </button>
             </div>
           </header>
 
@@ -1837,7 +1858,7 @@ export default function AppSim({
                 }}
               />
             ) : current === '概览' ? (
-              <Overview onExport={() => setExportOpen(true)} />
+              <Overview />
             ) : (
               <Page />
             )}

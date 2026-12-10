@@ -616,6 +616,30 @@ async function main() {
     } else {
       fail('[1d] 底部「查看界面 →」进入仿真视图', JSON.stringify({ click: openClick, state: openState }));
     }
+    // 断言 1e：仿真顶栏常驻「资产导出」，点击打开导出弹窗
+    const exportEntry = await evaluate(`(function(){
+      var b=document.querySelector('.sim-top .sim-export');
+      if(!b) return {err:'no-export-btn'};
+      var r=b.getBoundingClientRect();
+      b.click();
+      return {visible:r.width>0&&r.height>0, x:Math.round(r.x), w:Math.round(r.width)};
+    })()`);
+    await sleep(350);
+    const exportState = await evaluate(`(function(){
+      var d=document.querySelector('.export-box');
+      return {dialog:!!d, role: d?d.getAttribute('role'):null};
+    })()`);
+    if (exportEntry.visible && exportState.dialog && exportState.role === 'dialog') {
+      pass('[1e] 仿真顶栏有「资产导出」且点击打开弹窗', JSON.stringify({ entry: exportEntry, state: exportState }));
+    } else {
+      fail('[1e] 仿真顶栏有「资产导出」且点击打开弹窗', JSON.stringify({ entry: exportEntry, state: exportState }));
+    }
+    // 关闭弹窗，恢复原状
+    const closed = await evaluate(`(function(){
+      var x=document.querySelector('.export-x'); if(!x) return false; x.click(); return true;
+    })()`);
+    await sleep(300);
+
     // 回到海选视图（仿真视图的返回按钮文案是「▦ 海选」），供后续断言使用
     await evaluate(evalFn(FN_CLICK_TEXT, ['海选']));
     await sleep(600);
