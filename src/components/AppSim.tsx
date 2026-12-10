@@ -1624,10 +1624,7 @@ export default function AppSim({
                 <Avatar entry={entry} sm />
               </span>
             ) : (
-              <>
-                <span className="sim-brand-name">ThemeVault</span>
-                <span className="sim-badge">v0.1</span>
-              </>
+              <span className="sim-brand-name">ThemeVault</span>
             )}
           </div>
           <nav className="sim-nav">

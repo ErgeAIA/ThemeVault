@@ -640,6 +640,36 @@ async function main() {
     })()`);
     await sleep(300);
 
+    // 断言 1f：顶栏主题下拉不能被顶栏裁切（曾因 .sim-top 设 overflow 而整块被切掉）
+    const dropOpen = await evaluate(`(function(){
+      var b=document.querySelector('.top-ctrls .sim-select-btn');
+      if(!b) return {err:'no-select'};
+      b.click(); return {ok:true};
+    })()`);
+    await sleep(400);
+    const dropState = await evaluate(`(function(){
+      var l=document.querySelector('.sim-select-list');
+      var t=document.querySelector('.sim-top');
+      if(!l||!t) return {err:'no-list'};
+      var r=l.getBoundingClientRect(), tb=t.getBoundingClientRect();
+      return {
+        items: l.children.length,
+        belowBar: r.bottom > tb.bottom + 1,
+        withinX: r.left >= 0 && r.right <= window.innerWidth,
+        listH: Math.round(r.height),
+      };
+    })()`);
+    if (dropOpen.ok && dropState.items > 0 && dropState.belowBar && dropState.withinX && dropState.listH > 100) {
+      pass('[1f] 顶栏主题下拉完整展开，未被顶栏裁切', JSON.stringify(dropState));
+    } else {
+      fail('[1f] 顶栏主题下拉完整展开，未被顶栏裁切', JSON.stringify({ open: dropOpen, state: dropState }));
+    }
+    // 收起下拉
+    await evaluate(`(function(){
+      var b=document.querySelector('.top-ctrls .sim-select-btn'); if(b) b.click(); return true;
+    })()`);
+    await sleep(250);
+
     // 回到海选视图（仿真视图的返回按钮文案是「▦ 海选」），供后续断言使用
     await evaluate(evalFn(FN_CLICK_TEXT, ['海选']));
     await sleep(600);

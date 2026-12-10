@@ -6,6 +6,10 @@ This project has **no release artifacts**. Changes are separated by date, like a
 
 ## [Unreleased]
 
+### Fixed
+- The theme / font dropdowns in the simulation top bar were clipped: the `overflow-x: auto` added to `.sim-top` also clipped absolutely-positioned children (setting one overflow axis to auto makes the other compute to auto). The bar no longer sets overflow and wraps with `flex-wrap` when space runs out; at ≤620px the popover aligns left and is capped at `calc(100vw - 32px)` so it never runs off the left edge
+- Removed the hard-coded `v0.1` badge in the sidebar brand block (the version had no data source)
+
 ### Changed
 - **Asset export moved into the simulation top bar**: it used to live in the Overview page header and required scrolling to reach; it is now a persistent primary button with an arrow icon at the top right, so the export dialog opens from any scroll position. Narrow-screen policy: ≤1200px hides the demo search, ≤960px keeps only the icon, ≤620px wraps the bar into two rows (so the button is never pushed outside horizontal scroll); top-bar controls no longer shrink, so Chinese text stops stacking vertically
 - **Card interaction semantics reworked**: clicking a card body now only **selects** it (previously any click jumped to the interface simulation); jumping moved to a "查看界面 →" action in the card's footer action row. Clicking a swatch copies that hex again (`cursor: copy` + a "已复制 #hex" toast) — it previously existed only in the legacy `preview.html`. The primary-button specimen changed from `<button>` to `<span>`: it only demonstrates colors, and had been a focusable control that did nothing

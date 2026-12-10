@@ -17,6 +17,10 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-10）修复仿真顶栏下拉被裁切 + 移除写死版本号**：用户反馈「仿真」页主题/字体下拉被挡住，「调色板海选」页正常。根因是上一轮为防顶栏竖排加的 `.sim-top { overflow-x: auto }`——一轴设为 `auto` 后另一轴计算为 `auto`，把绝对定位的 `.sim-select-list`（151 项、高 360px）裁在 48px 高的顶栏内。
+  - 修复：顶栏移除 overflow，宽度不足改 `flex-wrap: wrap` 换行（≤960px 生效）；≤620px 浮层改 `left: 0; right: auto` 并限宽 `min(320px, calc(100vw - 32px))`，避免右对齐时越出屏幕左侧。实测：1080px 主题下拉 bottom 402 远超顶栏 bottom 49（不裁切），字体下拉 left 693/right 953 在视口内；390px 浮层 left 42/right 362、顶栏 125px 高、无横向溢出。
+  - 同时移除侧栏品牌区写死的 `v0.1` 徽标（`AppSim.tsx`，版本号无数据源）；概览页示例文案里的「ThemeVault v0.1」属演示内容，未动。
+  - 验收：`verify-app.mjs` 新增 `[1f]`（点开顶栏主题下拉后：列表项 >0、底边低于顶栏底边、横向在视口内、高度 >100）——**51 项 PASS / 0 FAIL**；build / lint-tokens-app / gen_index --check / detect（0 条）全绿。
 - **今日（2026-12-10）资产导出入口从概览页头移到仿真顶栏**：原入口是 `Overview` 的 `PageHead action="资产导出"`，位于滚动区内的页头，必须先滚到顶部才够得到。改为顶栏右侧常驻主按钮（箭头图标 + 文案），任意滚动位置直接打开导出弹窗（弹窗本身已是 `role="dialog"` 的既有实现，未重写）。
   - 实现：`AppSim.tsx` 顶栏 `.sim-top-right` 末尾加 `.sim-export` 按钮（内联 SVG，非 Unicode 图标）；移除 `Overview` 的 `onExport` prop 与页头 action，避免两个入口并存。CSS：`.sim-top` 常设 `overflow-x: auto` 防压扁、关键控件 `flex-shrink: 0` + `white-space: nowrap`、≤1200 隐藏演示搜索、≤960 导出只留图标、≤620 顶栏换行两行。
   - 过程中发现并修正的真实回归：首版加按钮后，1080px 下顶栏被挤成竖排文字（`.sim-top-right` 高度 69px、导航按钮逐字换行）、390px 下导出按钮被推到 x=571（需横向滚动才够得到）。测量后按宽度分层处理，最终 1080 显示完整文案、390 按钮 x=335/可见、`scrollWidth === clientWidth` 无横向溢出。

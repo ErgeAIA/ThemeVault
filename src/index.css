@@ -951,8 +951,8 @@ a.sim-icon-btn {
   padding: 0 16px;
   background: var(--tv-surface);
   border-bottom: 1px solid var(--tv-border);
-  /* 宁可横向滚动，也不把控件压成竖排文字 */
-  overflow-x: auto;
+  /* 不能设 overflow：会连带裁掉绝对定位的下拉浮层（主题 / 字体选择被挡住）。
+     宽度不够时靠 flex-wrap 换行，见 ≤960px 断点。 */
 }
 
 .sim-icon-btn {
@@ -2040,7 +2040,11 @@ a.sim-icon-btn {
   }
 
   .sim-top {
-    overflow-x: auto;
+    /* 宽度不够时换行，而不是横向溢出（overflow 会裁掉下拉浮层） */
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
   }
 
   .sim-font-label,
@@ -2089,6 +2093,14 @@ a.sim-icon-btn {
 
   .sim-top-right .sim-export {
     margin-left: auto;
+  }
+
+  /* 窄屏浮层：改为左对齐并限制宽度，避免 right:0 时越出屏幕左侧 */
+  .sim-top-right .sim-select-list {
+    left: 0;
+    right: auto;
+    min-width: min(260px, calc(100vw - 32px));
+    max-width: min(320px, calc(100vw - 32px));
   }
 }
 
