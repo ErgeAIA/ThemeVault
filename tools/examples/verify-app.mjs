@@ -65,10 +65,21 @@ const EXPECTED_DEFAULT_THEME = { textContains: ['#1 Dark', '夜灯'] };
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
+  // Windows
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  // Linux（GitHub Actions ubuntu-latest 自带 Chrome/Chromium，供 CI 使用）
+  '/usr/bin/google-chrome',
+  '/opt/google/chrome/chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/snap/bin/chromium',
+  // macOS
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
 ].filter((p) => typeof p === 'string' && p.length > 0);
 
 const results = [];
@@ -218,6 +229,8 @@ function launchChrome(exe, profileDir) {
     '--no-pings',
     '--metrics-recording-only',
     '--window-size=' + VIEWPORT.width + ',' + VIEWPORT.height,
+    // GitHub Actions 等容器环境通常无法启用 Chrome 沙箱
+    ...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
     'about:blank',
   ];
   const child = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });

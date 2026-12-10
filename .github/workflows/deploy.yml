@@ -27,7 +27,12 @@ jobs:
       - run: pnpm test
       - run: GITHUB_PAGES=1 pnpm build
       # 浏览器行为验收（默认主题、卡片语义、下拉、Tab、焦点）
+      # runner 镜像不再预装 Chrome，用 setup-chrome 显式安装并注入路径
+      - id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
       - run: node tools/examples/verify-app.mjs
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
