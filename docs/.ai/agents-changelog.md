@@ -114,6 +114,6 @@ description: >
 
 ## 2026-12-11 · 规则瘦身：S0–S5 与 DoD 下沉迁移指南
 
-- `AGENTS.md 237→50 行` → update → S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录「新主题纳入工作流」；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留
+- `AGENTS.md 237→52 行` → update → S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录「新主题纳入工作流」；原 9 条硬性规则压成 8 条（「不改外部项目源码」并入生成物与资产边界），命令表、变更后必跑与判断类约束保留
 - `<目录速览 / Toolchain / References / Self-Maintenance 散文>` → drop/merge → 生成物、编号分配、目录复述等机械散文删除；指针并入对应判断规则
 - `<其余条目>` → keep → Permissions 义务、Conventions 与自维护纪律保留

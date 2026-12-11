@@ -45,6 +45,7 @@ python scripts/gen_index.py --write   # 校验契约并生成 INDEX.json + previ
 ```
 - `INDEX.md` 与 `AI-MAP.md` 的生成区由 `gen_docs_views.py` 维护，备注可改，编号／计数不可手改；刷新预览即可读取新 data.js。
 - 文档与代码注释用中文；脚本用 Python 3 + pathlib、UTF-8、幂等；Python ≥3.10，第三方依赖 `pyyaml` 仅 `gen_vscode.py` 使用，详见 `requirements.txt`；codegraph 1.6.0 索引在 `.codegraph/`。
+- 跨脚本解析复用 `scripts/_tvcommon.py` 的只读缓存层（`ROLE_RE` / `read_text` / `parse_palette` / `load_contract`），不另起一份正则或重复解析（DEC-022 / BUG-002）。
 - 角色命名沿用家族原生变量名，迁移映射见 migration-guide §4；改变规则的 PR 必须同步改本文件，否则视为规则漂移；规则写入错误发生处最近作用域，家族规则写 `themes/<family>/`；命令更名或重构后提交前核对本文件；随发布清除失效条目。
 - README 不写进度或待办；bug 追加 `docs/.ai/debug-log.md`，交接写 `docs/handoff/handoff-YYYY-MM-DD-*.md`，经验落 `docs/.ai/experience/` 并同步该域 changelog。
-- 其他指针：`docs/profiles/`（目标分发映射）、`docs/organize-ir.md`、`docs/color-comfort-criteria.md`、`CHANGELOG.md` / `CHANGELOG.en.md`（对外变更说明）、`README.md`（对人说明）。
+- 其他指针：`SOURCES.md`（新家族登记／协议出处）、`themes/_TEMPLATE/`（S2 手工落盘起步）、`docs/profiles/`（目标分发映射）、`docs/organize-ir.md`、`docs/color-comfort-criteria.md`、`CHANGELOG.md` / `CHANGELOG.en.md`（对外变更说明）、`README.md`（对人说明）。
