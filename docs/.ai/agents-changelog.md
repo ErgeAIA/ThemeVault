@@ -2,7 +2,7 @@
 title: AGENTS.md Changelog
 type: agents-changelog
 project: ThemeVault
-updated: 2026-10-22
+updated: 2026-12-11
 description: >
   AGENTS.md 的变更记录，AGENTS.md 每改动一次就追加一行，不随日常开发更新。
   只追加，不删除或改写历史。AI 在本文件新增或修改任何条目后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -111,3 +111,9 @@ description: >
 ## 2026-12-10 · Commands 登记性质测试
 
 - `<Commands 表只有生成/校验类命令，无测试入口>` → update → 追加 `pnpm test`（property + invariants + mutation），并说明 CI 在 build 前执行、失败阻断发布；原因：本轮把历史 bug 转成守卫，测试必须成为可发现的常规命令而不是藏在 tools/ 里
+
+## 2026-12-11 · 规则瘦身：S0–S5 与 DoD 下沉迁移指南
+
+- `AGENTS.md 237→51 行` → update → S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录「新主题纳入工作流」；原 9 条硬性规则压成 8 条（「不改外部项目源码」并入生成物与资产边界），命令表、变更后必跑与判断类约束保留
+- `<目录速览 / Toolchain / References / Self-Maintenance 散文>` → drop/merge → 生成物、编号分配、目录复述等机械散文删除；指针并入对应判断规则
+- `<其余条目>` → keep → Permissions 义务、Conventions 与自维护纪律保留

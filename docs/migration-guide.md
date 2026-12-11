@@ -389,6 +389,57 @@ catppuccin `latte`/`mocha`），再补充风格化主题；ErgeMD 需过 §2.5 �
 
 ---
 
+## 附录：新主题纳入工作流（S0–S5）
+
+> 适用对象：维护 ThemeVault 资产的 AI。目标项目迁移只读 §1–§7 与取色附录，不执行本附录。
+
+用户给开源主题链接时按顺序执行，每步完成再进入下一步，禁止跳步。
+
+### S0 侦察（不写文件）
+- 打开链接确认仓库性质、主题文件位置（tokens.css / palette.json / CSS 变量块）及 LICENSE / README / package.json 中的协议；协议不明确不落盘，先问用户（ADR-0004）。
+- 记录来源 URL 与 commit SHA（或不可变 blob／文件 hash）；无 pin 不得进入 S2。
+- 判断角色词表为 L1（`docs/l1-roles.md` core/reading）或原生词表，以决定契约方式。
+- 声明入库的是「源码固化默认」还是「可运行时覆盖的回退默认」（如 Style Settings）。
+
+### S1 家族判定
+- 已有同来源家族就加入现有家族；新来源才新建 `themes/<family>/`（`_source/` 与家族 README 成员表）。
+- 官方结构化源（palette.json / 规整 CSS 变量）优先用 `scripts/gen_<family>.py` 数据驱动生成，契约由脚本自动计算（ADR-0007）；零散／手工调色按 `themes/_TEMPLATE/` 手工落盘，契约人工核定。
+
+### S2 落盘
+- `_source/` 原样保存只读源码快照、`contract.json`（required / derivedOptional）及 pin 备注（`_source/README.md` 写 URL@commit / hash）。
+- 新纳入必须写 `_source/intent.json` 与 `_source/extract.json`（`docs/intake-artifacts.md`；模板 `themes/_TEMPLATE/_source/*.example.json`）；extract 只做机械抽取，不做 L1 映射，值域证明以 extract 回溯为准。
+- `themes/<family>/<id>/palette.md` 按 `_TEMPLATE/palette.md` 五段结构（中性／强调／功能／语法／派生），表格为 `| --role | value | 类型 | 备注 |`；值原文照抄，继承 base 的角色在备注标「继承 dark/light-base」并写解析值。
+- **值域诚实（ADR-0008）**：每个值必须来自 `_source` 原文／子串、公式原文（`color-mix`/`var()`/`rgb()`），或家族 README fallback 表＋`docs/.ai/decision-log.md` 登记的显式豁免；禁止发明 hex，无独立值标「契约兜底·同 X / 取 X」。
+- 家族 README 写 L1／原生对照要点；reading 轴（`typo-*`）有则成套写入 derivedOptional。
+- 主题 README 的 `## 元信息` 完整登记来源项目／仓库链接（含 pin）／原始主题 ID／显示名／协议／色彩方案／主题类型／提取方式／显式颜色令牌数／可选结构令牌（格式 `mono（IBM Plex Mono）· 硬角（radius-none）`），并写迁移备注（特殊点／署名／world 装饰）。
+- 家族 README 成员表同步更新；新家族在 `SOURCES.md` 登记仓库地址／协议／收录主题列表（ADR-0004）。
+
+### S3 索引与校验
+- `INDEX.md` 使用脚本输出的编号与角色统计；编号由 `gen_index.py` 分配，已有编号不变。整体重编号是唯一例外，运行 `python scripts/gen_index.py --renumber --write`（DEC-019）。
+- 运行 `python scripts/gen_index.py --write`，要求每套 `missing=0 out=0` 且退出码 0；生成 `INDEX.json` 与 `preview/data.js`，不手改。
+
+### S4 预览更新
+- `preview.html` 是读取 `preview/data.js` 的数据驱动 SPA；S3 已更新数据，无需额外生成。
+- 将 AA 标红项记入交付摘要，不擅自改源值（硬性规则 7）。
+
+### S5 交付摘要
+- 汇报家族／主题、light-dark 方案、令牌数、契约 required/derivedOptional、协议、pin、fontStyle、AA 标红项、值域（原文／公式／豁免）统计与待用户决策事项。
+
+### 纳入 DoD 自检清单
+- [ ] 协议已确认，未确认不落盘。
+- [ ] pin 已写入 `_source` 与主题 README。
+- [ ] 新纳入的 `intent.json` 与 `extract.json` 已落盘。
+- [ ] 色值均为原文／公式原文，豁免均有 DEC 登记。
+- [ ] 无独立值的 required 已标「契约兜底·同 X / 取 X」。
+- [ ] palette.md 角色 ⊆ 契约，required 无缺且无越界角色。
+- [ ] L1-core 映射可审，L1-reading 有则成套。
+- [ ] INDEX.md 与 INDEX.json 数字一致。
+- [ ] `gen_index.py --write` 通过并生成 INDEX.json / preview/data.js。
+- [ ] 刷新 `preview.html` 后新主题已显示。
+- [ ] 未修改外部项目源码，未重分析已入库来源（opensquilla / catppuccin / ergemd）。
+
+---
+
 ## 附录：opensquilla 案例分析（L1 语义令牌 + color-mix 派生代表作）
 
 opensquilla 是 L1 通用家族中**令牌体系最完整**的案例：角色全部用原生 CSS 自定义属性（语义令牌）
