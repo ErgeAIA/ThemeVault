@@ -18,8 +18,6 @@ description: >
 
 ---
 
-- 2026-12-11：AGENTS.md 238→51 行；S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留，删除生成物、编号分配、目录复述等机械散文。
-
 ## 2026-08-07 · vibe-init（模式：已初始化优化）
 
 来源文件：`AGENTS.md`（既有项目自建契约，非六节结构）；`.zcode/plans/*`（会话计划，非规则）
@@ -113,3 +111,9 @@ description: >
 ## 2026-12-10 · Commands 登记性质测试
 
 - `<Commands 表只有生成/校验类命令，无测试入口>` → update → 追加 `pnpm test`（property + invariants + mutation），并说明 CI 在 build 前执行、失败阻断发布；原因：本轮把历史 bug 转成守卫，测试必须成为可发现的常规命令而不是藏在 tools/ 里
+
+## 2026-12-11 · 规则瘦身：S0–S5 与 DoD 下沉迁移指南
+
+- `AGENTS.md 237→50 行` → update → S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录「新主题纳入工作流」；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留
+- `<目录速览 / Toolchain / References / Self-Maintenance 散文>` → drop/merge → 生成物、编号分配、目录复述等机械散文删除；指针并入对应判断规则
+- `<其余条目>` → keep → Permissions 义务、Conventions 与自维护纪律保留
