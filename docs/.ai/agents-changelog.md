@@ -2,7 +2,7 @@
 title: AGENTS.md Changelog
 type: agents-changelog
 project: ThemeVault
-updated: 2026-10-22
+updated: 2026-12-11
 description: >
   AGENTS.md 的变更记录，AGENTS.md 每改动一次就追加一行，不随日常开发更新。
   只追加，不删除或改写历史。AI 在本文件新增或修改任何条目后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -17,6 +17,8 @@ description: >
 > 全新初始化无旧约定可处置时，写一行 `<无旧约定> → 全新初始化 → 直建当前 AGENTS.md`
 
 ---
+
+- 2026-12-11：AGENTS.md 238→48 行；S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留，删除生成物、编号分配、目录复述等机械散文。
 
 ## 2026-08-07 · vibe-init（模式：已初始化优化）
 
