@@ -18,7 +18,7 @@ description: >
 
 ---
 
-- 2026-12-11：AGENTS.md 238→48 行；S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留，删除生成物、编号分配、目录复述等机械散文。
+- 2026-12-11：AGENTS.md 238→51 行；S0–S5 与纳入 DoD → relocate → `docs/migration-guide.md` 附录；8 类硬性规则各压一句，命令表、变更后必跑与判断类约束保留，删除生成物、编号分配、目录复述等机械散文。
 
 ## 2026-08-07 · vibe-init（模式：已初始化优化）
 

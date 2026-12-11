@@ -4,8 +4,8 @@
 > 本仓库只维护主题色板资产，不修改外部项目源码，也不手改 `INDEX.json` / `preview/data.js`。
 
 ## 开始工作前
-- 先读 `docs/.ai/project-progress.md`、`docs/.ai/decision-log.md`、`docs/.ai/debug-log.md` 与 `docs/handoff/` 最新一份，复述现状与待确认项再动手；改码或入库前另读 `AI-MAP.md`。
-- 改对应领域前读 `docs/.ai/experience/<领域>/`（存在时）；每次只推进一个阶段，完成即停，等用户验证。
+- 先读 `docs/.ai/project-progress.md`、`docs/.ai/decision-log.md`、`docs/.ai/debug-log.md` 与 `docs/handoff/` 最新一份，复述现状与待确认项再动手；改码或入库前先读 `AI-MAP.md` 与 `docs/.ai/decision-log.md`，迁移适配类任务读 `docs/migration-guide.md`。
+- 改对应领域前读 `docs/.ai/experience/<领域>/`（存在时）；每次只推进一个阶段，完成即停，等用户验证；禁止自行宣称已修复，修复结果须由用户验证；禁止整文件重写既有文件，只做最小精确补丁。
 - 改 AGENTS.md 前先读并在改后向 `docs/.ai/agents-changelog.md` 追加留痕；过程文档只追加，更新 frontmatter `updated`，每会话更新进度。
 
 ## 硬性规则
@@ -39,9 +39,12 @@
 | 生成/校验 INDEX.md·AI-MAP 视图 | `python scripts/gen_docs_views.py [--check]` |
 
 ## 变更后必跑
+入库或改 palette／契约后运行下面命令并确认退出码 0：
 ```powershell
 python scripts/gen_index.py --write   # 校验契约并生成 INDEX.json + preview/data.js；退出码 1 = 违规
 ```
 - `INDEX.md` 与 `AI-MAP.md` 的生成区由 `gen_docs_views.py` 维护，备注可改，编号／计数不可手改；刷新预览即可读取新 data.js。
-- 文档与代码注释用中文；脚本用 Python 3 + pathlib、UTF-8、幂等；Python ≥3.10，第三方依赖 `pyyaml` 仅 `gen_vscode.py` 使用，详见 `requirements.txt`。
+- 文档与代码注释用中文；脚本用 Python 3 + pathlib、UTF-8、幂等；Python ≥3.10，第三方依赖 `pyyaml` 仅 `gen_vscode.py` 使用，详见 `requirements.txt`；codegraph 1.6.0 索引在 `.codegraph/`。
+- 角色命名沿用家族原生变量名，迁移映射见 migration-guide §4；规则写入错误发生处最近作用域，家族规则写 `themes/<family>/`；命令更名或重构后提交前核对本文件；随发布清除失效条目。
 - README 不写进度或待办；bug 追加 `docs/.ai/debug-log.md`，交接写 `docs/handoff/handoff-YYYY-MM-DD-*.md`，经验落 `docs/.ai/experience/` 并同步该域 changelog。
+- 其他指针：`docs/profiles/`（目标分发映射）、`docs/organize-ir.md`、`docs/color-comfort-criteria.md`、`CHANGELOG.md` / `CHANGELOG.en.md`（对外变更说明）、`README.md`（对人说明）。
