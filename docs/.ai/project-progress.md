@@ -2,7 +2,7 @@
 title: Project Progress
 type: project-progress
 project: ThemeVault
-updated: 2026-12-10
+updated: 2026-12-21
 description: >
   项目开发进度实时记录：阶段、分支、代码状态、最近进展。每次会话更新。
   AI 在本文件新增进展或修改当前状态后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
@@ -17,6 +17,10 @@ description: >
 
 ## 当前状态
 
+- **今日（2026-12-21）统一对外作者/发布者元数据为 `ErgeAIA`**（Owner 2026-12-21 拍板）：`package.json` 顶层新增 `"author": "ErgeAIA"`（与 GitHub 仓库/组织一致，邮箱 `ergeaia@agent.qq.com`）；`宝藏二哥AIA` 仅保留为对外显示昵称/品牌（README 徽章、官网、眉标），不进入 author / publisher / copyright 元数据字段。
+  - 全仓扫描 author / publisher / copyright 关键字：命中项均为第三方主题 `_source/` 署名（各 LICENSE、上游作者名、`one-dark-pro/_source/package.json` 的 `publisher: zhuangtongfa`、`falcon` / `dracula` / `omni` 等上游作者），属第三方署名，一律不动；`INDEX.json` / `preview/data.js` 无作者字段且是生成物，不手改。
+  - 校验：`package.json` JSON 解析通过（`node -e "JSON.parse(...)"`）；本仓无 `Cargo.toml`，无需 TOML 校验；仓库无 check-version / check-config 类脚本，未跑全量测试与构建。
+  - 分支 `chore/author-publisher-ergeaia`（基于 `origin/main` @ `cb30641`），提交 `87cbfa8`，开 Draft PR（base `main`）；版本号未动，CHANGELOG 留到下次发版。
 - **今日（2026-12-10）测试体系补完（三项收尾）**：① `verify-app.mjs` 支持 CI——补 Linux/macOS 浏览器路径（`/usr/bin/google-chrome` 等）、CI 环境自动加 `--no-sandbox --disable-dev-shm-usage`，并把 `node tools/examples/verify-app.mjs` 接进 deploy workflow（build 之后、上传产物之前）；② 演示界面 59 个无行为按钮统一补 `tabIndex={-1}`（保留视觉、移出 Tab 序），`INV-7` 从「锁数量」升级为「零个可聚焦但无行为的按钮」，`INV-7b` 断言静态按钮均有 tabIndex；③ 新增 `tools/tests/number-stability.mjs`，调用 `gen_index.py` 的 `assign_numbers/renumber_themes`（二者改为可注入旧映射）验证 5 组编号不变式：首次 1..N、已有不随顺序变、新增 max+1、空洞不复用、重排可复现。
   - `pnpm test` 现为 4 个套件串联（invariants → property → number-stability → mutation），本地全绿；AGENTS Commands 描述同步。
   - **CI 接入踩到两个坑（均已修）**：① runner 镜像不再预装 Chrome（首次 CI 报「无浏览器」退出码 2）→ 加 `browser-actions/setup-chrome@v1` 并注入 `CHROME_PATH`；② 先用 `GITHUB_PAGES=1` 构建会让资源路径带 `/ThemeVault/` 前缀，而验收静态服务挂在根路径 → JS 请求落到 SPA 回退的 index.html，报 MIME 错误、34 项 FAIL。改为「先根基址 `pnpm build` → verify-app → 再 `GITHUB_PAGES=1 pnpm build` 出 Pages 产物」。最终 run `48608191440` success：测试 32/32、编号 5/5、变异 5/5、浏览器 **56 PASS / 0 FAIL**。
